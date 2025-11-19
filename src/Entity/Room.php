@@ -5,6 +5,7 @@ namespace App\Entity;
 use App\Repository\RoomRepository;
 use Doctrine\ORM\Mapping as ORM;
 
+
 #[ORM\Entity(repositoryClass: RoomRepository::class)]
 class Room
 {
@@ -16,8 +17,10 @@ class Room
     #[ORM\Column(length: 255)]
     private ?string $number = null;
 
-    #[ORM\Column(length: 255)]
-    private ?string $type = null;
+   
+   #[ORM\Column(type: "string", length: 20 )]
+private ?string $type = null;
+
 
     #[ORM\Column]
     private ?float $price = null;
@@ -45,17 +48,16 @@ class Room
         return $this;
     }
 
-    public function getType(): ?string
-    {
-        return $this->type;
-    }
+   public function getType(): ?string
+{
+    return $this->type;
+}
 
-    public function setType(string $type): static
-    {
-        $this->type = $type;
-
-        return $this;
-    }
+   public function setType(string $type): self
+{
+    $this->type = $type;
+    return $this;
+}
 
     public function getPrice(): ?float
     {
