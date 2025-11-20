@@ -38,19 +38,19 @@ class Reservation
         return $this->id;
     }
 
-    public function getDateArrivée(): ?\DateTimeInterface
+    public function getDateArrivée(): ?\DateTime
     {
         return $this->date_arrivée;
     }
 
-    public function setDateArrivée(\DateTimeInterface $date_arrivée): self
+    public function setDateArrivée(\DateTime $date_arrivée): self
     {
         $this->date_arrivée = $date_arrivée;
 
         return $this;
     }
 
-    public function getDateDepart(): ?\DateTimeInterface
+    public function getDateDepart(): ?\DateTime
     {
         return $this->date_depart;
     }
