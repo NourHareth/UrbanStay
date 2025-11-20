@@ -31,9 +31,16 @@ class Service
     #[ORM\ManyToMany(targetEntity: Reservation::class, mappedBy: 'service')]
     private Collection $reservations;
 
+    /**
+     * @var Collection<int, Reservation>
+     */
+    #[ORM\ManyToMany(targetEntity: Reservation::class, mappedBy: 'service')]
+    private Collection $res_service;
+
     public function __construct()
     {
         $this->reservations = new ArrayCollection();
+        $this->res_service = new ArrayCollection();
     }
 
     public function getId(): ?int
@@ -99,6 +106,33 @@ class Service
     {
         if ($this->reservations->removeElement($reservation)) {
             $reservation->removeService($this);
+        }
+
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, Reservation>
+     */
+    public function getResService(): Collection
+    {
+        return $this->res_service;
+    }
+
+    public function addResService(Reservation $resService): static
+    {
+        if (!$this->res_service->contains($resService)) {
+            $this->res_service->add($resService);
+            $resService->addService($this);
+        }
+
+        return $this;
+    }
+
+    public function removeResService(Reservation $resService): static
+    {
+        if ($this->res_service->removeElement($resService)) {
+            $resService->removeService($this);
         }
 
         return $this;
