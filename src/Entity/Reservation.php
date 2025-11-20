@@ -13,17 +13,25 @@ class Reservation
     #[ORM\Column]
     private ?int $id = null;
 
-    #[ORM\Column(length: 255)]
-    private ?\DateTimeInterface $date_arrivée = null;
+    #[ORM\Column]
+    private ?\DateTime $date_arrivée = null;
 
-    #[ORM\Column(length: 255)]
-    private ?\DateTimeInterface $date_depart = null;
+    #[ORM\Column]
+    private ?\DateTime $date_depart = null;
 
     #[ORM\Column(length: 255)]
     private ?string $statut = null;
 
     #[ORM\Column(length: 255)]
     private ?string $nombre_personnes = null;
+
+    #[ORM\OneToOne(cascade: ['persist', 'remove'])]
+    #[ORM\JoinColumn(nullable: false)]
+    private ?Payment $payment = null;
+
+    #[ORM\ManyToOne(inversedBy: 'reservations')]
+    #[ORM\JoinColumn(nullable: false)]
+    private ?Room $room = null;
 
     public function getId(): ?int
     {
@@ -74,6 +82,30 @@ class Reservation
     public function setNombrePersonnes(string $nombre_personnes): static
     {
         $this->nombre_personnes = $nombre_personnes;
+
+        return $this;
+    }
+
+    public function getPayment(): ?Payment
+    {
+        return $this->payment;
+    }
+
+    public function setPayment(Payment $payment): static
+    {
+        $this->payment = $payment;
+
+        return $this;
+    }
+
+    public function getRoom(): ?Room
+    {
+        return $this->room;
+    }
+
+    public function setRoom(?Room $room): static
+    {
+        $this->room = $room;
 
         return $this;
     }
