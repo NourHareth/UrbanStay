@@ -27,6 +27,7 @@ class Reservation
     #[ORM\Column(length: 255)]
     private ?string $nombre_personnes = null;
 
+
     #[ORM\ManyToOne]
     private ?Staff $staff = null;
 
@@ -112,6 +113,8 @@ class Reservation
     public function setStaff(?Staff $staff): static
     {
         $this->staff = $staff;
+        return $this;
+    }
 
     public function getPayment(): ?Payment
     {
@@ -121,7 +124,6 @@ class Reservation
     public function setPayment(Payment $payment): static
     {
         $this->payment = $payment;
-
 
         return $this;
     }
@@ -147,10 +149,13 @@ class Reservation
     public function removeService(Service $service): static
     {
         $this->service->removeElement($service);
+        return $this;
+    }
 
     public function getRoom(): ?Room
     {
         return $this->room;
+
     }
 
     public function setRoom(?Room $room): static
