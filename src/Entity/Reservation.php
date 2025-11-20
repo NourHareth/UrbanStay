@@ -15,11 +15,11 @@ class Reservation
     #[ORM\Column]
     private ?int $id = null;
 
-    #[ORM\Column(length: 255)]
-    private ?\DateTimeInterface $date_arrivée = null;
+    #[ORM\Column]
+    private ?\DateTime $date_arrivée = null;
 
-    #[ORM\Column(length: 255)]
-    private ?\DateTimeInterface $date_depart = null;
+    #[ORM\Column]
+    private ?\DateTime $date_depart = null;
 
     #[ORM\Column(length: 255)]
     private ?string $statut = null;
@@ -40,6 +40,15 @@ class Reservation
     {
         $this->service = new ArrayCollection();
     }
+
+    #[ORM\OneToOne(cascade: ['persist', 'remove'])]
+    #[ORM\JoinColumn(nullable: false)]
+    private ?Payment $payment = null;
+
+    #[ORM\ManyToOne(inversedBy: 'reservations')]
+    #[ORM\JoinColumn(nullable: false)]
+    private ?Room $room = null;
+
 
     public function getId(): ?int
     {
@@ -94,6 +103,7 @@ class Reservation
         return $this;
     }
 
+
     public function getStaff(): ?Staff
     {
         return $this->staff;
@@ -103,8 +113,19 @@ class Reservation
     {
         $this->staff = $staff;
 
+    public function getPayment(): ?Payment
+    {
+        return $this->payment;
+    }
+
+    public function setPayment(Payment $payment): static
+    {
+        $this->payment = $payment;
+
+
         return $this;
     }
+
 
     /**
      * @return Collection<int, Service>
@@ -126,6 +147,16 @@ class Reservation
     public function removeService(Service $service): static
     {
         $this->service->removeElement($service);
+
+    public function getRoom(): ?Room
+    {
+        return $this->room;
+    }
+
+    public function setRoom(?Room $room): static
+    {
+        $this->room = $room;
+
 
         return $this;
     }
