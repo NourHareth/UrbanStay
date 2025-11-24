@@ -1,0 +1,34 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Staff{% endblock %}
+
+{% block body %}
+    <h1>Staff</h1>
+
+    <table class="table">
+        <tbody>
+            <tr>
+                <th>Id</th>
+                <td>{{ staff.id }}</td>
+            </tr>
+            <tr>
+                <th>Nom</th>
+                <td>{{ staff.nom }}</td>
+            </tr>
+            <tr>
+                <th>Poste</th>
+                <td>{{ staff.poste }}</td>
+            </tr>
+            <tr>
+                <th>Numtél</th>
+                <td>{{ staff.numtél }}</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <a href="{{ path('app_staff_index') }}">back to list</a>
+
+    <a href="{{ path('app_staff_edit', {'id': staff.id}) }}">edit</a>
+
+    {{ include('staff/_delete_form.html.twig') }}
+{% endblock %}
