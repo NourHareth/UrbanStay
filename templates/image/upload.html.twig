@@ -1,0 +1,26 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Upload Image{% endblock %}
+
+{% block body %}
+    <main class="main">
+        <div class="container mt-5">
+            <div class="row justify-content-center">
+                <div class="col-md-8">
+                    <div class="card">
+                        <div class="card-header">
+                            <h2>Upload Image for {{ entityType|capitalize }} #{{ parentEntity.id }}</h2>
+                        </div>
+                        <div class="card-body">
+                            {{ form_start(form, {'attr': {'enctype': 'multipart/form-data'}}) }}
+                                {{ form_row(form.imageFile) }}
+                                {{ form_row(form.altText) }}
+                                <button type="submit" class="btn btn-primary mt-3">Upload Image</button>
+                            {{ form_end(form) }}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+{% endblock %}

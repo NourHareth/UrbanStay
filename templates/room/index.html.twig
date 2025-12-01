@@ -6,10 +6,10 @@
 
   <main class="main">
 
-    <!-- Page Title -->
-    <div class="page-title dark-background" data-aos="fade">
-      <div class="container">
-        <h1>Our Rooms</h1>
+     <!-- Page Title -->
+    <div class="page-title light-background">
+      <div class="container d-lg-flex justify-content-between align-items-center">
+        <h1 class="mb-2 mb-lg-0">Rooms</h1>
         <nav class="breadcrumbs">
           <ol>
             <li><a href="{{ path('app_home') }}">Home</a></li>
@@ -18,6 +18,7 @@
         </nav>
       </div>
     </div><!-- End Page Title -->
+
 
     <!-- Rooms Section -->
     <section id="rooms-2" class="rooms-2 section">
@@ -189,8 +190,11 @@
         <div class="load-more-section" data-aos="fade-up" data-aos-delay="400">
           <div class="text-center">
             <button class="btn-load-more">
+              <a href="{{ path('app_room_new') }}"">
+              
               <i class="bi bi-arrow-down-circle"></i>
-              Load More Rooms
+              Add New Room
+              </a>
             </button>
           </div>
         </div>

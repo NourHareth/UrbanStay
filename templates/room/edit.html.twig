@@ -5,6 +5,32 @@
 {% block body %}
     <h1>Edit Room</h1>
 
+    <div class="card mt-4">
+    <div class="card-header d-flex justify-content-between align-items-center">
+        <h3>Room Images</h3>
+        <a href="{{ path('app_image_upload', {'entityType': 'room', 'entityId': room.id}) }}" class="btn btn-sm btn-success">
+            <i class="bi bi-plus-circle"></i> Add New Image
+        </a>
+    </div>
+    <div class="card-body">
+        <div class="row">
+            {% for image in room.images %}
+                <div class="col-md-3 mb-3">
+                    <div class="card">
+                        <img src="{{ asset('uploads/images/' ~ image.filename) }}" class="card-img-top" alt="{{ image.altText }}">
+                        <div class="card-body p-2">
+                            <small class="text-muted">{{ image.originalName }}</small>
+                            {# You would add a delete button here later #}
+                        </div>
+                    </div>
+                </div>
+            {% else %}
+                <p class="text-muted">No images uploaded for this room yet.</p>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+
     {{ include('room/_form.html.twig', {'button_label': 'Update'}) }}
 
     <a href="{{ path('app_room_index') }}">back to list</a>
