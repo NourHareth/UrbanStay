@@ -1,42 +1,130 @@
+
 {% extends 'base.html.twig' %}
 
-{% block title %}Room{% endblock %}
+{% block title %}Room Details - Grandoria Luxury Hotel{% endblock %}
 
 {% block body %}
-    <h1>Room</h1>
 
-    <table class="table">
-        <tbody>
-            <tr>
-                <th>Id</th>
-                <td>{{ room.id }}</td>
-            </tr>
-            <tr>
-                <th>Number</th>
-                <td>{{ room.number }}</td>
-            </tr>
-            <tr>
-                <th>Type</th>
-                <td>{{ room.type }}</td>
-            </tr>
-            <tr>
-                <th>Price</th>
-                <td>{{ room.price }}</td>
-            </tr>
-            <tr>
-                <th>Status</th>
-                <td>{{ room.status }}</td>
-            </tr>
-            <tr>
-                <th>Capacity</th>
-                <td>{{ room.capacity }}</td>
-            </tr>
-        </tbody>
-    </table>
+  <main class="main">
 
-    <a href="{{ path('app_room_index') }}">back to list</a>
+    <!-- Page Title -->
+    <div class="page-title dark-background" data-aos="fade">
+      <div class="container">
+        <h1>Deluxe Double Room</h1>
+        <nav class="breadcrumbs">
+          <ol>
+            <li><a href="{{ path('app_home') }}">Home</a></li>
+            <li><a href="{{ path('app_room_index') }}">Rooms</a></li>
+            <li class="current">Details</li>
+          </ol>
+        </nav>
+      </div>
+    </div><!-- End Page Title -->
 
-    <a href="{{ path('app_room_edit', {'id': room.id}) }}">edit</a>
+    <!-- Room Details Section -->
+    <section id="room-details" class="room-details section">
 
-    {{ include('room/_delete_form.html.twig') }}
+      <div class="container" data-aos="fade-up" data-aos-delay="100">
+
+        <div class="row gy-4">
+
+          <div class="col-lg-8">
+            <div class="room-details-slider swiper init-swiper">
+              <script type="application/json" class="swiper-config">
+                {
+                  "loop": true,
+                  "speed": 600,
+                  "autoplay": {
+                    "delay": 5000
+                  },
+                  "slidesPerView": "auto",
+                  "pagination": {
+                    "el": ".swiper-pagination",
+                    "type": "bullets",
+                    "clickable": true
+                  }
+                }
+              </script>
+              <div class="swiper-wrapper align-items-center">
+
+                <div class="swiper-slide">
+                  <img src="{{ asset('assets/img/hotel/room-1.webp') }}" alt="Room Image 1" class="img-fluid">
+                </div>
+
+                <div class="swiper-slide">
+                  <img src="{{ asset('assets/img/hotel/room-12.webp') }}" alt="Room Image 2" class="img-fluid">
+                </div>
+
+                <div class="swiper-slide">
+                  <img src="{{ asset('assets/img/hotel/room-3.webp') }}" alt="Room Image 3" class="img-fluid">
+                </div>
+
+              </div>
+              <div class="swiper-pagination"></div>
+            </div>
+            
+            <div class="room-description mt-4">
+              <h3>Room Overview</h3>
+              <p>
+                The Deluxe Double Room offers a perfect blend of luxury and comfort, designed for the discerning traveler. Spanning 35 square meters, this room features a plush king-size bed, a comfortable seating area, and a private balcony with stunning views.
+              </p>
+              <p>
+                Enjoy state-of-the-art amenities, including a smart TV, high-speed Wi-Fi, and a fully stocked mini-bar. The en-suite bathroom is equipped with premium toiletries and a rain shower.
+              </p>
+              
+              <h3 class="mt-4">Amenities</h3>
+              <div class="row gy-3 amenities-list">
+                <div class="col-md-4"><i class="bi bi-check-circle"></i> King Size Bed</div>
+                <div class="col-md-4"><i class="bi bi-check-circle"></i> Private Balcony</div>
+                <div class="col-md-4"><i class="bi bi-check-circle"></i> High-Speed Wi-Fi</div>
+                <div class="col-md-4"><i class="bi bi-check-circle"></i> Smart TV</div>
+                <div class="col-md-4"><i class="bi bi-check-circle"></i> Mini Bar</div>
+                <div class="col-md-4"><i class="bi bi-check-circle"></i> Air Conditioning</div>
+                <div class="col-md-4"><i class="bi bi-check-circle"></i> Safe Box</div>
+                <div class="col-md-4"><i class="bi bi-check-circle"></i> Complimentary Breakfast</div>
+              </div>
+            </div>
+
+          </div>
+
+          <div class="col-lg-4">
+            <div class="room-booking-card">
+              <div class="card-header">
+                <h4>Book This Room</h4>
+                <div class="price">
+                  <span>$199</span> / Night
+                </div>
+              </div>
+              <div class="card-body">
+                <form action="booking.html" method="post">
+                  <div class="mb-3">
+                    <label for="checkIn" class="form-label">Check-in Date</label>
+                    <input type="date" class="form-control" id="checkIn" required>
+                  </div>
+                  <div class="mb-3">
+                    <label for="checkOut" class="form-label">Check-out Date</label>
+                    <input type="date" class="form-control" id="checkOut" required>
+                  </div>
+                  <div class="mb-3">
+                    <label for="guests" class="form-label">Number of Guests</label>
+                    <select class="form-select" id="guests" required>
+                      <option value="1">1 Guest</option>
+                      <option value="2">2 Guests</option>
+                      <option value="3">3 Guests</option>
+                      <option value="4">4 Guests</option>
+                    </select>
+                  </div>
+                  <button type="submit" class="btn btn-primary w-100">Check Availability</button>
+                </form>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+    </section><!-- /Room Details Section -->
+
+  </main>
 {% endblock %}
