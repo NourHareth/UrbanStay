@@ -5,6 +5,7 @@ namespace App\Entity;
 use App\Repository\RoomRepository;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
+use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 
 
@@ -44,6 +45,15 @@ private ?string $type = null;
      */
     #[ORM\OneToMany(targetEntity: Image::class, mappedBy: 'room')]
     private Collection $images;
+
+    #[ORM\Column(nullable: true)]
+    private ?float $size = null;
+
+    #[ORM\Column(length: 255, nullable: true)]
+    private ?string $shortdescription = null;
+
+    #[ORM\Column(type: Types::TEXT, nullable: true)]
+    private ?string $longdescription = null;
 
     public function __construct()
     {
@@ -171,6 +181,42 @@ private ?string $type = null;
                 $image->setRoom(null);
             }
         }
+
+        return $this;
+    }
+
+    public function getSize(): ?float
+    {
+        return $this->size;
+    }
+
+    public function setSize(?float $size): static
+    {
+        $this->size = $size;
+
+        return $this;
+    }
+
+    public function getShortdescription(): ?string
+    {
+        return $this->shortdescription;
+    }
+
+    public function setShortdescription(?string $shortdescription): static
+    {
+        $this->shortdescription = $shortdescription;
+
+        return $this;
+    }
+
+    public function getLongdescription(): ?string
+    {
+        return $this->longdescription;
+    }
+
+    public function setLongdescription(?string $longdescription): static
+    {
+        $this->longdescription = $longdescription;
 
         return $this;
     }
