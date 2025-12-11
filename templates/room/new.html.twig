@@ -3,9 +3,37 @@
 {% block title %}New Room{% endblock %}
 
 {% block body %}
-    <h1>Create new Room</h1>
+    <main class="main">
+        <!-- Page Title -->
+        <div class="page-title dark-background" data-aos="fade">
+            <div class="container">
+                <h1>Create New Room</h1>
+                <nav class="breadcrumbs">
+                    <ol>
+                        <li><a href="#">Home</a></li>
+                        <li><a href="#">Rooms Admin</a></li>
+                        <li class="current">New</li>
+                    </ol>
+                </nav>
+            </div>
+        </div><!-- End Page Title -->
 
-    {{ include('room/_form.html.twig') }}
-
-    <a href="{{ path('app_room_index') }}">back to list</a>
+        <section class="section">
+            <div class="container">
+                <div class="row justify-content-center">
+                    <div class="col-lg-8">
+                        <div class="card p-4">
+                            {{ include('room/_form.html.twig', {'button_label': 'Save Room'}) }}
+                            
+                            <div class="mt-4">
+                                <a href="{{ path('app_room_index') }}" class="btn btn-outline-secondary">
+                                    <i class="bi bi-arrow-left"></i> Back to List
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
 {% endblock %}

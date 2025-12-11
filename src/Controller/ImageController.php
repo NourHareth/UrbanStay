@@ -15,6 +15,7 @@ use Symfony\Component\HttpFoundation\File\UploadedFile;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\String\Slugger\SluggerInterface;
 
+
 final class ImageController extends AbstractController
 {
     #[Route('/image', name: 'app_image')]
@@ -40,75 +41,85 @@ final class ImageController extends AbstractController
      * @param string $entityType 'room' or 'service'
      * @param int $entityId The ID of the Room or Service
      */
-    #[Route('/upload/{entityType}/{entityId}', name: 'app_image_upload', methods: ['GET', 'POST'])]
-    public function upload(Request $request, string $entityType, int $entityId): Response
-    {
-        // 1. Get the parent entity (Room or Service)
-        $parentEntity = $this->getParentEntity($entityType, $entityId);
+    
+#[Route('/upload/{entityType}/{entityId}', name: 'app_image_upload', methods: ['GET', 'POST'])]
+public function upload(Request $request, string $entityType, int $entityId): Response
+{
+    $parentEntity = $this->getParentEntity($entityType, $entityId);
+    if (!$parentEntity) {
+        throw $this->createNotFoundException('The requested ' . $entityType . ' does not exist.');
+    }
 
-        if (!$parentEntity) {
-            throw $this->createNotFoundException('The requested ' . $entityType . ' does not exist.');
-        }
+    $image = new Image();
+    $form = $this->createForm(ImageType::class, $image);
+    $form->handleRequest($request);
 
-        // 2. Create the form
-        $image = new Image();
-        $form = $this->createForm(ImageType::class, $image);
-        $form->handleRequest($request);
+    if ($form->isSubmitted() && $form->isValid()) {
+        /** @var UploadedFile|null $uploadedFile */
+        $uploadedFile = $form->get('imageFile')->getData();
 
-        if ($form->isSubmitted() && $form->isValid()) {
-            /** @var UploadedFile $uploadedFile */
-            $uploadedFile = $form->get('imageFile')->getData();
+        if ($uploadedFile instanceof UploadedFile) {
+            $originalFilename = pathinfo($uploadedFile->getClientOriginalName(), PATHINFO_FILENAME);
+            $safeFilename = $this->slugger->slug($originalFilename);
+            $extension = $uploadedFile->guessExtension() ?? 'bin';
+            $newFilename = $safeFilename . '-' . uniqid() . '.' . $extension;
 
-            if ($uploadedFile) {
-                $originalFilename = pathinfo($uploadedFile->getClientOriginalName(), PATHINFO_FILENAME);
-                $safeFilename = $this->slugger->slug($originalFilename);
-                $newFilename = $safeFilename . '-' . uniqid() . '.' . $uploadedFile->guessExtension();
+            // LIRE AVANT MOVE
+            $clientMime = $uploadedFile->getClientMimeType();
+            $size = $uploadedFile->getSize();
 
-                // Move the file to the directory where images are stored
-                try {
-                    $uploadedFile->move(
-                        $this->getParameter('kernel.project_dir') . '/public/uploads/images',
-                        $newFilename
-                    );
-                } catch (FileException $e) {
-                    // ... handle exception if something happens during file upload
-                    $this->addFlash('error', 'Could not upload file: ' . $e->getMessage());
-                    return $this->redirectToRoute('app_image_upload', ['entityType' => $entityType, 'entityId' => $entityId]);
-                }
+            $targetDir = $this->getParameter('kernel.project_dir') . '/public/uploads/images';
+            if (!is_dir($targetDir)) {
+                @mkdir($targetDir, 0775, true);
+            }
 
-                // 3. Update the Image entity with file data
-                $image->setFilename($newFilename);
-                $image->setMimeType($uploadedFile->getMimeType());
-                $image->setSize($uploadedFile->getSize());
-                
-                // 4. Associate the image with the parent entity
-                if ($parentEntity instanceof Room) {
-                    $image->setRoom($parentEntity);
-                } elseif ($parentEntity instanceof Service) {
-                    $image->setService($parentEntity);
-                }
+            try {
+                $uploadedFile->move($targetDir, $newFilename);
+            } catch (FileException $e) {
+                $this->addFlash('error', 'Could not upload file: ' . $e->getMessage());
+                return $this->redirectToRoute('app_image_upload', ['entityType' => $entityType, 'entityId' => $entityId]);
+            }
 
-                // 5. Save to database
+            // MAJ entité
+            $image->setFilename($newFilename);
+            $image->setMimeType($clientMime);
+            $image->setSize($size);
+
+            // Associer
+            if ($parentEntity instanceof Room) {
+                $image->setRoom($parentEntity);
+            } elseif ($parentEntity instanceof Service) {
+                $image->setService($parentEntity);
+            }
+
+            try {
                 $this->entityManager->persist($image);
                 $this->entityManager->flush();
+            } catch (\Exception $e) {
+                $this->addFlash('error', 'Database Error: ' . $e->getMessage());
+                // Nettoyage fichier pour éviter orphan
+                @unlink($targetDir . '/' . $newFilename);
 
-                $this->addFlash('success', 'Image uploaded successfully!');
-
-                // Redirect back to the parent entity's show/edit page
-                if ($parentEntity instanceof Room) {
-                    return $this->redirectToRoute('app_room_show', ['id' => $entityId]);
-                } elseif ($parentEntity instanceof Service) {
-                    return $this->redirectToRoute('app_service_show', ['id' => $entityId]);
-                }
+                return $this->redirectToRoute('app_image_upload', ['entityType' => $entityType, 'entityId' => $entityId]);
             }
-        }
 
-        return $this->render('image/upload.html.twig', [
-            'form' => $form->createView(),
-            'parentEntity' => $parentEntity,
-            'entityType' => $entityType,
-        ]);
+            $this->addFlash('success', 'Image uploaded successfully!');
+
+            return $this->redirectToRoute(
+                $parentEntity instanceof Room ? 'app_room_show' : 'app_service_show',
+                ['id' => $entityId]
+            );
+        } else {
+            $this->addFlash('error', 'No file uploaded.');
+        }
     }
+
+    return $this->render('image/upload.html.twig', [
+        'form' => $form->createView(),
+        'parentEntity' => $parentEntity,
+        'entityType' => $entityType,
+    ]);
+}
 
     /**
      * Helper function to retrieve the parent entity.

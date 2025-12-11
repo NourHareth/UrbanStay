@@ -20,27 +20,12 @@ class ImageType extends AbstractType
                 'required' => true,
                 'constraints' => [
                     new File([
-                        'maxSize' => '5M',
-                        'mimeTypes' => [
-                            'image/jpeg',
-                            'image/png',
-                            'image/gif',
-                            'image/webp',
-                        ],
-                        'mimeTypesMessage' => 'Please upload a valid image file (JPEG, PNG, GIF, or WebP)',
+                        'maxSize' => '10M',
+                        
                     ])
                 ],
             ])
-            ->add('altText', TextType::class, [
-                'label' => 'Alternative Text (for accessibility)',
-                'required' => false,
-                'attr' => [
-                    'placeholder' => 'Describe the image for screen readers'
-                ]
-                ]);
-                
-        //->add('field_name')
-        ;
+           ;
     }
 
     public function configureOptions(OptionsResolver $resolver): void

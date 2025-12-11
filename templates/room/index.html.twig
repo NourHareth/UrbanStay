@@ -69,94 +69,37 @@
       <div class="rooms-grid" data-aos="fade-up" data-aos-delay="300">
           <div class="row g-4">
 
-            <div class="col-xl-4 col-lg-6">
-              <div class="room-card">
-                <div class="room-image">
-                <img src="{{ asset('assets/img/hotel/room-1.webp') }}" alt="Room 1" class="img-fluid">
-                <div class="room-features">
-                    <span class="feature-badge ocean">Ocean View</span>
-                    <span class="feature-badge popular">Popular</span>
-                  </div>
-                </div>
-              <div class="room-content">
-                  <div class="room-header">
-                    <h3>Deluxe Ocean Suite</h3>
-                    <div class="room-rating">
-                      <i class="bi bi-star-fill"></i>
-                      <i class="bi bi-star-fill"></i>
-                      <i class="bi bi-star-fill"></i>
-                      <i class="bi bi-star-fill"></i>
-                      <i class="bi bi-star-fill"></i>
-                    </div>
-                  </div>
-                  <p class="room-description">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
-                  <div class="room-amenities">
-                    <span><i class="bi bi-people"></i> Up to 4 guests</span>
-                    <span><i class="bi bi-wifi"></i> Free WiFi</span>
-                    <span><i class="bi bi-tv"></i> Smart TV</span>
-                  </div>
-                  <div class="room-footer">
-                    <div class="room-price">
-                      <span class="price-from">From</span>
-                      <span class="price-amount">$289</span>
-                      <span class="price-period">/ night</span>
-                    </div>
-                    <a href="room-details.html" class="btn-room-details">View Details</a>
-                  </div>
-                </div>
-              </div>
-            </div><!-- End Room Card -->
+            
+            
+             <div class="row gy-4">
 
-          <div class="col-xl-4 col-lg-6">
+          {% for room in rooms %}
+            {# START OF YOUR DESIRED CARD STRUCTURE #}
+            <div class="col-xl-4 col-lg-6" data-aos="fade-up" data-aos-delay="200">
               <div class="room-card">
                 <div class="room-image">
-                <img src="{{ asset('assets/img/hotel/room-3.webp') }}" alt="Room 2" class="img-fluid">
-                <div class="room-features">
-                    <span class="feature-badge business">Business</span>
+                  {# Display the first image if available, otherwise use a placeholder #}
+                  {% if room.images is not empty %}
+                    <img src="{{ asset('uploads/images/' ~ room.images.first.filename) }}" alt="room 1" class="img-fluid">
+                  {% else %}
+                    {# You need to create this placeholder image in public/assets/img/hotel/ #}
+                    <img src="{{ asset('assets/img/hotel/placeholder-room.webp') }}" alt="Placeholder Room Image" class="img-fluid">
+                  {% endif %}
+                  
+                  <div class="room-features">
+                    {# Display Room Status #}
+                    <span class="feature-badge {% if room.status == 'available' %}ocean{% else %}popular{% endif %}">{{ room.status|capitalize }}</span>
+                    {# Display Room Type #}
+                    <span class="feature-badge garden">{{ room.type }}</span>
                   </div>
                 </div>
+                
                 <div class="room-content">
                   <div class="room-header">
-                    <h3>Executive Business Suite</h3>
+                    {# Display Room Type #}
+                    <h3>{{ room.type }}</h3>
                     <div class="room-rating">
-                      <i class="bi bi-star-fill"></i>
-                      <i class="bi bi-star-fill"></i>
-                      <i class="bi bi-star-fill"></i>
-                      <i class="bi bi-star-fill"></i>
-                      <i class="bi bi-star-half"></i>
-                    </div>
-                  </div>
-                  <p class="room-description">Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
-                  <div class="room-amenities">
-                    <span><i class="bi bi-people"></i> Up to 2 guests</span>
-                    <span><i class="bi bi-laptop"></i> Work Desk</span>
-                    <span><i class="bi bi-telephone"></i> Business Phone</span>
-                  </div>
-                  <div class="room-footer">
-                    <div class="room-price">
-                      <span class="price-from">From</span>
-                      <span class="price-amount">$199</span>
-                      <span class="price-period">/ night</span>
-                    </div>
-                    <a href="room-details.html" class="btn-room-details">View Details</a>
-                  </div>
-                </div>
-              </div>
-            </div><!-- End Room Card -->
-
-          <div class="col-xl-4 col-lg-6">
-              <div class="room-card">
-                <div class="room-image">
-                <img src="{{ asset('assets/img/hotel/room-7.webp') }}" alt="Room 3" class="img-fluid">
-               <div class="room-features">
-                    <span class="feature-badge family">Family Friendly</span>
-                    <span class="feature-badge garden">Garden View</span>
-                  </div>
-                </div>
-                <div class="room-content">
-                  <div class="room-header">
-                    <h3>Family Garden Room</h3>
-                    <div class="room-rating">
+                      {# Placeholder for rating #}
                       <i class="bi bi-star-fill"></i>
                       <i class="bi bi-star-fill"></i>
                       <i class="bi bi-star-fill"></i>
@@ -164,27 +107,45 @@
                       <i class="bi bi-star"></i>
                     </div>
                   </div>
-                  <p class="room-description">Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p>
+                  
+                  {# Display Short Description #}
+                  <p class="room-description">{{ room.shortdescription }}</p>
+                  
                   <div class="room-amenities">
-                    <span><i class="bi bi-people"></i> Up to 5 guests</span>
-                    <span><i class="bi bi-cup-hot"></i> Mini Kitchen</span>
-                    <span><i class="bi bi-controller"></i> Game Console</span>
+                    {# Display Capacity and Size #}
+                    <span><i class="bi bi-people"></i> Up to {{ room.capacity }} guests</span>
+                    <span><i class="bi bi-rulers"></i> {{ room.size }}</span>
+                    <span><i class="bi bi-wifi"></i> Free WiFi</span>
                   </div>
+                  
                   <div class="room-footer">
                     <div class="room-price">
                       <span class="price-from">From</span>
-                      <span class="price-amount">$159</span>
+                      {# Display Price #}
+                      <span class="price-amount">${{ room.price|number_format(2, '.', ',') }}</span>
                       <span class="price-period">/ night</span>
                     </div>
-                    <a href="room-details.html" class="btn-room-details">View Details</a>
+                    
+                    {# Link to Room Details Page #}
+                    <a href="{{ path('app_room_show', {'id': room.id}) }}" class="btn-room-details">View Details</a>
+                    <a href="{{ path('app_room_edit', {'id': room.id}) }}" >edit</a>
                   </div>
                 </div>
               </div>
             </div><!-- End Room Card -->
-          
-          {# ... (You can copy the rest of the room items from the original rooms.html here) ... #}
+            {# END OF YOUR DESIRED CARD STRUCTURE #}
+          {% else %}
+            <div class="col-12">
+              <p class="text-center">No rooms found. Please add a room using the admin interface.</p>
+            </div>
+          {% endfor %}
 
-         </div>
+        </div>
+
+
+
+
+          
         </div>
 
         <div class="load-more-section" data-aos="fade-up" data-aos-delay="400">

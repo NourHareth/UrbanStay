@@ -4,6 +4,7 @@
 
 {% block body %}
     <h1>Edit Room</h1>
+    <div class="row gy-4">
 
     <div class="card mt-4">
     <div class="card-header d-flex justify-content-between align-items-center">
@@ -17,9 +18,8 @@
             {% for image in room.images %}
                 <div class="col-md-3 mb-3">
                     <div class="card">
-                        <img src="{{ asset('uploads/images/' ~ image.filename) }}" class="card-img-top" alt="{{ image.altText }}">
+                        <img src="{{ asset('uploads/images/' ~ image.filename) }}" class="card-img-top"">
                         <div class="card-body p-2">
-                            <small class="text-muted">{{ image.originalName }}</small>
                             {# You would add a delete button here later #}
                         </div>
                     </div>
@@ -33,7 +33,12 @@
 
     {{ include('room/_form.html.twig', {'button_label': 'Update'}) }}
 
-    <a href="{{ path('app_room_index') }}">back to list</a>
+    <div class="mt-4">
+                                <a href="{{ path('app_room_index') }}" class="btn btn-outline-secondary">
+                                    <i class="bi bi-arrow-left"></i> Back to List
+                                </a>
+    </div>
 
     {{ include('room/_delete_form.html.twig') }}
+    </div>
 {% endblock %}
