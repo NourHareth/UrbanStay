@@ -23,7 +23,7 @@ final class ServiceController extends AbstractController
     }
 
     #[Route('/new', name: 'app_service_new', methods: ['GET', 'POST'])]
-    public function new(Request $request, EntityManagerInterface $entityManager): Response
+   /* public function new(Request $request, EntityManagerInterface $entityManager): Response
     {
         $service = new Service();
         $form = $this->createForm(ServiceType::class, $service);
@@ -41,7 +41,48 @@ final class ServiceController extends AbstractController
             'form' => $form,
         ]);
     }
+*/
+public function new(Request $request, EntityManagerInterface $entityManager): Response
+{
+    $service = new Service();
+    $form = $this->createForm(ServiceType::class, $service);
+    $form->handleRequest($request);
 
+    if ($form->isSubmitted() && $form->isValid()) {
+        
+        /** @var string|null $day */
+        $day = $form->get('day_of_week')->getData();
+        
+        /** @var \DateTimeInterface|null $start */
+        $start = $form->get('start_time')->getData();
+        
+        /** @var \DateTimeInterface|null $end */
+        $end = $form->get('end_time')->getData();
+
+        // Check if all fields are filled before combining
+        if ($day && $start && $end) {
+            $formattedTime = sprintf(
+                "%s from %s to %s",
+                $day,
+                $start->format('H:i'),
+                $end->format('H:i')
+            );
+
+            // This sets the final string into your actual database column
+            $service->setServtime($formattedTime);
+        }
+
+        $entityManager->persist($service);
+        $entityManager->flush();
+
+        return $this->redirectToRoute('app_service_index', [], Response::HTTP_SEE_OTHER);
+    }
+
+    return $this->render('service/new.html.twig', [
+        'service' => $service,
+        'form' => $form,
+    ]);
+}
     #[Route('/{id}', name: 'app_service_show', methods: ['GET'])]
     public function show(Service $service): Response
     {

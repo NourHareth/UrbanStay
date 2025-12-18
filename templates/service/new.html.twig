@@ -1,11 +1,38 @@
+
 {% extends 'base.html.twig' %}
 
 {% block title %}New Service{% endblock %}
 
 {% block body %}
-    <h1>Create new Service</h1>
-
-    {{ include('service/_form.html.twig') }}
-
-    <a href="{{ path('app_service_index') }}">back to list</a>
+    <main class="main">
+        <div class="page-title dark-background" data-aos="fade">
+            <div class="container">
+                <h1>Create New Service</h1>
+                <nav class="breadcrumbs">
+                    <ol>
+                        <li><a href="#">Home</a></li>
+                        <li><a href="#">Services Admin</a></li>
+                        <li class="current">New</li>
+                    </ol>
+                </nav>
+            </div>
+        </div><section class="section">
+            <div class="container">
+                <div class="row justify-content-center">
+                    <div class="col-lg-8">
+                        <div class="card p-4">
+                            {# Including the form partial we create below #}
+                            {{ include('service/_form.html.twig', {'button_label': 'Create Service'}) }}
+                            
+                            <div class="mt-4">
+                                <a href="{{ path('app_service_index') }}" class="btn btn-outline-secondary">
+                                    <i class="bi bi-arrow-left"></i> Back to List
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
 {% endblock %}

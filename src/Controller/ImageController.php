@@ -121,6 +121,43 @@ public function upload(Request $request, string $entityType, int $entityId): Res
     ]);
 }
 
+
+ #[Route('/{id}', name: 'app_image_delete', methods: ['POST'])]
+    public function delete(Request $request, Image $image): Response
+    {
+        // Security check: Ensure the request is a valid POST request (CSRF protection)
+        if ($this->isCsrfTokenValid('delete' . $image->getId(), $request->request->get('_token'))) {
+            
+            // 1. Determine the parent entity for redirection
+            $parentEntity = $image->getRoom() ?? $image->getService();
+            $entityType = $image->getRoom() ? 'room' : 'service';
+            $entityId = $parentEntity->getId();
+
+            // 2. Remove from database
+            $this->entityManager->remove($image);
+            $this->entityManager->flush();
+
+            // 3. Delete the physical file
+            $filePath = $this->getParameter('kernel.project_dir') . '/public/uploads/images/' . $image->getFilename();
+            if (file_exists($filePath)) {
+                unlink($filePath);
+            }
+
+            $this->addFlash('success', 'Image deleted successfully.');
+            
+            // 4. Redirect back to the parent entity's show page
+            if ($entityType === 'room') {
+                return $this->redirectToRoute('app_room_show', ['id' => $entityId]);
+            } elseif ($entityType === 'service') {
+                return $this->redirectToRoute('app_service_show', ['id' => $entityId]);
+            }
+        }
+
+        $this->addFlash('error', 'Invalid CSRF token.');
+        // Fallback redirect (should not happen with correct token)
+        return $this->redirectToRoute('app_room_index'); 
+    }
+
     /**
      * Helper function to retrieve the parent entity.
      */

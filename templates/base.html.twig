@@ -28,10 +28,12 @@
   <link href="{{ asset('assets/vendor/swiper/swiper-bundle.min.css') }}" rel="stylesheet">
 
   {# Main CSS File - Path updated with asset() #}
-  <link href="{{ asset('assets/css/main.css') }}" rel="stylesheet">
+ 
   
   {# This block allows pages to add custom CSS links #}
-  {% block stylesheets %}{% endblock %}
+  {% block stylesheets %}
+  <link href="{{ asset('assets/css/style.css') }}" rel="stylesheet">
+  {% endblock %}
 
 </head>
 
@@ -102,6 +104,7 @@
   {# ---------------------------------------------------------------- #}
   <main class="main">
     {# This is where the content of each specific page (like index.html.twig or rooms.html.twig ) will be inserted #}
+    
     {% block body %}{% endblock %}
   </main>
 

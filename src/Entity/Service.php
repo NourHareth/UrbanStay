@@ -43,6 +43,15 @@ class Service
     #[ORM\OneToMany(targetEntity: Image::class, mappedBy: 'service')]
     private Collection $images;
 
+    #[ORM\Column(type: 'string', length: 255, nullable: true)]
+    private ?string $servtime = null;
+
+    #[ORM\Column(length: 500, nullable: true)]
+    private ?string $category = null;
+
+    #[ORM\Column(length: 500, nullable: true)]
+    private ?string $location = null;
+
     public function __construct()
     {
         $this->reservations = new ArrayCollection();
@@ -171,6 +180,44 @@ class Service
                 $image->setService(null);
             }
         }
+
+        return $this;
+    }
+ 
+    public function getServtime(): ?string
+    {
+        return $this->servtime;
+    }
+
+    public function setServtime(?string $servtime): self
+    {
+        $this->servtime = $servtime;
+
+        return $this;
+    }
+
+  
+
+    public function getCategory(): ?string
+    {
+        return $this->category;
+    }
+
+    public function setCategory(?string $category): static
+    {
+        $this->category = $category;
+
+        return $this;
+    }
+
+    public function getLocation(): ?string
+    {
+        return $this->location;
+    }
+
+    public function setLocation(?string $location): static
+    {
+        $this->location = $location;
 
         return $this;
     }
