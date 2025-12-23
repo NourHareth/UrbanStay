@@ -1,43 +1,123 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Event index{% endblock %}
+{% block title %}Amenities - Grandoria Luxury Hotel{% endblock %}
 
 {% block body %}
-    <h1>Event index</h1>
+<style>
+    /* Styles personnalisés Grandoria */
+    .text-grandoria { color: #5c3d2e !important; }
+    
+    /* Bouton Créer en Marron */
+    .btn-create-event {
+        background-color: #5c3d2e !important;
+        color: white !important;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 5px;
+        text-decoration: none;
+        transition: 0.3s;
+    }
+    .btn-create-event:hover {
+        background-color: #4a3125 !important;
+    }
 
-    <table class="table">
-        <thead>
-            <tr>
-                <th>Id</th>
-                <th>Name</th>
-                <th>Description</th>
-                <th>Date</th>
-                <th>Location</th>
-                <th>Price</th>
-                <th>actions</th>
-            </tr>
-        </thead>
-        <tbody>
-        {% for event in events %}
-            <tr>
-                <td>{{ event.id }}</td>
-                <td>{{ event.name }}</td>
-                <td>{{ event.description }}</td>
-                <td>{{ event.date ? event.date|date('Y-m-d H:i:s') : '' }}</td>
-                <td>{{ event.location }}</td>
-                <td>{{ event.price }}</td>
-                <td>
-                    <a href="{{ path('app_event_show', {'id': event.id}) }}">show</a>
-                    <a href="{{ path('app_event_edit', {'id': event.id}) }}">edit</a>
-                </td>
-            </tr>
-        {% else %}
-            <tr>
-                <td colspan="7">no records found</td>
-            </tr>
-        {% endfor %}
-        </tbody>
-    </table>
+    /* Boutons des cartes en Beige/Doré */
+    .btn-grandoria-gold {
+        background-color: #b68d40 !important;
+        color: white !important;
+        border: none;
+    }
+    .btn-outline-grandoria {
+        border: 1px solid #b68d40 !important;
+        color: #b68d40 !important;
+    }
+    .btn-outline-grandoria:hover {
+        background-color: #b68d40 !important;
+        color: white !important;
+    }
 
-    <a href="{{ path('app_event_new') }}">Create new</a>
+    .badge-price {
+        background-color: #f4f1de !important;
+        color: #5c3d2e !important;
+        border: 1px solid #b68d40;
+    }
+</style>
+
+<main class="main">
+
+    <div class="page-title bg-white py-4">
+        <div class="container d-lg-flex justify-content-between align-items-center">
+            <h1 class="mb-2 mb-lg-0 text-dark fw-bold">Events</h1>
+            <nav class="breadcrumbs">
+                <ol class="breadcrumb mb-0">
+                    <li class="breadcrumb-item"><a href="{{ path('app_home') }}">Home</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Events</li>
+                </ol>
+            </nav>
+        </div>
+    </div>
+
+    <section id="amenities" class="amenities section">
+        <div class="container" data-aos="fade-up">
+            
+            {# --- Bouton Create au-dessus des images, à droite, en marron --- #}
+            <div class="d-flex justify-content-end mb-4">
+                <a href="{{ path('app_event_new') }}" class="btn-create-event shadow-sm">
+                    <i class="bi bi-plus-circle me-2"></i> Create New Event
+                </a>
+            </div>
+
+            <div class="row gy-4">
+                {% for event in events %}
+                <div class="col-lg-6">
+                    <div class="amenity-card shadow-sm h-100 border-0 bg-white">
+                        
+                        <div class="amenity-image">
+                            {% if event.images|length > 0 %}
+                                <img src="{{ asset('uploads/images/' ~ event.images|first.filename) }}" alt="{{ event.name }}" class="img-fluid w-100" style="height: 280px; object-fit: cover;">
+                            {% else %}
+                                <img src="{{ asset('assets/img/hotel/default-event.webp') }}" alt="Default" class="img-fluid w-100" style="height: 280px; object-fit: cover;">
+                            {% endif %}
+                        </div>
+
+                        <div class="amenity-content p-4">
+                            <div class="d-flex justify-content-between align-items-start mb-3">
+                                <h3 class="text-grandoria fw-bold mb-0">{{ event.name }}</h3>
+                                <span class="badge badge-price fs-6">${{ event.price }}</span>
+                            </div>
+                            
+                            <p class="text-muted">{{ event.description|length > 150 ? event.description|slice(0, 150) ~ '...' : event.description }}</p>
+                            
+                            <ul class="list-unstyled mt-3">
+                                <li class="mb-2"><i class="bi bi-geo-alt text-grandoria me-2"></i> {{ event.location }}</li>
+                                <li><i class="bi bi-calendar-event text-grandoria me-2"></i> {{ event.date ? event.date|date('d M Y, H:i') : 'TBA' }}</li>
+                            </ul>
+
+                            <div class="mt-4 border-top pt-3 d-flex justify-content-between align-items-center">
+                                <small class="text-muted">
+                                    <i class="bi bi-people me-1"></i> {{ event.reservations|default([])|length }} Participants
+                                </small>
+                                
+                                <div class="d-flex gap-2">
+                                    <a href="{{ path('app_event_show', {'id': event.id}) }}" class="btn btn-outline-grandoria btn-sm">
+                                        View Details
+                                    </a>
+                                    <a href="{{ path('app_event_edit', {'id': event.id}) }}" class="btn btn-grandoria-gold btn-sm shadow-sm">
+                                        <i class="bi bi-pencil"></i> Edit
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% else %}
+                <div class="col-12 text-center py-5">
+                    <p class="text-muted">No events found.</p>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+</main>
 {% endblock %}

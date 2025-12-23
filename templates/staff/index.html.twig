@@ -1,39 +1,67 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Staff index{% endblock %}
+{% block title %}Notre Équipe - Grandoria{% endblock %}
 
 {% block body %}
-    <h1>Staff index</h1>
+<style>
+    /* Couleurs personnalisées pour assortir au template Grandoria */
+    .text-grandoria { color: #5c3d2e !important; } /* Marron foncé */
+    .bg-grandoria { background-color: #5c3d2e !important; color: white !important; }
+    .btn-grandoria { background-color: #b68d40 !important; color: white !important; border: none; } /* Doré/Beige foncé */
+    .btn-grandoria:hover { background-color: #a07a35 !important; color: white; }
+    .badge-poste { background-color: #f4f1de !important; color: #5c3d2e !important; border: 1px solid #e0d9b5; }
+</style>
 
-    <table class="table">
-        <thead>
-            <tr>
-                <th>Id</th>
-                <th>Nom</th>
-                <th>Poste</th>
-                <th>Numtél</th>
-                <th>actions</th>
-            </tr>
-        </thead>
-        <tbody>
-        {% for staff in staff %}
-            <tr>
-                <td>{{ staff.id }}</td>
-                <td>{{ staff.nom }}</td>
-                <td>{{ staff.poste }}</td>
-                <td>{{ staff.numtél }}</td>
-                <td>
-                    <a href="{{ path('app_staff_show', {'id': staff.id}) }}">show</a>
-                    <a href="{{ path('app_staff_edit', {'id': staff.id}) }}">edit</a>
-                </td>
-            </tr>
+<div class="container mt-5">
+    {# En-tête avec bouton d'ajout assorti #}
+    <div class="d-flex justify-content-between align-items-center mb-5">
+        <h1 class="fw-bold text-grandoria"><i class="bi bi-people-fill"></i> Notre Équipe</h1>
+        <a href="{{ path('app_staff_new') }}" class="btn btn-grandoria shadow-sm">
+            <i class="bi bi-plus-circle"></i> Ajouter un membre
+        </a>
+    </div>
+
+    <div class="row gy-4">
+        {% for s in staff %}
+            <div class="col-md-4 col-sm-6">
+                <div class="card h-100 border-0 shadow-sm text-center p-3" style="background-color: #faf9f6;">
+                    {# Icône de profil en marron #}
+                    <div class="card-img-top mt-3">
+                        <i class="bi bi-person-badge text-grandoria" style="font-size: 4rem;"></i>
+                    </div>
+
+                    <div class="card-body">
+                        <h5 class="card-title fw-bold text-grandoria">{{ s.nom }}</h5>
+                        {# Badge beige clair #}
+                        <p class="badge badge-poste mb-3">{{ s.poste }}</p>
+                        
+                        <hr class="w-25 mx-auto" style="color: #b68d40;">
+
+                        <p class="card-text mt-3">
+                            <i class="bi bi-telephone-fill text-grandoria me-2"></i>
+                            <strong class="text-grandoria">Contact :</strong> {{ s.numtel }}
+                        </p>
+
+                        {# Boutons d'action assortis #}
+                        <div class="d-flex justify-content-center gap-2 mt-4">
+                            <a href="{{ path('app_staff_show', {'id': s.id}) }}" class="btn btn-outline-secondary btn-sm">
+                                <i class="bi bi-eye"></i> Voir
+                            </a>
+                            <a href="{{ path('app_staff_edit', {'id': s.id}) }}" class="btn btn-grandoria btn-sm">
+                                <i class="bi bi-pencil-square"></i> Modifier
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
         {% else %}
-            <tr>
-                <td colspan="5">no records found</td>
-            </tr>
+            <div class="col-12 text-center py-5">
+                <div class="alert alert-light border shadow-sm">
+                    <i class="bi bi-exclamation-circle fs-1 text-muted"></i>
+                    <p class="mt-3 fs-5 text-grandoria">Aucun membre du personnel enregistré.</p>
+                </div>
+            </div>
         {% endfor %}
-        </tbody>
-    </table>
-
-    <a href="{{ path('app_staff_new') }}">Create new</a>
+    </div>
+</div>
 {% endblock %}

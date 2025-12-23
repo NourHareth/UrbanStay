@@ -1,11 +1,47 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}New Staff{% endblock %}
+{% block title %}Nouveau Personnel - Grandoria{% endblock %}
 
 {% block body %}
-    <h1>Create new Staff</h1>
+<style>
+    .page-header-staff {
+        background-color: #5c3d2e; /* Marron Grandoria */
+        color: white;
+        padding: 60px 0 100px 0;
+        margin-bottom: 0;
+    }
+    .page-header-staff h1 {
+        font-weight: bold;
+        padding-left: 2rem;
+    }
+    .form-container-overlap {
+        max-width: 900px;
+        margin: -60px auto 50px auto;
+        background: white;
+        padding: 20px;
+        border-radius: 10px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        position: relative;
+        z-index: 10;
+    }
+</style>
 
-    {{ include('staff/_form.html.twig') }}
+<div class="page-header-staff">
+    <div class="container">
+        <h1>Create new Staff</h1>
+    </div>
+</div>
 
-    <a href="{{ path('app_staff_index') }}">back to list</a>
+<div class="container">
+    <div class="form-container-overlap">
+        {{ include('staff/_form.html.twig') }}
+    </div>
+
+    <div class="text-center mt-4 mb-5">
+        <a href="{{ path('app_staff_index') }}" class="text-muted text-decoration-none">
+            <i class="bi bi-arrow-left"></i> Back to list
+        </a>
+    </div>
+</div>
 {% endblock %}
+

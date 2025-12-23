@@ -14,7 +14,7 @@ class StaffType extends AbstractType
         $builder
             ->add('nom')
             ->add('poste')
-            ->add('numtél')
+            ->add('numtel')
         ;
     }
 

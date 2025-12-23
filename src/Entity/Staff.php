@@ -22,7 +22,7 @@ class Staff
     private ?string $poste = null;
 
     #[ORM\Column(length: 255)]
-    private ?string $numtél = null;
+    private ?string $numtel = null;
 
     /**
      * @var Collection<int, Reservation>
@@ -64,14 +64,14 @@ class Staff
         return $this;
     }
 
-    public function getNumtél(): ?string
+    public function getNumtel(): ?string
     {
-        return $this->numtél;
+        return $this->numtel;
     }
 
-    public function setNumtél(string $numtél): static
+    public function setNumtel(string $numtel): static
     {
-        $this->numtél = $numtél;
+        $this->numtel = $numtel;
 
         return $this;
     }
