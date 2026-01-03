@@ -3,79 +3,78 @@
 namespace App\Controller;
 
 use App\Entity\Payment;
-use App\Form\PaymentType;
-use App\Repository\PaymentRepository;
+use App\Entity\Reservation;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Component\Security\Http\Attribute\IsGranted;
 
-#[Route('/payment')]
-final class PaymentController extends AbstractController
+class PaymentController extends AbstractController
 {
-    #[Route(name: 'app_payment_index', methods: ['GET'])]
-    public function index(PaymentRepository $paymentRepository): Response
+    #[IsGranted('ROLE_USER')]
+    #[Route('/payment/new', name: 'app_payment_new', methods: ['GET', 'POST'])]
+    public function new(Request $request, EntityManagerInterface $em): Response
     {
-        return $this->render('payment/index.html.twig', [
-            'payments' => $paymentRepository->findAll(),
-        ]);
-    }
+        $reservationId = $request->query->get('reservationId');
 
-    #[Route('/new', name: 'app_payment_new', methods: ['GET', 'POST'])]
-    public function new(Request $request, EntityManagerInterface $entityManager): Response
-    {
-        $payment = new Payment();
-        $form = $this->createForm(PaymentType::class, $payment);
-        $form->handleRequest($request);
+        if (!$reservationId) {
+            throw $this->createNotFoundException('Reservation ID missing');
+        }
 
-        if ($form->isSubmitted() && $form->isValid()) {
-            $entityManager->persist($payment);
-            $entityManager->flush();
+        $reservation = $em->getRepository(Reservation::class)->find($reservationId);
 
-            return $this->redirectToRoute('app_payment_index', [], Response::HTTP_SEE_OTHER);
+        if (!$reservation) {
+            throw $this->createNotFoundException('Reservation not found');
+        }
+
+        if ($reservation->getUser() !== $this->getUser()) {
+            throw $this->createAccessDeniedException();
+        }
+
+        if ($request->isMethod('POST')) {
+
+            $method = $request->request->get('method');
+
+            if (!in_array($method, ['cash', 'card'], true)) {
+                $this->addFlash('error', 'Invalid payment method.');
+                return $this->redirectToRoute('app_payment_new', [
+                    'reservationId' => $reservationId
+                ]);
+            }
+
+            $payment = new Payment();
+            $payment->setMontant($reservation->getTotalPrice());
+            $payment->setMethode($method);
+            $payment->setStatut('paid');
+            $payment->setReservation($reservation);
+
+            $reservation->setPayment($payment);
+
+            if ($method === 'cash') {
+                $reservation->setStatut(Reservation::STATUS_PENDING_CASH);
+            } else {
+                $reservation->setStatut(Reservation::STATUS_PAID);
+            }
+
+            $em->persist($payment);
+            $em->flush();
+
+            return $this->redirectToRoute('app_payment_success');
         }
 
         return $this->render('payment/new.html.twig', [
-            'payment' => $payment,
-            'form' => $form,
+            'reservation' => $reservation,
+            'room'        => $reservation->getRoom(),
+            'total'       => $reservation->getTotalPrice(),
         ]);
     }
 
-    #[Route('/{id}', name: 'app_payment_show', methods: ['GET'])]
-    public function show(Payment $payment): Response
+    #[IsGranted('ROLE_USER')]
+    #[Route('/payment/success', name: 'app_payment_success')]
+    public function success(): Response
     {
-        return $this->render('payment/show.html.twig', [
-            'payment' => $payment,
-        ]);
-    }
-
-    #[Route('/{id}/edit', name: 'app_payment_edit', methods: ['GET', 'POST'])]
-    public function edit(Request $request, Payment $payment, EntityManagerInterface $entityManager): Response
-    {
-        $form = $this->createForm(PaymentType::class, $payment);
-        $form->handleRequest($request);
-
-        if ($form->isSubmitted() && $form->isValid()) {
-            $entityManager->flush();
-
-            return $this->redirectToRoute('app_payment_index', [], Response::HTTP_SEE_OTHER);
-        }
-
-        return $this->render('payment/edit.html.twig', [
-            'payment' => $payment,
-            'form' => $form,
-        ]);
-    }
-
-    #[Route('/{id}', name: 'app_payment_delete', methods: ['POST'])]
-    public function delete(Request $request, Payment $payment, EntityManagerInterface $entityManager): Response
-    {
-        if ($this->isCsrfTokenValid('delete'.$payment->getId(), $request->getPayload()->getString('_token'))) {
-            $entityManager->remove($payment);
-            $entityManager->flush();
-        }
-
-        return $this->redirectToRoute('app_payment_index', [], Response::HTTP_SEE_OTHER);
+        return $this->render('payment/success.html.twig');
     }
 }

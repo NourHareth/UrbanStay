@@ -1,0 +1,38 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Book Room{% endblock %}
+
+{% block body %}
+<div class="container mt-5">
+
+    <h1 class="mb-4">
+        Book Room {{ room.number }}
+    </h1>
+
+    <p>
+        <strong>Price per night:</strong>
+        ${{ room.price|number_format(2, '.', ',') }}
+    </p>
+
+    {{ form_start(form) }}
+
+        <div class="mb-3">
+            {{ form_row(form.dateArrivee) }}
+        </div>
+
+        <div class="mb-3">
+            {{ form_row(form.dateDepart) }}
+        </div>
+
+        <div class="mb-3">
+            {{ form_row(form.nombrePersonnes) }}
+        </div>
+
+        <button class="btn btn-primary">
+            Confirm Reservation
+        </button>
+
+    {{ form_end(form) }}
+
+</div>
+{% endblock %}
