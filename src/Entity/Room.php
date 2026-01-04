@@ -126,6 +126,28 @@ class Room
         return $this->images;
     }
 
+     public function addImage(Image $image): static
+    {
+        if (!$this->images->contains($image)) {
+            $this->images->add($image);
+            $image->setRoom($this);
+        }
+
+        return $this;
+    }
+
+    public function removeImage(Image $image): static
+    {
+        if ($this->images->removeElement($image)) {
+            // set the owning side to null (unless already changed)
+            if ($image->getRoom() === $this) {
+                $image->setRoom(null);
+            }
+        }
+
+        return $this;
+    }
+
     public function getSize(): ?float
     {
         return $this->size;
