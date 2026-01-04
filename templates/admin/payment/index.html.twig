@@ -1,0 +1,42 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Manage Payments{% endblock %}
+
+{% block body %}
+<div class="container mt-5">
+
+    <h1 class="mb-4">Payments</h1>
+
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>User</th>
+                <th>Reservation</th>
+                <th>Amount</th>
+                <th>Method</th>
+                <th>Status</th>
+                <th>Date</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for p in payments %}
+                <tr>
+                    <td>{{ p.id }}</td>
+                    <td>{{ p.reservation.user.email }}</td>
+                    <td>#{{ p.reservation.id }}</td>
+                    <td>${{ p.montant }}</td>
+                    <td>{{ p.methode }}</td>
+                    <td>{{ p.statut }}</td>
+                   
+                </tr>
+            {% else %}
+                <tr>
+                    <td colspan="7">No payments found.</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+</div>
+{% endblock %}

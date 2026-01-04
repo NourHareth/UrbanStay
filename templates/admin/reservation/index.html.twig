@@ -1,0 +1,44 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Manage Reservations{% endblock %}
+
+{% block body %}
+<div class="container mt-5">
+
+    <h1 class="mb-4">Reservations</h1>
+
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>User</th>
+                <th>Room</th>
+                <th>Dates</th>
+                <th>Total</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for r in reservations %}
+                <tr>
+                    <td>{{ r.id }}</td>
+                    <td>{{ r.user.email }}</td>
+                    <td>{{ r.room.number }}</td>
+                    <td>
+                        {{ r.dateArrivee|date('Y-m-d') }}
+                        →
+                        {{ r.dateDepart|date('Y-m-d') }}
+                    </td>
+                    <td>${{ r.totalPrice }}</td>
+                    <td>{{ r.statut }}</td>
+                </tr>
+            {% else %}
+                <tr>
+                    <td colspan="6">No reservations found.</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+</div>
+{% endblock %}

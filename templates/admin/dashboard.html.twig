@@ -1,0 +1,55 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Admin Dashboard{% endblock %}
+
+{% block body %}
+<div class="container mt-5">
+
+    <h1 class="mb-4">Admin Dashboard</h1>
+
+    <div class="row g-4">
+
+        <div class="col-md-3">
+            <div class="card text-center">
+                <div class="card-body">
+                    <h5>Rooms</h5>
+                    <p>{{ rooms }}</p>
+                    <a href="{{ path('app_room_index') }}" class="btn btn-sm btn-primary">Manage</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card text-center">
+                <div class="card-body">
+                    <h5>Staff</h5>
+                    <p>{{ staff }}</p>
+                    <a href="{{ path('app_staff_index') }}" class="btn btn-sm btn-primary">Manage</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card text-center">
+                <div class="card-body">
+                    <h5>Reservations</h5>
+                    <p>{{ reservations }}</p>
+                    <a href="{{ path('admin_reservations') }}" class="btn btn-sm btn-primary">Manage</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card text-center">
+                <div class="card-body">
+                    <h5>Payments</h5>
+                    <p>{{ payments }}</p>
+                    <a href="{{ path('admin_payments') }}" class="btn btn-sm btn-primary">Manage</a>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+{% endblock %}

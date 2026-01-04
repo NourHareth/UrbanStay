@@ -10,6 +10,7 @@ use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Component\Security\Http\Attribute\IsGranted;
 
 #[Route('/service')]
 final class ServiceController extends AbstractController
@@ -22,8 +23,9 @@ final class ServiceController extends AbstractController
         ]);
     }
 
+    #[IsGranted('ROLE_ADMIN')]
     #[Route('/new', name: 'app_service_new', methods: ['GET', 'POST'])]
-   /* public function new(Request $request, EntityManagerInterface $entityManager): Response
+    public function new(Request $request, EntityManagerInterface $entityManager): Response
     {
         $service = new Service();
         $form = $this->createForm(ServiceType::class, $service);
@@ -33,7 +35,7 @@ final class ServiceController extends AbstractController
             $entityManager->persist($service);
             $entityManager->flush();
 
-            return $this->redirectToRoute('app_service_index', [], Response::HTTP_SEE_OTHER);
+            return $this->redirectToRoute('app_service_index');
         }
 
         return $this->render('service/new.html.twig', [
@@ -41,48 +43,7 @@ final class ServiceController extends AbstractController
             'form' => $form,
         ]);
     }
-*/
-public function new(Request $request, EntityManagerInterface $entityManager): Response
-{
-    $service = new Service();
-    $form = $this->createForm(ServiceType::class, $service);
-    $form->handleRequest($request);
 
-    if ($form->isSubmitted() && $form->isValid()) {
-        
-        /** @var string|null $day */
-        $day = $form->get('day_of_week')->getData();
-        
-        /** @var \DateTimeInterface|null $start */
-        $start = $form->get('start_time')->getData();
-        
-        /** @var \DateTimeInterface|null $end */
-        $end = $form->get('end_time')->getData();
-
-        // Check if all fields are filled before combining
-        if ($day && $start && $end) {
-            $formattedTime = sprintf(
-                "%s from %s to %s",
-                $day,
-                $start->format('H:i'),
-                $end->format('H:i')
-            );
-
-            // This sets the final string into your actual database column
-            $service->setServtime($formattedTime);
-        }
-
-        $entityManager->persist($service);
-        $entityManager->flush();
-
-        return $this->redirectToRoute('app_service_index', [], Response::HTTP_SEE_OTHER);
-    }
-
-    return $this->render('service/new.html.twig', [
-        'service' => $service,
-        'form' => $form,
-    ]);
-}
     #[Route('/{id}', name: 'app_service_show', methods: ['GET'])]
     public function show(Service $service): Response
     {
@@ -91,6 +52,7 @@ public function new(Request $request, EntityManagerInterface $entityManager): Re
         ]);
     }
 
+    #[IsGranted('ROLE_ADMIN')]
     #[Route('/{id}/edit', name: 'app_service_edit', methods: ['GET', 'POST'])]
     public function edit(Request $request, Service $service, EntityManagerInterface $entityManager): Response
     {
@@ -99,8 +61,7 @@ public function new(Request $request, EntityManagerInterface $entityManager): Re
 
         if ($form->isSubmitted() && $form->isValid()) {
             $entityManager->flush();
-
-            return $this->redirectToRoute('app_service_index', [], Response::HTTP_SEE_OTHER);
+            return $this->redirectToRoute('app_service_index');
         }
 
         return $this->render('service/edit.html.twig', [
@@ -109,14 +70,15 @@ public function new(Request $request, EntityManagerInterface $entityManager): Re
         ]);
     }
 
+    #[IsGranted('ROLE_ADMIN')]
     #[Route('/{id}', name: 'app_service_delete', methods: ['POST'])]
     public function delete(Request $request, Service $service, EntityManagerInterface $entityManager): Response
     {
-        if ($this->isCsrfTokenValid('delete'.$service->getId(), $request->getPayload()->getString('_token'))) {
+        if ($this->isCsrfTokenValid('delete'.$service->getId(), $request->request->get('_token'))) {
             $entityManager->remove($service);
             $entityManager->flush();
         }
 
-        return $this->redirectToRoute('app_service_index', [], Response::HTTP_SEE_OTHER);
+        return $this->redirectToRoute('app_service_index');
     }
 }

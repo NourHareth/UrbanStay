@@ -1,181 +1,127 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Amenities - Grandoria Luxury Hotel{% endblock %}
+{% block title %}Services - Grandoria Luxury Hotel{% endblock %}
 
 {% block body %}
+<main class="main">
 
-  <main class="main">
+  <!-- ================= PAGE TITLE ================= -->
+  <div class="page-title light-background">
+    <div class="container d-lg-flex justify-content-between align-items-center">
+      <h1 class="mb-2 mb-lg-0">Services</h1>
+      <nav class="breadcrumbs">
+        <ol>
+          <li><a href="{{ path('app_home') }}">Home</a></li>
+          <li class="current">Services</li>
+        </ol>
+      </nav>
+    </div>
+  </div>
 
-     <!-- Page Title -->
-    <div class="page-title light-background">
-      <div class="container d-lg-flex justify-content-between align-items-center">
-        <h1 class="mb-2 mb-lg-0">Service</h1>
-        <nav class="breadcrumbs">
-          <ol>
-            <li><a href="{{ path('app_home') }}">Home</a></li>
-            <li class="current">Services</li>
-          </ol>
-        </nav>
-      </div>
-    </div><!-- End Page Title -->
+  <!-- ================= SERVICES SECTION ================= -->
+  <section id="amenities" class="amenities section">
 
+    <div class="container" data-aos="fade-up">
 
-    <!-- Amenities Section -->
-    <section id="amenities" class="amenities section">
-<div class="about-actions">
-
-    <a href="{{ path('app_service_new') }}" class="btn-primary">
-        <i class="bi bi-plus-circle me-2"></i> Create New Service
-    </a>
-</div>
-
-      <div class="container" data-aos="fade-up" data-aos-delay="100">
-        
-    
-            <div class="row gy-4">
-
-                {% for service in services %}
-                <div class="col-lg-6" data-aos="fade-up" data-aos-delay="{{ loop.index * 100 }}">
-                    <div class="amenity-card shadow-sm h-100">
-                        
-                        {# --- Image Logic --- #}
-                        <div class="amenity-image">
-                            {% if service.images|length > 0 %}
-                                <img src="{{ asset('uploads/images/' ~ service.images|first.filename) }}" alt="{{ service.nom }}" class="img-fluid">
-                            {% else %}
-                                {# Fallback to a placeholder if no image exists #}
-                                <img src="{{ asset('assets/img/hotel/default-service.webp') }}" alt="Default" class="img-fluid">
-                            {% endif %}
-                        </div>
-
-                        <div class="amenity-content">
-                            <div class="d-flex justify-content-between align-items-start">
-                                <h3>{{ service.nom }}</h3>
-                                <span class="badge bg-success">${{ service.price }}</span>
-                            </div>
-                            
-                            <p>{{ service.description|length > 150 ? service.description|slice(0, 150) ~ '...' : service.description }}</p>
-                            
-                            <ul class="amenity-features">
-                                <li><i class="bi bi-geo-alt"></i> {{ service.location }}</li>
-                                <li><i class="bi bi-clock"></i> {{ service.servtime }}</li>
-                                <li><i class="bi bi-tag"></i> Category: {{ service.category }}</li>
-                            </ul>
-
-                            <div class="mt-3 border-top pt-3 d-flex justify-content-between">
-                                <small class="text-muted">
-                                    <i class="bi bi-people"></i> {{ service.reservations|length }} Reservations
-                                </small>
-                                <a href="{{ path('app_service_show', {'id': service.id}) }}" class="btn btn-outline-primary btn-sm">
-                                    View Details
-                                </a>
-                                 <a href="{{ path('app_service_edit', {'id': service.id}) }}" class="btn btn-light btn-sm shadow-sm">
-                                    <i class="bi bi-pencil"></i> Edit
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-                </div>{% else %}
-                <div class="col-12 text-center py-5">
-                    <p class="text-muted">No services found. Start by creating one!</p>
-                </div>
-                {% endfor %}
-
-            </div>
+      {# ========= ADMIN ONLY : CREATE SERVICE ========= #}
+      {% if is_granted('ROLE_ADMIN') %}
+        <div class="d-flex justify-content-end mb-4">
+          <a href="{{ path('app_service_new') }}" class="btn btn-primary">
+            <i class="bi bi-plus-circle me-2"></i>
+            Create New Service
+          </a>
         </div>
+      {% endif %}
 
-        </div>
+      <div class="row gy-4">
 
-        <div class="row mt-5">
-          <div class="col-12" data-aos="fade-up" data-aos-delay="600">
-            <div class="amenities-grid">
-              <h3 class="text-center mb-4">Additional Free Hotel Services</h3>
-              <div class="row g-4">
-                <div class="col-lg-3 col-md-4 col-sm-6">
-                  <div class="service-item">
-                    <div class="service-icon">
-                      <i class="bi bi-wifi"></i>
-                    </div>
-                    <h4>Free Wi-Fi</h4>
-                    <p>High-speed internet throughout the property</p>
+        {% for service in services %}
+          <div class="col-lg-6">
+            <div class="amenity-card shadow-sm h-100">
+
+              <!-- IMAGE -->
+              <div class="amenity-image">
+                {% if service.images|length > 0 %}
+                  <img
+                    src="{{ asset('uploads/images/' ~ service.images|first.filename) }}"
+                    alt="{{ service.nom }}"
+                    class="img-fluid"
+                  >
+                {% else %}
+                  <img
+                    src="{{ asset('assets/img/hotel/default-service.webp') }}"
+                    alt="Default Service"
+                    class="img-fluid"
+                  >
+                {% endif %}
+              </div>
+
+              <!-- CONTENT -->
+              <div class="amenity-content">
+                <div class="d-flex justify-content-between align-items-start">
+                  <h3 class="mb-0">{{ service.nom }}</h3>
+                  <span class="badge bg-success">${{ service.price }}</span>
+                </div>
+
+                <p class="mt-2">
+                  {{ service.description|length > 150
+                    ? service.description|slice(0, 150) ~ '...'
+                    : service.description
+                  }}
+                </p>
+
+                <ul class="amenity-features">
+                  <li><i class="bi bi-geo-alt"></i> {{ service.location }}</li>
+                  <li><i class="bi bi-clock"></i> {{ service.servtime }}</li>
+                  <li><i class="bi bi-tag"></i> Category: {{ service.category }}</li>
+                </ul>
+
+                <!-- FOOTER -->
+                <div class="mt-3 border-top pt-3 d-flex justify-content-between align-items-center">
+                  <small class="text-muted">
+                    <i class="bi bi-people"></i>
+                    {{ service.reservations|length }} Reservations
+                  </small>
+
+                  <div class="d-flex gap-2">
+                    <a
+                      href="{{ path('app_service_show', {'id': service.id}) }}"
+                      class="btn btn-outline-primary btn-sm"
+                    >
+                      View Details
+                    </a>
+
+                    {# ===== ADMIN ONLY : EDIT ===== #}
+                    {% if is_granted('ROLE_ADMIN') %}
+                      <a
+                        href="{{ path('app_service_edit', {'id': service.id}) }}"
+                        class="btn btn-light btn-sm shadow-sm"
+                      >
+                        <i class="bi bi-pencil"></i> Edit
+                      </a>
+                    {% endif %}
                   </div>
                 </div>
-                <div class="col-lg-3 col-md-4 col-sm-6">
-                  <div class="service-item">
-                    <div class="service-icon">
-                      <i class="bi bi-car-front"></i>
-                    </div>
-                    <h4>Valet Parking</h4>
-                    <p>Complimentary valet service for all guests</p>
-                  </div>
-                </div>
-                <div class="col-lg-3 col-md-4 col-sm-6">
-                  <div class="service-item">
-                    <div class="service-icon">
-                      <i class="bi bi-airplane"></i>
-                    </div>
-                    <h4>Airport Shuttle</h4>
-                    <p>Scheduled transfers to major airports</p>
-                  </div>
-                </div>
-                <div class="col-lg-3 col-md-4 col-sm-6">
-                  <div class="service-item">
-                    <div class="service-icon">
-                      <i class="bi bi-headset"></i>
-                    </div>
-                    <h4>Concierge</h4>
-                    <p>24/7 assistance for reservations and tours</p>
-                  </div>
-                </div>
-                <div class="col-lg-3 col-md-4 col-sm-6">
-                  <div class="service-item">
-                    <div class="service-icon">
-                      <i class="bi bi-bell"></i>
-                    </div>
-                    <h4>Room Service</h4>
-                    <p>Gourmet dining delivered to your room</p>
-                  </div>
-                </div>
-                <div class="col-lg-3 col-md-4 col-sm-6">
-                  <div class="service-item">
-                    <div class="service-icon">
-                      <i class="bi bi-shield-check"></i>
-                    </div>
-                    <h4>Safe Deposit</h4>
-                    <p>Secure storage for your valuables</p>
-                  </div>
-                </div>
-                <div class="col-lg-3 col-md-4 col-sm-6">
-                  <div class="service-item">
-                    <div class="service-icon">
-                      <i class="bi bi-translate"></i>
-                    </div>
-                    <h4>Multilingual Staff</h4>
-                    <p>Service in English, Spanish, French, and more</p>
-                  </div>
-                </div>
-                <div class="col-lg-3 col-md-4 col-sm-6">
-                  <div class="service-item">
-                    <div class="service-icon">
-                      <i class="bi bi-heart-pulse"></i>
-                    </div>
-                    <h4>Pet Friendly</h4>
-                    <p>Welcome amenities for your furry friends</p>
-                  </div>
-                </div>
+
               </div>
             </div>
           </div>
-        </div>
+        {% else %}
+          <div class="col-12 text-center py-5">
+            <p class="text-muted">No services found.</p>
+          </div>
+        {% endfor %}
 
       </div>
-       <div class="text-center mt-5" data-aos="fade-up">
-          <a href="{{ path('app_restaurant') }}"">
-             Explore Our Restaurant Menu <i bi bi-arrow-right-circle"></i>
-          </a>
-        </div>
+    </div>
 
-    </section><!-- /Amenities Section -->
+    <!-- ================= EXTRA LINK ================= -->
+    <div class="text-center mt-5" data-aos="fade-up">
+      <a href="{{ path('app_restaurant') }}">
+        Explore Our Restaurant Menu <i class="bi bi-arrow-right-circle"></i>
+      </a>
+    </div>
 
-  </main>
+  </section>
+</main>
 {% endblock %}

@@ -10,10 +10,14 @@ use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Component\Security\Http\Attribute\IsGranted;
 
 #[Route('/room')]
 final class RoomController extends AbstractController
 {
+    // ======================
+    // USER + ADMIN
+    // ======================
     #[Route(name: 'app_room_index', methods: ['GET'])]
     public function index(RoomRepository $roomRepository): Response
     {
@@ -22,6 +26,18 @@ final class RoomController extends AbstractController
         ]);
     }
 
+    #[Route('/{id}', name: 'app_room_show', methods: ['GET'])]
+    public function show(Room $room): Response
+    {
+        return $this->render('room/show.html.twig', [
+            'room' => $room,
+        ]);
+    }
+
+    // ======================
+    // ADMIN ONLY
+    // ======================
+    #[IsGranted('ROLE_ADMIN')]
     #[Route('/new', name: 'app_room_new', methods: ['GET', 'POST'])]
     public function new(Request $request, EntityManagerInterface $entityManager): Response
     {
@@ -42,14 +58,7 @@ final class RoomController extends AbstractController
         ]);
     }
 
-    #[Route('/{id}', name: 'app_room_show', methods: ['GET'])]
-    public function show(Room $room): Response
-    {
-        return $this->render('room/show.html.twig', [
-            'room' => $room,
-        ]);
-    }
-
+    #[IsGranted('ROLE_ADMIN')]
     #[Route('/{id}/edit', name: 'app_room_edit', methods: ['GET', 'POST'])]
     public function edit(Request $request, Room $room, EntityManagerInterface $entityManager): Response
     {
@@ -68,6 +77,7 @@ final class RoomController extends AbstractController
         ]);
     }
 
+    #[IsGranted('ROLE_ADMIN')]
     #[Route('/{id}', name: 'app_room_delete', methods: ['POST'])]
     public function delete(Request $request, Room $room, EntityManagerInterface $entityManager): Response
     {
@@ -78,5 +88,4 @@ final class RoomController extends AbstractController
 
         return $this->redirectToRoute('app_room_index', [], Response::HTTP_SEE_OTHER);
     }
-    
 }

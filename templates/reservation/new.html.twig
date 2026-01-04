@@ -3,32 +3,20 @@
 {% block title %}Book Room{% endblock %}
 
 {% block body %}
-<div class="container mt-5">
+<div class="container mt-5" style="max-width: 600px;">
 
-    <h1 class="mb-4">
-        Book Room {{ room.number }}
-    </h1>
+    <h1 class="mb-4">Book Room {{ room.number }}</h1>
 
-    <p>
-        <strong>Price per night:</strong>
-        ${{ room.price|number_format(2, '.', ',') }}
-    </p>
+    {% for message in app.flashes('error') %}
+        <div class="alert alert-danger">{{ message }}</div>
+    {% endfor %}
 
     {{ form_start(form) }}
 
-        <div class="mb-3">
-            {{ form_row(form.dateArrivee) }}
-        </div>
+        {{ form_row(form.dateArrivee) }}
+        {{ form_row(form.dateDepart) }}
 
-        <div class="mb-3">
-            {{ form_row(form.dateDepart) }}
-        </div>
-
-        <div class="mb-3">
-            {{ form_row(form.nombrePersonnes) }}
-        </div>
-
-        <button class="btn btn-primary">
+        <button class="btn btn-success w-100 mt-3">
             Confirm Reservation
         </button>
 

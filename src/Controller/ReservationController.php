@@ -5,6 +5,7 @@ namespace App\Controller;
 use App\Entity\Reservation;
 use App\Entity\Room;
 use App\Form\ReservationType;
+use App\Repository\ReservationRepository;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
@@ -12,8 +13,11 @@ use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
 
-class ReservationController extends AbstractController
+final class ReservationController extends AbstractController
 {
+    // =========================
+    // USER : CREATE RESERVATION
+    // =========================
     #[IsGranted('ROLE_USER')]
     #[Route('/reservation/new/{roomId}', name: 'app_reservation_new', methods: ['GET', 'POST'])]
     public function new(
@@ -33,15 +37,19 @@ class ReservationController extends AbstractController
 
         if ($form->isSubmitted() && $form->isValid()) {
 
-            $days = $reservation->getDateDepart()
-                ->diff($reservation->getDateArrivee())
-                ->days;
+            $arrival = $reservation->getDateArrivee();
+            $departure = $reservation->getDateDepart();
+
+            if (!$arrival || !$departure) {
+                $this->addFlash('error', 'Please select valid dates.');
+                return $this->redirectToRoute('app_reservation_new', ['roomId' => $roomId]);
+            }
+
+            $days = $departure->diff($arrival)->days;
 
             if ($days <= 0) {
-                $this->addFlash('error', 'Invalid dates selected.');
-                return $this->redirectToRoute('app_reservation_new', [
-                    'roomId' => $roomId
-                ]);
+                $this->addFlash('error', 'Check-out date must be after check-in.');
+                return $this->redirectToRoute('app_reservation_new', ['roomId' => $roomId]);
             }
 
             $reservation
@@ -61,6 +69,18 @@ class ReservationController extends AbstractController
         return $this->render('reservation/new.html.twig', [
             'form' => $form->createView(),
             'room' => $room,
+        ]);
+    }
+
+    // =========================
+    // ADMIN : LIST RESERVATIONS
+    // =========================
+    #[IsGranted('ROLE_ADMIN')]
+    #[Route('/admin/reservations', name: 'app_reservation_index', methods: ['GET'])]
+    public function index(ReservationRepository $reservationRepository): Response
+    {
+        return $this->render('admin/reservation/index.html.twig', [
+            'reservations' => $reservationRepository->findAll(),
         ]);
     }
 }
