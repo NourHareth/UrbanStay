@@ -1,127 +1,172 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Services - Grandoria Luxury Hotel{% endblock %}
+{% block title %}Our Services – Grandoria Luxury{% endblock %}
 
 {% block body %}
-<main class="main">
 
-  <!-- ================= PAGE TITLE ================= -->
-  <div class="page-title light-background">
-    <div class="container d-lg-flex justify-content-between align-items-center">
-      <h1 class="mb-2 mb-lg-0">Services</h1>
-      <nav class="breadcrumbs">
-        <ol>
-          <li><a href="{{ path('app_home') }}">Home</a></li>
-          <li class="current">Services</li>
-        </ol>
-      </nav>
-    </div>
+<style>
+/* ================= GRANDORIA SERVICES STYLE ================= */
+.services-header {
+  background: linear-gradient(135deg, #5c3d2e, #7a5238);
+  color: #fff;
+  padding: 60px 0;
+}
+
+.services-header h1 {
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+.service-card {
+  background: #ffffff;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.08);
+  transition: all .35s ease;
+  height: 100%;
+}
+
+.service-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 25px 55px rgba(0,0,0,0.15);
+}
+
+.service-image {
+  height: 220px;
+  background-size: cover;
+  background-position: center;
+}
+
+.service-body {
+  padding: 24px;
+}
+
+.service-title {
+  color: #5c3d2e;
+  font-weight: 600;
+}
+
+.service-category {
+  font-size: .85rem;
+  color: #b68d40;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+}
+
+.service-price {
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: #b68d40;
+}
+
+.btn-gold {
+  background: linear-gradient(135deg, #b68d40, #d6b46a);
+  border: none;
+  color: #fff;
+  border-radius: 30px;
+  padding: 8px 22px;
+}
+
+.btn-gold:hover {
+  background: linear-gradient(135deg, #a07a35, #c9a14f);
+  color: #fff;
+}
+
+.btn-outline-gold {
+  border: 1px solid #b68d40;
+  color: #b68d40;
+  border-radius: 30px;
+  padding: 8px 22px;
+}
+
+.btn-outline-gold:hover {
+  background: #b68d40;
+  color: #fff;
+}
+
+.admin-actions {
+  margin-top: 15px;
+}
+</style>
+
+<!-- ================= HEADER ================= -->
+<section class="services-header">
+  <div class="container text-center">
+    <h1>Our Premium Services</h1>
+    <p class="mt-2">Exclusive experiences crafted for your comfort</p>
+  </div>
+</section>
+
+<!-- ================= SERVICES ================= -->
+<section class="container my-5">
+  <div class="row g-4">
+
+    {% for service in services %}
+      <div class="col-lg-4 col-md-6">
+        <div class="service-card">
+
+          <!-- IMAGE -->
+          <div class="service-image"
+               style="background-image:url('{{ service.images|length > 0
+                 ? asset('uploads/images/' ~ service.images|first.filename)
+                 : asset('assets/img/hotel/amenities-3.webp') }}')">
+          </div>
+
+          <!-- BODY -->
+          <div class="service-body">
+            <span class="service-category">{{ service.category }}</span>
+            <h4 class="service-title mt-2">{{ service.nom }}</h4>
+
+            <p class="text-muted mt-2">
+              {{ service.description|length > 100
+                ? service.description|slice(0, 100) ~ '...'
+                : service.description }}
+            </p>
+
+            {% if service.servtime %}
+              <p class="small text-muted">
+                <i class="bi bi-clock"></i> {{ service.servtime }}
+              </p>
+            {% endif %}
+
+            <div class="d-flex justify-content-between align-items-center mt-3">
+              <div class="service-price">
+                ${{ service.price }}
+              </div>
+
+              <a href="{{ path('app_service_show', {id: service.id}) }}"
+                 class="btn btn-outline-gold btn-sm">
+                View Details
+              </a>
+            </div>
+
+            {% if is_granted('ROLE_ADMIN') %}
+              <div class="admin-actions text-end">
+                <a href="{{ path('app_service_edit', {id: service.id}) }}"
+                   class="btn btn-sm btn-outline-secondary">
+                  <i class="bi bi-pencil"></i> Edit
+                </a>
+              </div>
+            {% endif %}
+          </div>
+
+        </div>
+      </div>
+    {% else %}
+      <div class="col-12 text-center">
+        <p class="text-muted fst-italic">No services available at the moment.</p>
+      </div>
+    {% endfor %}
+
   </div>
 
-  <!-- ================= SERVICES SECTION ================= -->
-  <section id="amenities" class="amenities section">
-
-    <div class="container" data-aos="fade-up">
-
-      {# ========= ADMIN ONLY : CREATE SERVICE ========= #}
-      {% if is_granted('ROLE_ADMIN') %}
-        <div class="d-flex justify-content-end mb-4">
-          <a href="{{ path('app_service_new') }}" class="btn btn-primary">
-            <i class="bi bi-plus-circle me-2"></i>
-            Create New Service
-          </a>
-        </div>
-      {% endif %}
-
-      <div class="row gy-4">
-
-        {% for service in services %}
-          <div class="col-lg-6">
-            <div class="amenity-card shadow-sm h-100">
-
-              <!-- IMAGE -->
-              <div class="amenity-image">
-                {% if service.images|length > 0 %}
-                  <img
-                    src="{{ asset('uploads/images/' ~ service.images|first.filename) }}"
-                    alt="{{ service.nom }}"
-                    class="img-fluid"
-                  >
-                {% else %}
-                  <img
-                    src="{{ asset('assets/img/hotel/default-service.webp') }}"
-                    alt="Default Service"
-                    class="img-fluid"
-                  >
-                {% endif %}
-              </div>
-
-              <!-- CONTENT -->
-              <div class="amenity-content">
-                <div class="d-flex justify-content-between align-items-start">
-                  <h3 class="mb-0">{{ service.nom }}</h3>
-                  <span class="badge bg-success">${{ service.price }}</span>
-                </div>
-
-                <p class="mt-2">
-                  {{ service.description|length > 150
-                    ? service.description|slice(0, 150) ~ '...'
-                    : service.description
-                  }}
-                </p>
-
-                <ul class="amenity-features">
-                  <li><i class="bi bi-geo-alt"></i> {{ service.location }}</li>
-                  <li><i class="bi bi-clock"></i> {{ service.servtime }}</li>
-                  <li><i class="bi bi-tag"></i> Category: {{ service.category }}</li>
-                </ul>
-
-                <!-- FOOTER -->
-                <div class="mt-3 border-top pt-3 d-flex justify-content-between align-items-center">
-                  <small class="text-muted">
-                    <i class="bi bi-people"></i>
-                    {{ service.reservations|length }} Reservations
-                  </small>
-
-                  <div class="d-flex gap-2">
-                    <a
-                      href="{{ path('app_service_show', {'id': service.id}) }}"
-                      class="btn btn-outline-primary btn-sm"
-                    >
-                      View Details
-                    </a>
-
-                    {# ===== ADMIN ONLY : EDIT ===== #}
-                    {% if is_granted('ROLE_ADMIN') %}
-                      <a
-                        href="{{ path('app_service_edit', {'id': service.id}) }}"
-                        class="btn btn-light btn-sm shadow-sm"
-                      >
-                        <i class="bi bi-pencil"></i> Edit
-                      </a>
-                    {% endif %}
-                  </div>
-                </div>
-
-              </div>
-            </div>
-          </div>
-        {% else %}
-          <div class="col-12 text-center py-5">
-            <p class="text-muted">No services found.</p>
-          </div>
-        {% endfor %}
-
-      </div>
-    </div>
-
-    <!-- ================= EXTRA LINK ================= -->
-    <div class="text-center mt-5" data-aos="fade-up">
-      <a href="{{ path('app_restaurant') }}">
-        Explore Our Restaurant Menu <i class="bi bi-arrow-right-circle"></i>
+  {% if is_granted('ROLE_ADMIN') %}
+    <div class="text-center mt-5">
+      <a href="{{ path('app_service_new') }}" class="btn btn-gold">
+        <i class="bi bi-plus-circle"></i> Add New Service
       </a>
     </div>
+  {% endif %}
+</section>
 
-  </section>
-</main>
 {% endblock %}

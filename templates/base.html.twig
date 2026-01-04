@@ -1,19 +1,21 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
   <meta charset="utf-8">
-  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
   <title>{% block title %}Grandoria - Luxury Hotel{% endblock %}</title>
 
+  <!-- Favicons -->
   <link href="{{ asset('assets/img/favicon.png') }}" rel="icon">
   <link href="{{ asset('assets/img/apple-touch-icon.png') }}" rel="apple-touch-icon">
 
-  <link href="https://fonts.googleapis.com" rel="preconnect">
-  <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Roboto&family=Poppins&family=Josefin+Sans&display=swap" rel="stylesheet">
 
+  <!-- Vendor CSS -->
   <link href="{{ asset('assets/vendor/bootstrap/css/bootstrap.min.css') }}" rel="stylesheet">
   <link href="{{ asset('assets/vendor/bootstrap-icons/bootstrap-icons.css') }}" rel="stylesheet">
   <link href="{{ asset('assets/vendor/aos/aos.css') }}" rel="stylesheet">
@@ -29,15 +31,18 @@
 
 <header id="header" class="header sticky-top">
   <div class="branding d-flex align-items-center">
-    <div class="container position-relative d-flex align-items-center justify-content-between">
+    <div class="container d-flex align-items-center justify-content-between">
 
+      <!-- LOGO -->
       <a href="{{ path('app_home') }}" class="logo d-flex align-items-center">
         <h1 class="sitename">Grandoria</h1>
       </a>
 
+      <!-- NAV -->
       <nav id="navmenu" class="navmenu">
         <ul>
 
+          <!-- PUBLIC -->
           <li><a href="{{ path('app_home') }}">Home</a></li>
           <li><a href="{{ path('app_room_index') }}">Rooms</a></li>
           <li><a href="{{ path('app_service_index') }}">Services</a></li>
@@ -53,26 +58,25 @@
             </ul>
           </li>
 
-          {# ================= ADMIN ONLY ================= #}
+          <!-- ADMIN ONLY -->
           {% if is_granted('ROLE_ADMIN') %}
             <li class="dropdown">
               <a href="#"><span>Admin</span> <i class="bi bi-chevron-down toggle-dropdown"></i></a>
               <ul>
                 <li><a href="{{ path('admin_dashboard') }}">Dashboard</a></li>
-                <li><a href="{{ path('app_room_index') }}">Manage Rooms</a></li>
-                <li><a href="{{ path('app_staff_index') }}">Manage Staff</a></li>
-                <li><a href="{{ path('app_reservation_index') }}">Manage Reservations</a></li>
-                <li><a href="{{ path('app_payment_index') }}">Manage Payments</a></li>
+                <li><a href="{{ path('app_room_index') }}">Rooms</a></li>
+                <li><a href="{{ path('app_staff_index') }}">Staff</a></li>
+                <li><a href="{{ path('app_reservation_index') }}">Reservations</a></li>
+                <li><a href="{{ path('app_payment_index') }}">Payments</a></li>
               </ul>
             </li>
           {% endif %}
-          {# ================================================= #}
 
-          {# ================= AUTH ================= #}
+          <!-- AUTH -->
           {% if app.user %}
             <li class="dropdown">
               <a href="#">
-                <span>{{ app.user.email }}</span>
+                <span>{{ app.user.userIdentifier }}</span>
                 <i class="bi bi-chevron-down toggle-dropdown"></i>
               </a>
               <ul>
@@ -84,9 +88,9 @@
             <li><a href="{{ path('app_login') }}">Login</a></li>
             <li><a href="{{ path('app_register') }}">Register</a></li>
           {% endif %}
-          {# ========================================= #}
 
         </ul>
+
         <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
       </nav>
 
@@ -94,20 +98,24 @@
   </div>
 </header>
 
+<!-- MAIN CONTENT -->
 <main class="main">
   {% block body %}{% endblock %}
 </main>
 
+<!-- FOOTER -->
 <footer id="footer" class="footer position-relative dark-background">
   <div class="container text-center">
     <p>© Grandoria Hotel. All Rights Reserved.</p>
   </div>
 </footer>
 
+<!-- SCROLL TOP -->
 <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center">
   <i class="bi bi-arrow-up-short"></i>
 </a>
 
+<!-- Vendor JS -->
 <script src="{{ asset('assets/vendor/bootstrap/js/bootstrap.bundle.min.js') }}"></script>
 <script src="{{ asset('assets/vendor/aos/aos.js') }}"></script>
 <script src="{{ asset('assets/vendor/glightbox/js/glightbox.min.js') }}"></script>
@@ -115,6 +123,5 @@
 <script src="{{ asset('assets/js/main.js') }}"></script>
 
 {% block javascripts %}{% endblock %}
-
 </body>
 </html>

@@ -7,7 +7,6 @@ use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\HttpFoundation\File\File;
 use Symfony\Component\Validator\Constraints as Assert;
 
-
 #[ORM\Entity(repositoryClass: ImageRepository::class)]
 class Image
 {
@@ -22,17 +21,42 @@ class Image
     #[ORM\Column(length: 100, nullable: true)]
     private ?string $mimeType = null;
 
-    #[ORM\Column]
+    #[ORM\Column(nullable: true)]
     private ?int $size = null;
 
-    #[ORM\Column]
-    private ?\DateTime $uploadedAt = null;
+    #[ORM\Column(type: 'datetime')]
+    private \DateTimeInterface $uploadedAt;
 
+    /**
+     * 🔗 RELATIONS
+     */
     #[ORM\ManyToOne(inversedBy: 'images')]
     private ?Room $room = null;
 
     #[ORM\ManyToOne(inversedBy: 'images')]
     private ?Service $service = null;
+
+    #[ORM\ManyToOne(inversedBy: 'images')]
+    private ?Event $event = null;
+
+    /**
+     * ⚠️ Champ NON persisté (upload)
+     */
+    #[Assert\File(
+        maxSize: '5M',
+        mimeTypes: ['image/jpeg', 'image/png', 'image/gif', 'image/webp'],
+        mimeTypesMessage: 'Please upload a valid image file (JPEG, PNG, GIF, or WebP)'
+    )]
+    private ?File $imageFile = null;
+
+    public function __construct()
+    {
+        $this->uploadedAt = new \DateTime();
+    }
+
+    // ======================
+    // GETTERS / SETTERS
+    // ======================
 
     public function getId(): ?int
     {
@@ -44,10 +68,9 @@ class Image
         return $this->filename;
     }
 
-    public function setFilename(string $filename): static
+    public function setFilename(string $filename): self
     {
         $this->filename = $filename;
-
         return $this;
     }
 
@@ -56,10 +79,9 @@ class Image
         return $this->mimeType;
     }
 
-    public function setMimeType(?string $mimeType): static
+    public function setMimeType(?string $mimeType): self
     {
         $this->mimeType = $mimeType;
-
         return $this;
     }
 
@@ -68,22 +90,20 @@ class Image
         return $this->size;
     }
 
-    public function setSize(int $size): static
+    public function setSize(?int $size): self
     {
         $this->size = $size;
-
         return $this;
     }
 
-    public function getUploadedAt(): ?\DateTime
+    public function getUploadedAt(): \DateTimeInterface
     {
         return $this->uploadedAt;
     }
 
-    public function setUploadedAt(\DateTime $uploadedAt): static
+    public function setUploadedAt(\DateTimeInterface $uploadedAt): self
     {
         $this->uploadedAt = $uploadedAt;
-
         return $this;
     }
 
@@ -92,10 +112,9 @@ class Image
         return $this->room;
     }
 
-    public function setRoom(?Room $room): static
+    public function setRoom(?Room $room): self
     {
         $this->room = $room;
-
         return $this;
     }
 
@@ -104,39 +123,10 @@ class Image
         return $this->service;
     }
 
-    public function setService(?Service $service): static
+    public function setService(?Service $service): self
     {
         $this->service = $service;
-
         return $this;
-    }
-
-    #[Assert\File(
-        maxSize: '5M',
-        mimeTypes: ['image/jpeg', 'image/png', 'image/gif', 'image/webp'],
-        mimeTypesMessage: 'Please upload a valid image file (JPEG, PNG, GIF, or WebP)'
-    )]
-    private ?File $imageFile = null;
-
-    #[ORM\ManyToOne(inversedBy: 'images')]
-    private ?Event $event = null;
-
-    // ...
-
-    public function getImageFile(): ?File
-    {
-        return $this->imageFile;
-    }
-
-    public function setImageFile(?File $imageFile): static
-    {
-        $this->imageFile = $imageFile;
-        return $this;
-    }
-
-    public function __construct()
-    {
-        $this->uploadedAt = new \DateTime();
     }
 
     public function getEvent(): ?Event
@@ -144,10 +134,20 @@ class Image
         return $this->event;
     }
 
-    public function setEvent(?Event $event): static
+    public function setEvent(?Event $event): self
     {
         $this->event = $event;
+        return $this;
+    }
 
+    public function getImageFile(): ?File
+    {
+        return $this->imageFile;
+    }
+
+    public function setImageFile(?File $imageFile): self
+    {
+        $this->imageFile = $imageFile;
         return $this;
     }
 }

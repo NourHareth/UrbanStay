@@ -17,11 +17,54 @@ class Service
     #[ORM\Column(length: 255)]
     private ?string $nom = null;
 
+    #[ORM\Column(type: 'float')]
+    private ?float $price = null;
+
+    #[ORM\Column(type: 'text')]
+    private ?string $description = null;
+
+    #[ORM\Column(length: 100)]
+    private ?string $category = null;
+
+    #[ORM\Column(length: 255, nullable: true)]
+    private ?string $servtime = null;
+
+    #[ORM\Column(length: 255, nullable: true)]
+    private ?string $location = null;
+
     #[ORM\ManyToMany(targetEntity: Reservation::class, mappedBy: 'services')]
     private Collection $reservations;
+
+    #[ORM\OneToMany(mappedBy: 'service', targetEntity: Image::class, cascade: ['persist', 'remove'])]
+    private Collection $images;
 
     public function __construct()
     {
         $this->reservations = new ArrayCollection();
+        $this->images = new ArrayCollection();
+    }
+
+    public function getId(): ?int { return $this->id; }
+    public function getNom(): ?string { return $this->nom; }
+    public function setNom(string $nom): self { $this->nom = $nom; return $this; }
+
+    public function getPrice(): ?float { return $this->price; }
+    public function setPrice(float $price): self { $this->price = $price; return $this; }
+
+    public function getDescription(): ?string { return $this->description; }
+    public function setDescription(string $description): self { $this->description = $description; return $this; }
+
+    public function getCategory(): ?string { return $this->category; }
+    public function setCategory(string $category): self { $this->category = $category; return $this; }
+
+    public function getServtime(): ?string { return $this->servtime; }
+    public function setServtime(?string $servtime): self { $this->servtime = $servtime; return $this; }
+
+    public function getLocation(): ?string { return $this->location; }
+    public function setLocation(?string $location): self { $this->location = $location; return $this; }
+
+    public function getImages(): Collection
+    {
+        return $this->images;
     }
 }

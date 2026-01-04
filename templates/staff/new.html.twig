@@ -3,29 +3,6 @@
 {% block title %}Nouveau Personnel - Grandoria{% endblock %}
 
 {% block body %}
-<style>
-    .page-header-staff {
-        background-color: #5c3d2e; /* Marron Grandoria */
-        color: white;
-        padding: 60px 0 100px 0;
-        margin-bottom: 0;
-    }
-    .page-header-staff h1 {
-        font-weight: bold;
-        padding-left: 2rem;
-    }
-    .form-container-overlap {
-        max-width: 900px;
-        margin: -60px auto 50px auto;
-        background: white;
-        padding: 20px;
-        border-radius: 10px;
-        box-shadow: 0 10px 30px rgba(0,0,0,0.1);
-        position: relative;
-        z-index: 10;
-    }
-</style>
-
 <div class="page-header-staff">
     <div class="container">
         <h1>Create new Staff</h1>
@@ -34,7 +11,12 @@
 
 <div class="container">
     <div class="form-container-overlap">
-        {{ include('staff/_form.html.twig') }}
+        {{ form_start(form) }}
+            {{ form_row(form.nom) }}
+            {{ form_row(form.poste) }}
+            {{ form_row(form.numtel) }}
+            <button class="btn btn-grandoria mt-3">Save</button>
+        {{ form_end(form) }}
     </div>
 
     <div class="text-center mt-4 mb-5">
@@ -44,4 +26,3 @@
     </div>
 </div>
 {% endblock %}
-

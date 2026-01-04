@@ -3,16 +3,17 @@
 namespace App\Entity;
 
 use App\Repository\UserRepository;
+use Doctrine\Common\Collections\ArrayCollection;
+use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
-use Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface;
 use Symfony\Component\Security\Core\User\UserInterface;
-use Symfony\Component\Validator\Constraints as Assert;
+use Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface;
 
 #[ORM\Entity(repositoryClass: UserRepository::class)]
-#[ORM\Table(name: 'user')]
+#[ORM\Table(name: '`user`')]
 class User implements UserInterface, PasswordAuthenticatedUserInterface
 {
-    public const ROLE_USER = 'ROLE_USER';
+    public const ROLE_USER  = 'ROLE_USER';
     public const ROLE_ADMIN = 'ROLE_ADMIN';
 
     #[ORM\Id]
@@ -21,21 +22,33 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     private ?int $id = null;
 
     #[ORM\Column(length: 180, unique: true)]
-    #[Assert\NotBlank]
-    #[Assert\Email]
     private ?string $email = null;
 
     #[ORM\Column(type: 'json')]
     private array $roles = [];
 
-    #[ORM\Column(length: 255)]
+    #[ORM\Column]
     private ?string $password = null;
 
+    #[ORM\OneToMany(mappedBy: 'user', targetEntity: Reservation::class)]
+    private Collection $reservations;
+
+    public function __construct()
+    {
+        $this->reservations = new ArrayCollection();
+    }
+
+    // =========================
+    // ID
+    // =========================
     public function getId(): ?int
     {
         return $this->id;
     }
 
+    // =========================
+    // EMAIL (⭐ FIX ICI)
+    // =========================
     public function getEmail(): ?string
     {
         return $this->email;
@@ -47,17 +60,30 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
         return $this;
     }
 
+    // =========================
+    // SECURITY
+    // =========================
     public function getUserIdentifier(): string
     {
         return (string) $this->email;
     }
 
+    /**
+     * @deprecated Symfony < 5.3
+     */
+    public function getUsername(): string
+    {
+        return $this->getUserIdentifier();
+    }
+
     public function getRoles(): array
     {
         $roles = $this->roles;
+
         if (!in_array(self::ROLE_USER, $roles, true)) {
             $roles[] = self::ROLE_USER;
         }
+
         return array_unique($roles);
     }
 
@@ -72,9 +98,12 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
         return in_array(self::ROLE_ADMIN, $this->roles, true);
     }
 
-    public function getPassword(): ?string
+    // =========================
+    // PASSWORD
+    // =========================
+    public function getPassword(): string
     {
-        return $this->password;
+        return $this->password ?? '';
     }
 
     public function setPassword(string $password): self
@@ -83,5 +112,16 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
         return $this;
     }
 
-    public function eraseCredentials(): void {}
+    public function eraseCredentials(): void
+    {
+        // nothing
+    }
+
+    // =========================
+    // RESERVATIONS
+    // =========================
+    public function getReservations(): Collection
+    {
+        return $this->reservations;
+    }
 }

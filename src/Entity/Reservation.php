@@ -6,7 +6,6 @@ use App\Repository\ReservationRepository;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
-use App\Entity\User;
 
 #[ORM\Entity(repositoryClass: ReservationRepository::class)]
 class Reservation
@@ -35,17 +34,23 @@ class Reservation
     #[ORM\Column(type: 'float')]
     private ?float $totalPrice = null;
 
-    #[ORM\ManyToOne]
+    // ================= USER =================
+    #[ORM\ManyToOne(inversedBy: 'reservations')]
     #[ORM\JoinColumn(nullable: false)]
     private ?User $user = null;
 
-    #[ORM\ManyToOne]
-    #[ORM\JoinColumn(nullable: false)]
+    // ================= ROOM =================
+    // ✅ CORRECTION CRITIQUE : inversedBy + nullable
+    #[ORM\ManyToOne(inversedBy: 'reservations')]
+    #[ORM\JoinColumn(nullable: true, onDelete: 'SET NULL')]
     private ?Room $room = null;
 
-    #[ORM\OneToOne(cascade: ['persist', 'remove'])]
-    private ?Payment $payment = null;
+    // ================= STAFF =================
+    #[ORM\ManyToOne(inversedBy: 'reservations')]
+    #[ORM\JoinColumn(nullable: true, onDelete: 'SET NULL')]
+    private ?Staff $staff = null;
 
+    // ================= SERVICES =================
     #[ORM\ManyToMany(targetEntity: Service::class, inversedBy: 'reservations')]
     private Collection $services;
 
@@ -54,33 +59,105 @@ class Reservation
         $this->services = new ArrayCollection();
     }
 
-    public function getId(): ?int { return $this->id; }
-    public function getDateArrivee(): ?\DateTimeInterface { return $this->dateArrivee; }
-    public function setDateArrivee(\DateTimeInterface $d): self { $this->dateArrivee = $d; return $this; }
-    public function getDateDepart(): ?\DateTimeInterface { return $this->dateDepart; }
-    public function setDateDepart(\DateTimeInterface $d): self { $this->dateDepart = $d; return $this; }
-    public function getStatut(): string { return $this->statut; }
+    // ================= GETTERS / SETTERS =================
+
+    public function getId(): ?int
+    {
+        return $this->id;
+    }
+
+    public function getDateArrivee(): ?\DateTimeInterface
+    {
+        return $this->dateArrivee;
+    }
+
+    public function setDateArrivee(\DateTimeInterface $date): self
+    {
+        $this->dateArrivee = $date;
+        return $this;
+    }
+
+    public function getDateDepart(): ?\DateTimeInterface
+    {
+        return $this->dateDepart;
+    }
+
+    public function setDateDepart(\DateTimeInterface $date): self
+    {
+        $this->dateDepart = $date;
+        return $this;
+    }
+
+    public function getStatut(): string
+    {
+        return $this->statut;
+    }
 
     public function setStatut(string $statut): self
     {
-        if (!in_array($statut, [
-            self::STATUS_PENDING_CASH,
-            self::STATUS_PAID,
-            self::STATUS_CANCELLED
-        ], true)) {
-            throw new \InvalidArgumentException('Invalid status');
-        }
         $this->statut = $statut;
         return $this;
     }
 
-    public function getNombrePersonnes(): ?int { return $this->nombrePersonnes; }
-    public function setNombrePersonnes(int $n): self { $this->nombrePersonnes = $n; return $this; }
-    public function getTotalPrice(): ?float { return $this->totalPrice; }
-    public function setTotalPrice(float $p): self { $this->totalPrice = $p; return $this; }
-    public function getUser(): ?User { return $this->user; }
-    public function setUser(User $u): self { $this->user = $u; return $this; }
-    public function getRoom(): ?Room { return $this->room; }
-    public function setRoom(Room $r): self { $this->room = $r; return $this; }
-    public function setPayment(?Payment $p): self { $this->payment = $p; return $this; }
+    public function getNombrePersonnes(): ?int
+    {
+        return $this->nombrePersonnes;
+    }
+
+    public function setNombrePersonnes(int $nombre): self
+    {
+        $this->nombrePersonnes = $nombre;
+        return $this;
+    }
+
+    public function getTotalPrice(): ?float
+    {
+        return $this->totalPrice;
+    }
+
+    public function setTotalPrice(float $price): self
+    {
+        $this->totalPrice = $price;
+        return $this;
+    }
+
+    // ================= RELATIONS =================
+
+    public function getUser(): ?User
+    {
+        return $this->user;
+    }
+
+    public function setUser(User $user): self
+    {
+        $this->user = $user;
+        return $this;
+    }
+
+    public function getRoom(): ?Room
+    {
+        return $this->room;
+    }
+
+    public function setRoom(?Room $room): self
+    {
+        $this->room = $room;
+        return $this;
+    }
+
+    public function getStaff(): ?Staff
+    {
+        return $this->staff;
+    }
+
+    public function setStaff(?Staff $staff): self
+    {
+        $this->staff = $staff;
+        return $this;
+    }
+
+    public function getServices(): Collection
+    {
+        return $this->services;
+    }
 }

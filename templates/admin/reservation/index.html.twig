@@ -7,36 +7,56 @@
 
     <h1 class="mb-4">Reservations</h1>
 
-    <table class="table table-striped">
-        <thead>
+    <table class="table table-hover align-middle">
+        <thead class="table-light">
             <tr>
                 <th>ID</th>
                 <th>User</th>
                 <th>Room</th>
-                <th>Dates</th>
-                <th>Total</th>
+                <th>Arrival</th>
+                <th>Departure</th>
                 <th>Status</th>
+                <th>Total</th>
             </tr>
         </thead>
+
         <tbody>
-            {% for r in reservations %}
-                <tr>
-                    <td>{{ r.id }}</td>
-                    <td>{{ r.user.email }}</td>
-                    <td>{{ r.room.number }}</td>
-                    <td>
-                        {{ r.dateArrivee|date('Y-m-d') }}
-                        →
-                        {{ r.dateDepart|date('Y-m-d') }}
-                    </td>
-                    <td>${{ r.totalPrice }}</td>
-                    <td>{{ r.statut }}</td>
-                </tr>
-            {% else %}
-                <tr>
-                    <td colspan="6">No reservations found.</td>
-                </tr>
-            {% endfor %}
+        {% for r in reservations %}
+            <tr>
+                <td>{{ r.id }}</td>
+
+                <td>
+                    {{ r.user ? r.user.email : '—' }}
+                </td>
+
+                <td>
+                    {% if r.room is not null and r.room.id is not null and r.room.id > 0 %}
+                        Room #{{ r.room.number }}
+                    {% else %}
+                        <span class="text-muted fst-italic">No room</span>
+                    {% endif %}
+                </td>
+
+                <td>{{ r.dateArrivee|date('Y-m-d') }}</td>
+                <td>{{ r.dateDepart|date('Y-m-d') }}</td>
+
+                <td>
+                    <span class="badge bg-secondary">
+                        {{ r.statut|upper }}
+                    </span>
+                </td>
+
+                <td>
+                    {{ r.totalPrice ? '$' ~ r.totalPrice : '—' }}
+                </td>
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="7" class="text-center text-muted">
+                    No reservations found.
+                </td>
+            </tr>
+        {% endfor %}
         </tbody>
     </table>
 

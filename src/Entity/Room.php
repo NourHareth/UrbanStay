@@ -8,7 +8,6 @@ use Doctrine\Common\Collections\Collection;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 
-
 #[ORM\Entity(repositoryClass: RoomRepository::class)]
 class Room
 {
@@ -20,10 +19,8 @@ class Room
     #[ORM\Column(length: 255)]
     private ?string $number = null;
 
-   
-   #[ORM\Column(type: "string", length: 20 )]
-private ?string $type = null;
-
+    #[ORM\Column(length: 20)]
+    private ?string $type = null;
 
     #[ORM\Column]
     private ?float $price = null;
@@ -34,15 +31,11 @@ private ?string $type = null;
     #[ORM\Column]
     private ?int $capacity = null;
 
-    /**
-     * @var Collection<int, Reservation>
-     */
+    // ================= RESERVATIONS =================
     #[ORM\OneToMany(targetEntity: Reservation::class, mappedBy: 'room')]
     private Collection $reservations;
 
-    /**
-     * @var Collection<int, Image>
-     */
+    // ================= IMAGES =================
     #[ORM\OneToMany(targetEntity: Image::class, mappedBy: 'room')]
     private Collection $images;
 
@@ -61,6 +54,8 @@ private ?string $type = null;
         $this->images = new ArrayCollection();
     }
 
+    // ================= GETTERS / SETTERS =================
+
     public function getId(): ?int
     {
         return $this->id;
@@ -71,33 +66,31 @@ private ?string $type = null;
         return $this->number;
     }
 
-    public function setNumber(string $number): static
+    public function setNumber(string $number): self
     {
         $this->number = $number;
-
         return $this;
     }
 
-   public function getType(): ?string
-{
-    return $this->type;
-}
+    public function getType(): ?string
+    {
+        return $this->type;
+    }
 
-   public function setType(string $type): self
-{
-    $this->type = $type;
-    return $this;
-}
+    public function setType(string $type): self
+    {
+        $this->type = $type;
+        return $this;
+    }
 
     public function getPrice(): ?float
     {
         return $this->price;
     }
 
-    public function setPrice(float $price): static
+    public function setPrice(float $price): self
     {
         $this->price = $price;
-
         return $this;
     }
 
@@ -106,10 +99,9 @@ private ?string $type = null;
         return $this->status;
     }
 
-    public function setStatus(string $status): static
+    public function setStatus(string $status): self
     {
         $this->status = $status;
-
         return $this;
     }
 
@@ -118,71 +110,20 @@ private ?string $type = null;
         return $this->capacity;
     }
 
-    public function setCapacity(int $capacity): static
+    public function setCapacity(int $capacity): self
     {
         $this->capacity = $capacity;
-
         return $this;
     }
 
-    /**
-     * @return Collection<int, Reservation>
-     */
     public function getReservations(): Collection
     {
         return $this->reservations;
     }
 
-    public function addReservation(Reservation $reservation): static
-    {
-        if (!$this->reservations->contains($reservation)) {
-            $this->reservations->add($reservation);
-            $reservation->setRoom($this);
-        }
-
-        return $this;
-    }
-
-    public function removeReservation(Reservation $reservation): static
-    {
-        if ($this->reservations->removeElement($reservation)) {
-            // set the owning side to null (unless already changed)
-            if ($reservation->getRoom() === $this) {
-                $reservation->setRoom(null);
-            }
-        }
-
-        return $this;
-    }
-
-    /**
-     * @return Collection<int, Image>
-     */
     public function getImages(): Collection
     {
         return $this->images;
-    }
-
-    public function addImage(Image $image): static
-    {
-        if (!$this->images->contains($image)) {
-            $this->images->add($image);
-            $image->setRoom($this);
-        }
-
-        return $this;
-    }
-
-    public function removeImage(Image $image): static
-    {
-        if ($this->images->removeElement($image)) {
-            // set the owning side to null (unless already changed)
-            if ($image->getRoom() === $this) {
-                $image->setRoom(null);
-            }
-        }
-
-        return $this;
     }
 
     public function getSize(): ?float
@@ -190,10 +131,9 @@ private ?string $type = null;
         return $this->size;
     }
 
-    public function setSize(?float $size): static
+    public function setSize(?float $size): self
     {
         $this->size = $size;
-
         return $this;
     }
 
@@ -202,10 +142,9 @@ private ?string $type = null;
         return $this->shortdescription;
     }
 
-    public function setShortdescription(?string $shortdescription): static
+    public function setShortdescription(?string $shortdescription): self
     {
         $this->shortdescription = $shortdescription;
-
         return $this;
     }
 
@@ -214,10 +153,9 @@ private ?string $type = null;
         return $this->longdescription;
     }
 
-    public function setLongdescription(?string $longdescription): static
+    public function setLongdescription(?string $longdescription): self
     {
         $this->longdescription = $longdescription;
-
         return $this;
     }
 }

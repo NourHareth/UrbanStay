@@ -1,152 +1,165 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Our Rooms - Grandoria Luxury Hotel{% endblock %}
+{% block title %}Our Rooms – Grandoria Luxury{% endblock %}
 
 {% block body %}
 
-<main class="main">
+<style>
+/* ================= GRANDORIA LUXURY STYLE ================= */
+.page-header {
+  background: linear-gradient(135deg, #5c3d2e, #7a5238);
+  color: #fff;
+  padding: 60px 0;
+}
 
-  <!-- Page Title -->
-  <div class="page-title light-background">
-    <div class="container d-lg-flex justify-content-between align-items-center">
-      <h1 class="mb-2 mb-lg-0">Rooms</h1>
-      <nav class="breadcrumbs">
-        <ol>
-          <li><a href="{{ path('app_home') }}">Home</a></li>
-          <li class="current">Rooms</li>
-        </ol>
-      </nav>
-    </div>
+.page-header h1 {
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+.room-card {
+  background: #ffffff;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.08);
+  transition: all .35s ease;
+}
+
+.room-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 25px 55px rgba(0,0,0,0.15);
+}
+
+.room-image {
+  height: 230px;
+  background-size: cover;
+  background-position: center;
+}
+
+.room-content {
+  padding: 24px;
+}
+
+.room-title {
+  color: #5c3d2e;
+  font-weight: 600;
+}
+
+.room-meta {
+  font-size: .9rem;
+  color: #8c6b4f;
+}
+
+.price {
+  font-size: 1.3rem;
+  font-weight: bold;
+  color: #b68d40;
+}
+
+.btn-luxury {
+  background: linear-gradient(135deg, #b68d40, #d6b46a);
+  border: none;
+  color: #fff;
+  border-radius: 30px;
+  padding: 8px 22px;
+}
+
+.btn-luxury:hover {
+  background: linear-gradient(135deg, #a07a35, #c9a14f);
+  color: #fff;
+}
+
+.btn-outline-luxury {
+  border: 1px solid #b68d40;
+  color: #b68d40;
+  border-radius: 30px;
+  padding: 8px 22px;
+}
+
+.btn-outline-luxury:hover {
+  background: #b68d40;
+  color: #fff;
+}
+
+.admin-btn {
+  margin-top: 40px;
+}
+</style>
+
+<!-- ================= HEADER ================= -->
+<section class="page-header">
+  <div class="container text-center">
+    <h1>Our Rooms</h1>
+    <p class="mt-2">Experience refined comfort and timeless luxury</p>
   </div>
-  <!-- End Page Title -->
+</section>
 
-  <!-- Rooms Section -->
-  <section id="rooms-2" class="rooms-2 section">
+<!-- ================= ROOMS GRID ================= -->
+<section class="container my-5">
+  <div class="row g-4">
 
-    <div class="container" data-aos="fade-up" data-aos-delay="100">
+    {% for room in rooms %}
+      <div class="col-lg-4 col-md-6">
+        <div class="room-card">
 
-      <!-- FILTERS (UI ONLY) -->
-      <div class="room-filters mb-4">
-        <div class="row g-3">
-          <div class="col-md-3">
-            <select class="form-select">
-              <option>All Prices</option>
-              <option>$100 - $200</option>
-              <option>$200 - $350</option>
-              <option>$350+</option>
-            </select>
+          <!-- IMAGE -->
+          <div class="room-image"
+               style="background-image:url('{{ room.images|length > 0 
+                 ? asset('uploads/images/' ~ room.images|first.filename) 
+                 : asset('assets/img/hotel/room-6.webp') }}')">
           </div>
-          <div class="col-md-3">
-            <select class="form-select">
-              <option>Any Capacity</option>
-              <option>1-2 Guests</option>
-              <option>3-4 Guests</option>
-              <option>5+ Guests</option>
-            </select>
-          </div>
-          <div class="col-md-3">
-            <select class="form-select">
-              <option>All Views</option>
-              <option>Ocean View</option>
-              <option>City View</option>
-              <option>Garden View</option>
-            </select>
-          </div>
-          <div class="col-md-3">
-            <select class="form-select">
-              <option>Sort by</option>
-              <option>Price: Low to High</option>
-              <option>Price: High to Low</option>
-            </select>
-          </div>
-        </div>
-      </div>
 
-      <!-- ROOMS GRID -->
-      <div class="row gy-4">
+          <!-- CONTENT -->
+          <div class="room-content">
+            <h4 class="room-title">{{ room.type }}</h4>
 
-        {% for room in rooms %}
-        <div class="col-xl-4 col-lg-6">
-          <div class="room-card">
+            <p class="room-meta mb-2">
+              <i class="bi bi-people"></i> {{ room.capacity }} Guests &nbsp; • &nbsp;
+              <i class="bi bi-wifi"></i> Free Wi-Fi
+            </p>
 
-            <!-- IMAGE -->
-            <div class="room-image">
-              {% if room.images is not empty %}
-                <img src="{{ asset('uploads/images/' ~ room.images.first.filename) }}" class="img-fluid" alt="Room image">
-              {% else %}
-                <img src="{{ asset('assets/img/hotel/placeholder-room.webp') }}" class="img-fluid" alt="Placeholder">
-              {% endif %}
+            <p class="mb-3 text-muted">
+              {{ room.shortdescription ?? 'Luxury accommodation with premium amenities.' }}
+            </p>
 
-              <div class="room-features">
-                <span class="feature-badge {{ room.status == 'available' ? 'ocean' : 'popular' }}">
-                  {{ room.status|capitalize }}
-                </span>
-                <span class="feature-badge garden">{{ room.type }}</span>
+            <div class="d-flex justify-content-between align-items-center">
+              <div class="price">
+                ${{ room.price }} <small>/ night</small>
               </div>
+
+              <a href="{{ path('app_room_show', {id: room.id}) }}"
+                 class="btn btn-outline-luxury">
+                View Details
+              </a>
             </div>
 
-            <!-- CONTENT -->
-            <div class="room-content">
-              <h3>{{ room.type }}</h3>
-
-              <p class="room-description">
-                {{ room.shortdescription }}
-              </p>
-
-              <div class="room-amenities">
-                <span><i class="bi bi-people"></i> {{ room.capacity }} Guests</span>
-                <span><i class="bi bi-rulers"></i> {{ room.size }}</span>
-                <span><i class="bi bi-wifi"></i> Free WiFi</span>
+            {% if is_granted('ROLE_ADMIN') %}
+              <div class="mt-3 text-end">
+                <a href="{{ path('app_room_edit', {id: room.id}) }}"
+                   class="btn btn-sm btn-outline-secondary">
+                  <i class="bi bi-pencil"></i> Edit
+                </a>
               </div>
-
-              <div class="room-footer d-flex justify-content-between align-items-center mt-3">
-
-                <div class="room-price">
-                  <span class="price-from">From</span>
-                  <span class="price-amount">${{ room.price|number_format(2, '.', ',') }}</span>
-                  <span class="price-period">/ night</span>
-                </div>
-
-                <div class="room-actions">
-                  <a href="{{ path('app_room_show', {'id': room.id}) }}" class="btn-room-details">
-                    View Details
-                  </a>
-
-                  {% if is_granted('ROLE_ADMIN') %}
-                    <a href="{{ path('app_room_edit', {'id': room.id}) }}"
-                       class="btn btn-sm btn-outline-secondary ms-2">
-                      Edit
-                    </a>
-                  {% endif %}
-                </div>
-
-              </div>
-            </div>
-
+            {% endif %}
           </div>
+
         </div>
-        {% else %}
-          <div class="col-12">
-            <p class="text-center">No rooms available.</p>
-          </div>
-        {% endfor %}
-
       </div>
-
-      <!-- ADD NEW ROOM (ADMIN ONLY) -->
-      {% if is_granted('ROLE_ADMIN') %}
-      <div class="text-center mt-5">
-        <a href="{{ path('app_room_new') }}" class="btn btn-primary">
-          <i class="bi bi-plus-circle"></i>
-          Add New Room
-        </a>
+    {% else %}
+      <div class="col-12 text-center">
+        <p class="text-muted fst-italic">No rooms available at the moment.</p>
       </div>
-      {% endif %}
+    {% endfor %}
 
+  </div>
+
+  {% if is_granted('ROLE_ADMIN') %}
+    <div class="text-center admin-btn">
+      <a href="{{ path('app_room_new') }}" class="btn btn-luxury">
+        <i class="bi bi-plus-circle"></i> Add New Room
+      </a>
     </div>
-  </section>
-  <!-- End Rooms Section -->
-
-</main>
+  {% endif %}
+</section>
 
 {% endblock %}

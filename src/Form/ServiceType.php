@@ -3,13 +3,11 @@
 namespace App\Form;
 
 use App\Entity\Service;
-use App\Entity\Reservation;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\FormBuilderInterface;
-use Symfony\Bridge\Doctrine\Form\Type\EntityType;
-use Symfony\Component\OptionsResolver\OptionsResolver;
-use Symfony\Component\Form\Extension\Core\Type\TimeType;
 use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
+use Symfony\Component\Form\Extension\Core\Type\TimeType;
+use Symfony\Component\OptionsResolver\OptionsResolver;
 
 class ServiceType extends AbstractType
 {
@@ -27,8 +25,6 @@ class ServiceType extends AbstractType
                     'Transport' => 'SHUTTLE',
                 ],
             ])
-            // ->add('servtime')
-            // Replace the old ->add('servtime') with these:
             ->add('day_of_week', ChoiceType::class, [
                 'choices' => [
                     'Monday' => 'Monday',
@@ -37,23 +33,22 @@ class ServiceType extends AbstractType
                     'Thursday' => 'Thursday',
                     'Friday' => 'Friday',
                     'Saturday' => 'Saturday',
-                    'Sunday' => 'Sunday'
+                    'Sunday' => 'Sunday',
                 ],
-                'mapped' => false, // This field does not exist in the Entity
-                'label' => 'Day'
+                'mapped' => false,
+                'label' => 'Day',
             ])
             ->add('start_time', TimeType::class, [
                 'widget' => 'single_text',
-                'mapped' => false, // This field does not exist in the Entity
-                'label' => 'From'
+                'mapped' => false,
+                'label' => 'From',
             ])
             ->add('end_time', TimeType::class, [
                 'widget' => 'single_text',
-                'mapped' => false, // This field does not exist in the Entity
-                'label' => 'To'
+                'mapped' => false,
+                'label' => 'To',
             ])
-            ->add('location')
-        ;
+            ->add('location');
     }
 
     public function configureOptions(OptionsResolver $resolver): void

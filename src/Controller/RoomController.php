@@ -18,7 +18,7 @@ final class RoomController extends AbstractController
     // ======================
     // USER + ADMIN
     // ======================
-    #[Route(name: 'app_room_index', methods: ['GET'])]
+    #[Route('', name: 'app_room_index', methods: ['GET'])]
     public function index(RoomRepository $roomRepository): Response
     {
         return $this->render('room/index.html.twig', [
@@ -26,7 +26,7 @@ final class RoomController extends AbstractController
         ]);
     }
 
-    #[Route('/{id}', name: 'app_room_show', methods: ['GET'])]
+    #[Route('/{id<\d+>}', name: 'app_room_show', methods: ['GET'])]
     public function show(Room $room): Response
     {
         return $this->render('room/show.html.twig', [
@@ -39,53 +39,51 @@ final class RoomController extends AbstractController
     // ======================
     #[IsGranted('ROLE_ADMIN')]
     #[Route('/new', name: 'app_room_new', methods: ['GET', 'POST'])]
-    public function new(Request $request, EntityManagerInterface $entityManager): Response
+    public function new(Request $request, EntityManagerInterface $em): Response
     {
         $room = new Room();
         $form = $this->createForm(RoomType::class, $room);
         $form->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()) {
-            $entityManager->persist($room);
-            $entityManager->flush();
+            $em->persist($room);
+            $em->flush();
 
-            return $this->redirectToRoute('app_room_index', [], Response::HTTP_SEE_OTHER);
+            return $this->redirectToRoute('app_room_index');
         }
 
         return $this->render('room/new.html.twig', [
-            'room' => $room,
-            'form' => $form,
+            'form' => $form->createView(),
         ]);
     }
 
     #[IsGranted('ROLE_ADMIN')]
-    #[Route('/{id}/edit', name: 'app_room_edit', methods: ['GET', 'POST'])]
-    public function edit(Request $request, Room $room, EntityManagerInterface $entityManager): Response
+    #[Route('/{id<\d+>}/edit', name: 'app_room_edit', methods: ['GET', 'POST'])]
+    public function edit(Request $request, Room $room, EntityManagerInterface $em): Response
     {
         $form = $this->createForm(RoomType::class, $room);
         $form->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()) {
-            $entityManager->flush();
-
-            return $this->redirectToRoute('app_room_index', [], Response::HTTP_SEE_OTHER);
+            $em->flush();
+            return $this->redirectToRoute('app_room_index');
         }
 
         return $this->render('room/edit.html.twig', [
+            'form' => $form->createView(),
             'room' => $room,
-            'form' => $form,
         ]);
     }
 
     #[IsGranted('ROLE_ADMIN')]
-    #[Route('/{id}', name: 'app_room_delete', methods: ['POST'])]
-    public function delete(Request $request, Room $room, EntityManagerInterface $entityManager): Response
+    #[Route('/{id<\d+>}', name: 'app_room_delete', methods: ['POST'])]
+    public function delete(Request $request, Room $room, EntityManagerInterface $em): Response
     {
-        if ($this->isCsrfTokenValid('delete'.$room->getId(), $request->getPayload()->getString('_token'))) {
-            $entityManager->remove($room);
-            $entityManager->flush();
+        if ($this->isCsrfTokenValid('delete'.$room->getId(), $request->request->get('_token'))) {
+            $em->remove($room);
+            $em->flush();
         }
 
-        return $this->redirectToRoute('app_room_index', [], Response::HTTP_SEE_OTHER);
+        return $this->redirectToRoute('app_room_index');
     }
 }

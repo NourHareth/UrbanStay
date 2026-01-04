@@ -1,55 +1,129 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Admin Dashboard{% endblock %}
+{% block title %}Admin Dashboard - Grandoria{% endblock %}
 
 {% block body %}
-<div class="container mt-5">
+<style>
+  /* ===== GRANDORIA ADMIN DASHBOARD STYLE ===== */
 
-    <h1 class="mb-4">Admin Dashboard</h1>
+  .dashboard-title {
+    font-weight: 700;
+    color: #3e2a1d;
+  }
 
-    <div class="row g-4">
+  .dashboard-card {
+    border: none;
+    border-radius: 16px;
+    background: linear-gradient(145deg, #ffffff, #f4efe9);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+    transition: all 0.3s ease;
+  }
 
-        <div class="col-md-3">
-            <div class="card text-center">
-                <div class="card-body">
-                    <h5>Rooms</h5>
-                    <p>{{ rooms }}</p>
-                    <a href="{{ path('app_room_index') }}" class="btn btn-sm btn-primary">Manage</a>
-                </div>
-            </div>
-        </div>
+  .dashboard-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 16px 40px rgba(0,0,0,0.12);
+  }
 
-        <div class="col-md-3">
-            <div class="card text-center">
-                <div class="card-body">
-                    <h5>Staff</h5>
-                    <p>{{ staff }}</p>
-                    <a href="{{ path('app_staff_index') }}" class="btn btn-sm btn-primary">Manage</a>
-                </div>
-            </div>
-        </div>
+  .dashboard-card h5 {
+    font-weight: 600;
+    color: #5c3d2e;
+  }
 
-        <div class="col-md-3">
-            <div class="card text-center">
-                <div class="card-body">
-                    <h5>Reservations</h5>
-                    <p>{{ reservations }}</p>
-                    <a href="{{ path('admin_reservations') }}" class="btn btn-sm btn-primary">Manage</a>
-                </div>
-            </div>
-        </div>
+  .dashboard-number {
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: #b68d40; /* doré */
+  }
 
-        <div class="col-md-3">
-            <div class="card text-center">
-                <div class="card-body">
-                    <h5>Payments</h5>
-                    <p>{{ payments }}</p>
-                    <a href="{{ path('admin_payments') }}" class="btn btn-sm btn-primary">Manage</a>
-                </div>
-            </div>
-        </div>
+  .btn-grandoria {
+    background-color: #b68d40;
+    color: white;
+    border-radius: 30px;
+    padding: 6px 20px;
+    font-weight: 500;
+    border: none;
+  }
 
+  .btn-grandoria:hover {
+    background-color: #a07a35;
+    color: white;
+  }
+
+  .dashboard-icon {
+    font-size: 2.4rem;
+    color: #b68d40;
+    margin-bottom: 10px;
+  }
+</style>
+
+<div class="container mt-5 mb-5">
+
+  <h1 class="dashboard-title mb-4">
+    <i class="bi bi-speedometer2 me-2"></i> Admin Dashboard
+  </h1>
+
+  <div class="row g-4">
+
+    <!-- ROOMS -->
+    <div class="col-md-4 col-lg-3">
+      <div class="card dashboard-card text-center p-4">
+        <i class="bi bi-door-open dashboard-icon"></i>
+        <h5>Rooms</h5>
+        <div class="dashboard-number">{{ rooms }}</div>
+        <a href="{{ path('app_room_index') }}" class="btn btn-grandoria mt-3">Manage</a>
+      </div>
     </div>
 
+    <!-- SERVICES -->
+    <div class="col-md-4 col-lg-3">
+      <div class="card dashboard-card text-center p-4">
+        <i class="bi bi-stars dashboard-icon"></i>
+        <h5>Services</h5>
+        <div class="dashboard-number">{{ services }}</div>
+        <a href="{{ path('app_service_index') }}" class="btn btn-grandoria mt-3">Manage</a>
+      </div>
+    </div>
+
+    <!-- EVENTS -->
+    <div class="col-md-4 col-lg-3">
+      <div class="card dashboard-card text-center p-4">
+        <i class="bi bi-calendar-event dashboard-icon"></i>
+        <h5>Events</h5>
+        <div class="dashboard-number">{{ events }}</div>
+        <a href="{{ path('app_event_index') }}" class="btn btn-grandoria mt-3">Manage</a>
+      </div>
+    </div>
+
+    <!-- STAFF -->
+    <div class="col-md-4 col-lg-3">
+      <div class="card dashboard-card text-center p-4">
+        <i class="bi bi-people dashboard-icon"></i>
+        <h5>Staff</h5>
+        <div class="dashboard-number">{{ staff }}</div>
+        <a href="{{ path('app_staff_index') }}" class="btn btn-grandoria mt-3">Manage</a>
+      </div>
+    </div>
+
+    <!-- RESERVATIONS -->
+    <div class="col-md-6 col-lg-4">
+      <div class="card dashboard-card text-center p-4">
+        <i class="bi bi-journal-check dashboard-icon"></i>
+        <h5>Reservations</h5>
+        <div class="dashboard-number">{{ reservations }}</div>
+        <a href="{{ path('app_reservation_index') }}" class="btn btn-grandoria mt-3">Manage</a>
+      </div>
+    </div>
+
+    <!-- PAYMENTS -->
+    <div class="col-md-6 col-lg-4">
+      <div class="card dashboard-card text-center p-4">
+        <i class="bi bi-credit-card dashboard-icon"></i>
+        <h5>Payments</h5>
+        <div class="dashboard-number">{{ payments }}</div>
+        <a href="{{ path('app_payment_index') }}" class="btn btn-grandoria mt-3">Manage</a>
+      </div>
+    </div>
+
+  </div>
 </div>
 {% endblock %}
