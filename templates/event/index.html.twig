@@ -61,11 +61,13 @@
         <div class="container" data-aos="fade-up">
             
             {# --- Bouton Create au-dessus des images, à droite, en marron --- #}
+            {% if is_granted('ROLE_ADMIN') %}
             <div class="d-flex justify-content-end mb-4">
                 <a href="{{ path('app_event_new') }}" class="btn-create-event shadow-sm">
                     <i class="bi bi-plus-circle me-2"></i> Create New Event
                 </a>
             </div>
+            {% endif %}
 
             <div class="row gy-4">
                 {% for event in events %}
@@ -102,9 +104,11 @@
                                     <a href="{{ path('app_event_show', {'id': event.id}) }}" class="btn btn-outline-grandoria btn-sm">
                                         View Details
                                     </a>
+                                    {% if is_granted('ROLE_ADMIN') %}
                                     <a href="{{ path('app_event_edit', {'id': event.id}) }}" class="btn btn-grandoria-gold btn-sm shadow-sm">
                                         <i class="bi bi-pencil"></i> Edit
                                     </a>
+                                    {% endif %}
                                 </div>
                             </div>
                         </div>

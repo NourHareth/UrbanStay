@@ -1,9 +1,144 @@
 {% extends 'base.html.twig' %}
 
+{% block title %}Reservation Confirmed{% endblock %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    <style>
+        :root {
+            --success-green: #2d6a4f;
+            --soft-green: #e9f5ee;
+            --gold-accent: #c5a059;
+        }
+
+        .success-wrapper {
+            min-height: 70vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .success-card {
+            background: white;
+            padding: 3rem;
+            border-radius: 30px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.05);
+            text-align: center;
+            max-width: 550px;
+            width: 100%;
+            border: 1px solid rgba(0,0,0,0.03);
+            position: relative;
+        }
+
+        .confetti-icon {
+            font-size: 4rem;
+            display: inline-block;
+            margin-bottom: 1.5rem;
+            background: var(--soft-green);
+            width: 100px;
+            height: 100px;
+            line-height: 100px;
+            border-radius: 50%;
+            color: var(--success-green);
+            animation: pulse-green 2s infinite;
+        }
+
+        @keyframes pulse-green {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(45, 106, 79, 0.7); }
+            70% { transform: scale(1); box-shadow: 0 0 0 15px rgba(45, 106, 79, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(45, 106, 79, 0); }
+        }
+
+        .success-title {
+            color: #1a252f;
+            font-weight: 800;
+            letter-spacing: -1px;
+            margin-bottom: 1rem;
+        }
+
+        .order-number {
+            font-family: 'Courier New', Courier, monospace;
+            background: #f8f9fa;
+            padding: 5px 15px;
+            border-radius: 5px;
+            color: #6c757d;
+            font-size: 0.9rem;
+            display: inline-block;
+            margin-bottom: 2rem;
+        }
+
+        .btn-home {
+            background-color: #1a252f;
+            color: white;
+            border: none;
+            padding: 12px 35px;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-home:hover {
+            background-color: var(--gold-accent);
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(197, 160, 89, 0.3);
+        }
+
+        .check-list {
+            text-align: left;
+            margin: 2rem 0;
+            padding: 0;
+            list-style: none;
+            color: #555;
+        }
+
+        .check-list li {
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+
+        .check-list li i {
+            color: var(--success-green);
+            margin-right: 10px;
+        }
+    </style>
+{% endblock %}
+
 {% block body %}
-<div class="container text-center mt-5">
-    <h1 class="text-success">Payment successful 🎉</h1>
-    <p>Your reservation is confirmed.</p>
-    <a href="{{ path('app_home') }}" class="btn btn-primary mt-3">Back to Home</a>
-</div>
+<main class="main">
+    <div class="success-wrapper">
+        <div class="container d-flex justify-content-center">
+            <div class="success-card" data-aos="zoom-in">
+                
+                <div class="confetti-icon">
+                    <i class="bi bi-check-circle-fill"></i>
+                </div>
+
+                <h1 class="success-title">Payment Successful</h1>
+                <p class="text-muted px-md-4">
+                    Your luxury stay is now officially booked. We've sent a confirmation email with all the details to your inbox.
+                </p>
+
+                <ul class="check-list d-inline-block">
+                    <li><i class="bi bi-check2-all"></i> Room reserved exclusively for you</li>
+                    <li><i class="bi bi-check2-all"></i> Payment processed securely</li>
+                    <li><i class="bi bi-check2-all"></i> Check-in instructions sent</li>
+                </ul>
+
+                <div class="mt-4">
+                    <a href="{{ path('app_home') }}" class="btn-home">
+                        <i class="bi bi-house-door me-2"></i> Back to Homepage
+                    </a>
+                </div>
+
+                <div class="mt-4 pt-3 border-top">
+                    <small class="text-muted">Need help? <a href="#" class="text-decoration-none text-beige">Contact Concierge</a></small>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
 {% endblock %}

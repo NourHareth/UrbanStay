@@ -1,26 +1,134 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Book Room{% endblock %}
+{% block title %}Book Room: {{ room.number }}{% endblock %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    <style>
+        :root {
+            --accent-beige: #d2b48c;
+            --soft-beige: #f5f5dc;
+            --dark-beige: #8b7355;
+        }
+
+        .booking-card {
+            background: #ffffff;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            border: none;
+            overflow: hidden;
+        }
+
+        .booking-header {
+            background-color: var(--accent-beige);
+            color: white;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .btn-beige {
+            background-color: var(--accent-beige);
+            color: white;
+            border: none;
+            padding: 12px;
+            font-weight: 600;
+            border-radius: 10px;
+            transition: 0.3s;
+        }
+
+        .btn-beige:hover {
+            background-color: var(--dark-beige);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .form-control {
+            border-radius: 8px;
+            border: 1px solid #e0e0e0;
+            padding: 10px 15px;
+        }
+
+        .form-control:focus {
+            border-color: var(--accent-beige);
+            box-shadow: 0 0 0 0.2rem rgba(210, 180, 140, 0.25);
+        }
+
+        .text-beige { color: var(--dark-beige); }
+    </style>
+{% endblock %}
 
 {% block body %}
-<div class="container mt-5" style="max-width: 600px;">
+<main class="main">
+    {# --- HEADER SECTION --- #}
+    <div class="page-title dark-background">
+        <div class="container">
+            <h1 style="color: var(--soft-beige);">Reservation</h1>
+            <nav class="breadcrumbs">
+                <ol>
+                    <li><a href="{{ path('app_home') }}">Home</a></li>
+                    <li><a href="#">Rooms</a></li>
+                    <li class="current text-beige">Booking</li>
+                </ol>
+            </nav>
+        </div>
+    </div>
 
-    <h1 class="mb-4">Book Room {{ room.number }}</h1>
+    <section class="section mt-5 pb-5">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-6">
+                    
+                    {% for message in app.flashes('error') %}
+                        <div class="alert alert-danger border-0 shadow-sm mb-4" style="border-radius: 12px;">
+                            <i class="bi bi-exclamation-triangle me-2"></i> {{ message }}
+                        </div>
+                    {% endfor %}
 
-    {% for message in app.flashes('error') %}
-        <div class="alert alert-danger">{{ message }}</div>
-    {% endfor %}
+                    <div class="booking-card">
+                        <div class="booking-header">
+                            <i class="bi bi-calendar-check mb-2" style="font-size: 2rem;"></i>
+                            <h3 class="mb-0 fw-bold">Room {{ room.number }}</h3>
+                            <p class="mb-0 opacity-75">Secure your stay with us</p>
+                        </div>
 
-    {{ form_start(form) }}
+                        <div class="p-4 p-md-5">
+                            {{ form_start(form) }}
+                                <div class="mb-4">
+                                    <label class="form-label fw-bold text-muted small text-uppercase">Check-in Date</label>
+                                    {{ form_widget(form.dateArrivee, {'attr': {'class': 'form-control'}}) }}
+                                    {{ form_errors(form.dateArrivee) }}
+                                </div>
 
-        {{ form_row(form.dateArrivee) }}
-        {{ form_row(form.dateDepart) }}
+                                <div class="mb-4">
+                                    <label class="form-label fw-bold text-muted small text-uppercase">Check-out Date</label>
+                                    {{ form_widget(form.dateDepart, {'attr': {'class': 'form-control'}}) }}
+                                    {{ form_errors(form.dateDepart) }}
+                                </div>
 
-        <button class="btn btn-success w-100 mt-3">
-            Confirm Reservation
-        </button>
+                                <div class="mb-4">
+                                    <label class="form-label fw-bold text-muted small text-uppercase">Number of Guests</label>
+                                    {{ form_widget(form.nombrePersonnes, {'attr': {'class': 'form-control', 'type': 'number', 'min': '1'}}) }}
+                                    {{ form_errors(form.nombrePersonnes) }}
+                                </div>
 
-    {{ form_end(form) }}
+                                <div class="mt-5">
+                                    <button type="submit" class="btn btn-beige w-100 shadow-sm">
+                                        Confirm Reservation
+                                    </button>
+                                    <a href="{{ path('app_home') }}" class="btn btn-link w-100 mt-3 text-muted text-decoration-none small">
+                                        <i class="bi bi-arrow-left me-1"></i> Cancel and go back
+                                    </a>
+                                </div>
+                            {{ form_end(form) }}
+                        </div>
+                    </div>
 
-</div>
+                    <div class="text-center mt-4 text-muted">
+                        <small><i class="bi bi-shield-lock me-1"></i> Your booking is encrypted and secure</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
 {% endblock %}

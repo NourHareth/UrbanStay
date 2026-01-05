@@ -35,6 +35,13 @@ class PaymentController extends AbstractController
 
         if ($request->isMethod('POST')) {
 
+            if (!$this->isCsrfTokenValid('payment', $request->request->get('_csrf_token'))) {
+                $this->addFlash('error', 'Invalid CSRF token.');
+                return $this->redirectToRoute('app_payment_new', [
+                    'reservationId' => $reservationId
+                ]);
+            }
+
             $method = $request->request->get('method');
 
             if (!in_array($method, ['cash', 'card'], true)) {
@@ -49,8 +56,6 @@ class PaymentController extends AbstractController
             $payment->setMethode($method);
             $payment->setStatut('paid');
             $payment->setReservation($reservation);
-
-            $reservation->setPayment($payment);
 
             if ($method === 'cash') {
                 $reservation->setStatut(Reservation::STATUS_PENDING_CASH);
