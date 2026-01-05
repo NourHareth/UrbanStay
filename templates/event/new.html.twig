@@ -4,18 +4,18 @@
 
 {% block body %}
     <main class="main">
-        <div class="page-title dark-background" data-aos="fade">
-            <div class="container">
-                <h1>Create New Event</h1>
-                <nav class="breadcrumbs">
-                    <ol>
-                        <li><a href="#">Home</a></li>
-                        <li><a href="{{ path('app_event_index') }}">Events Admin</a></li>
-                        <li class="current">New</li>
-                    </ol>
-                </nav>
-            </div>
-        </div><section class="section">
+         <!-- Page Title -->
+    <div class="page-title light-background">
+      <div class="container d-lg-flex justify-content-between align-items-center">
+        <h1 class="mb-2 mb-lg-0">Events</h1>
+        <nav class="breadcrumbs">
+          <ol>
+            <li><a href="{{ path('app_home') }}">Home</a></li>
+            <li class="current">New Event</li>
+          </ol>
+        </nav>
+      </div>
+    </div><!-- End Page Title --><section class="section">
             <div class="container">
                 <div class="row justify-content-center">
                     <div class="col-lg-8">
