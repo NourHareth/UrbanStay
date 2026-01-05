@@ -133,6 +133,9 @@ class Room
     {
         return $this->reservations;
     }
+     /**
+     * @return Collection<int, Image>
+     */
 
     public function getImages(): Collection
     {

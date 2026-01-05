@@ -81,6 +81,20 @@
 {% block body %}
     <main class="main">
         <div class="container">
+            {# --- FLASH MESSAGES --- #}
+            {% for message in app.flashes('error') %}
+                <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                    {{ message }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            {% endfor %}
+            {% for message in app.flashes('success') %}
+                <div class="alert alert-success alert-dismissible fade show" role="alert">
+                    {{ message }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            {% endfor %}
+
             <div class="upload-container">
                 <div class="mini-upload-card shadow-sm">
                     
@@ -88,7 +102,15 @@
                         <i class="bi bi-image text-beige fs-3"></i>
                         <h4>Add Photo</h4>
                         <p class="small text-muted mb-0">
-                            {{ entityType|capitalize }}: {{ parentEntity.name ?? parentEntity.nom }}
+                            {% if entityType == 'room' %}
+                                Room: {{ parentEntity.number }}
+                            {% elseif entityType == 'service' %}
+                                Service: {{ parentEntity.nom }}
+                            {% elseif entityType == 'event' %}
+                                Event: {{ parentEntity.name }}
+                            {% else %}
+                                {{ entityType|capitalize }}: {{ parentEntity.id }}
+                            {% endif %}
                         </p>
                     </div>
 

@@ -17,7 +17,7 @@ use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
 use Symfony\Component\String\Slugger\SluggerInterface;
 
-#[Route('/image')]
+#[Route('')]
 final class ImageController extends AbstractController
 {
     private $entityManager;
@@ -44,7 +44,7 @@ final class ImageController extends AbstractController
         ]);
     }
 
-    #[Route('/upload/{entityType}/{entityId}', name: 'app_image_upload', methods: ['GET', 'POST'])]
+    #[Route('/image/upload/{entityType}/{entityId}', name: 'app_image_upload', methods: ['GET', 'POST'])]
     #[IsGranted('ROLE_ADMIN')]
     public function upload(Request $request, string $entityType, int $entityId): Response
     {
@@ -70,7 +70,11 @@ final class ImageController extends AbstractController
                 $clientMime = $uploadedFile->getClientMimeType();
                 $size = $uploadedFile->getSize();
 
-                $targetDir = $this->getParameter('kernel.project_dir') . '/public/uploads/images';
+                $targetDir = $this->getParameter('kernel.project_dir') . DIRECTORY_SEPARATOR . 'public' . DIRECTORY_SEPARATOR . 'uploads' . DIRECTORY_SEPARATOR . 'images';
+                $uploadsDir = dirname($targetDir);
+                if (!is_dir($uploadsDir)) {
+                    @mkdir($uploadsDir, 0775, true);
+                }
                 if (!is_dir($targetDir)) {
                     @mkdir($targetDir, 0775, true);
                 }
@@ -89,10 +93,13 @@ final class ImageController extends AbstractController
                 // --- ASSOCIATION LOGIC ---
                 if ($parentEntity instanceof Room) {
                     $image->setRoom($parentEntity);
+                    $parentEntity->addImage($image);
                 } elseif ($parentEntity instanceof Service) {
                     $image->setService($parentEntity);
+                    $parentEntity->addImage($image);
                 } elseif ($parentEntity instanceof Event) { // NEW: Handle Event
                     $image->setEvent($parentEntity);
+                    $parentEntity->addImage($image);
                 }
 
                 try {
@@ -100,7 +107,7 @@ final class ImageController extends AbstractController
                     $this->entityManager->flush();
                 } catch (\Exception $e) {
                     $this->addFlash('error', 'Database Error: ' . $e->getMessage());
-                    @unlink($targetDir . '/' . $newFilename);
+                    @unlink($targetDir . DIRECTORY_SEPARATOR . $newFilename);
                     return $this->redirectToRoute('app_image_upload', ['entityType' => $entityType, 'entityId' => $entityId]);
                 }
 
@@ -126,7 +133,7 @@ final class ImageController extends AbstractController
         ]);
     }
 
-    #[Route('/{id}', name: 'app_image_delete', methods: ['POST'])]
+    #[Route('/image/{id}', name: 'app_image_delete', methods: ['POST'])]
     #[IsGranted('ROLE_ADMIN')]
     public function delete(Request $request, Image $image): Response
     {

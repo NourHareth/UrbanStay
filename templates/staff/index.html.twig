@@ -50,6 +50,16 @@
                             <a href="{{ path('app_staff_edit', {'id': s.id}) }}" class="btn btn-grandoria btn-sm">
                                 <i class="bi bi-pencil-square"></i> Modifier
                             </a>
+
+                            {# --- NEW DELETE BUTTON ADDED HERE --- #}
+                            <form method="post" action="{{ path('app_staff_delete', {'id': s.id}) }}" onsubmit="return confirm('Supprimer ce membre ?');" style="display:inline-block;">
+                                <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ s.id) }}">
+                                <button class="btn btn-outline-danger btn-sm">
+                                    <i class="bi bi-trash"></i> Supprimer
+                                </button>
+                            </form>
+                            {# ------------------------------------ #}
+
                         </div>
                     </div>
                 </div>
