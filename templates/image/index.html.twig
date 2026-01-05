@@ -27,146 +27,41 @@
 
         <div class="isotope-layout" data-default-filter="*" data-layout="masonry" data-sort="original-order">
           <ul class="hotel-filters isotope-filters" data-aos="fade-up" data-aos-delay="100">
-            <li data-filter="*" class="filter-active">All Photos</li>
+            <li data-filter="*" class="filter-active">All</li>
             <li data-filter=".filter-rooms">Rooms</li>
-            <li data-filter=".filter-amenities">Amenities</li>
-            <li data-filter=".filter-dining">Dining</li>
-            <li data-filter=".filter-exterior">Exterior</li>
+            <li data-filter=".filter-services">Services</li>
+            <li data-filter=".filter-events">Events</li>
           </ul><!-- End Hotel Gallery Filters -->
 
           <div class="row gy-4 isotope-container" data-aos="fade-up" data-aos-delay="200">
-            <div class="col-lg-4 col-md-6 gallery-item isotope-item filter-rooms">
-              <div class="gallery-wrapper">
-                <img src="{{ asset('assets/img/hotel/room-1.webp') }}" class="img-fluid" alt="Deluxe Room">
-                <div class="gallery-overlay">
-                  <a href="{{ asset('assets/img/hotel/room-1.webp') }}" class="glightbox" title="Deluxe Room with City View">
-                    <i class="bi bi-eye"></i>
-                  </a>
+            {% for image in images %}
+              {% set filterClass = '' %}
+              {% set title = image.filename %}
+              {% set alt = image.filename %}
+              {% if image.room %}
+                {% set filterClass = 'filter-rooms' %}
+                {% set title = 'Room: ' ~ image.room.type ~ ' ' ~ image.room.number %}
+                {% set alt = 'Room image' %}
+              {% elseif image.service %}
+                {% set filterClass = 'filter-services' %}
+                {% set title = 'Service: ' ~ image.service.nom %}
+                {% set alt = 'Service image' %}
+              {% elseif image.event %}
+                {% set filterClass = 'filter-events' %}
+                {% set title = 'Event: ' ~ image.event.name %}
+                {% set alt = 'Event image' %}
+              {% endif %}
+              <div class="col-lg-4 col-md-6 gallery-item isotope-item {{ filterClass }}">
+                <div class="gallery-wrapper">
+                  <img src="{{ asset('uploads/images/' ~ image.filename) }}" class="img-fluid" alt="{{ alt }}">
+                  <div class="gallery-overlay">
+                    <a href="{{ asset('uploads/images/' ~ image.filename) }}" class="glightbox" title="{{ title }}">
+                      <i class="bi bi-eye"></i>
+                    </a>
+                  </div>
                 </div>
-              </div>
-            </div><!-- End Gallery Item -->
-
-            <div class="col-lg-8 col-md-6 gallery-item isotope-item filter-amenities">
-              <div class="gallery-wrapper">
-                <img src="{{ asset('assets/img/hotel/room-1.webp') }}" class="img-fluid" alt="Swimming Pool">
-                <div class="gallery-overlay">
-                  <a href="{{ asset('assets/img/hotel/room-1.webp') }}" class="glightbox" title="Outdoor Swimming Pool with Deck">
-                    <i class="bi bi-eye"></i>
-                  </a>
-                </div>
-              </div>
-            </div><!-- End Gallery Item -->
-
-            <div class="col-lg-4 col-md-6 gallery-item isotope-item filter-dining">
-              <div class="gallery-wrapper">
-                <img src="{{ asset('assets/img/hotel/room-1.webp') }}" class="img-fluid" alt="Restaurant">
-                <div class="gallery-overlay">
-                  <a href="{{ asset('assets/img/hotel/room-1.webp') }}" class="glightbox" title="Fine Dining Restaurant">
-                    <i class="bi bi-eye"></i>
-                  </a>
-                </div>
-              </div>
-            </div><!-- End Gallery Item -->
-
-            <div class="col-lg-4 col-md-6 gallery-item isotope-item filter-rooms">
-              <div class="gallery-wrapper">
-                <img src="{{ asset('assets/img/hotel/room-1.webp') }}" class="img-fluid" alt="Executive Suite">
-                <div class="gallery-overlay">
-                  <a href="{{ asset('assets/img/hotel/room-1.webp') }}" class="glightbox" title="Executive Suite with Ocean View">
-                    <i class="bi bi-eye"></i>
-                  </a>
-                </div>
-              </div>
-            </div><!-- End Gallery Item -->
-
-            <div class="col-lg-8 col-md-6 gallery-item isotope-item filter-exterior">
-              <div class="gallery-wrapper">
-                <img src="{{ asset('assets/img/hotel/room-1.webp') }}" class="img-fluid" alt="Hotel Exterior">
-                <div class="gallery-overlay">
-                  <a href="{{ asset('assets/img/hotel/room-1.webp') }}" class="glightbox" title="Hotel Exterior at Sunset">
-                    <i class="bi bi-eye"></i>
-                  </a>
-                </div>
-              </div>
-            </div><!-- End Gallery Item -->
-
-            <div class="col-lg-4 col-md-6 gallery-item isotope-item filter-amenities">
-              <div class="gallery-wrapper">
-                <img src="{{ asset('assets/img/hotel/room-1.webp') }}" class="img-fluid" alt="Spa">
-                <div class="gallery-overlay">
-                  <a href="{{ asset('assets/img/hotel/room-1.webp') }}" class="glightbox" title="Luxury Spa Treatment Room">
-                    <i class="bi bi-eye"></i>
-                  </a>
-                </div>
-              </div>
-            </div><!-- End Gallery Item -->
-
-            <div class="col-lg-4 col-md-6 gallery-item isotope-item filter-dining">
-              <div class="gallery-wrapper">
-                <img src="{{ asset('assets/img/hotel/room-1.webp') }}" class="img-fluid" alt="Bar Lounge">
-                <div class="gallery-overlay">
-                  <a href="{{ asset('assets/img/hotel/room-1.webp') }}" class="glightbox" title="Rooftop Bar &amp; Lounge">
-                    <i class="bi bi-eye"></i>
-                  </a>
-                </div>
-              </div>
-            </div><!-- End Gallery Item -->
-
-            <div class="col-lg-4 col-md-6 gallery-item isotope-item filter-rooms">
-              <div class="gallery-wrapper">
-                <img src="{{ asset('assets/img/hotel/room-1.webp') }}" class="img-fluid" alt="Presidential Suite">
-                <div class="gallery-overlay">
-                  <a href="{{ asset('assets/img/hotel/room-1.webp') }}" class="glightbox" title="Presidential Suite Living Area">
-                    <i class="bi bi-eye"></i>
-                  </a>
-                </div>
-              </div>
-            </div><!-- End Gallery Item -->
-
-            <div class="col-lg-4 col-md-6 gallery-item isotope-item filter-amenities">
-              <div class="gallery-wrapper">
-                <img src="{{ asset('assets/img/hotel/room-1.webp') }}" class="img-fluid" alt="Fitness Center">
-                <div class="gallery-overlay">
-                  <a href="{{ asset('assets/img/hotel/room-1.webp') }}" class="glightbox" title="State-of-the-Art Fitness Center">
-                    <i class="bi bi-eye"></i>
-                  </a>
-                </div>
-              </div>
-            </div><!-- End Gallery Item -->
-
-            <div class="col-lg-4 col-md-6 gallery-item isotope-item filter-exterior">
-              <div class="gallery-wrapper">
-                <img src="{{ asset('assets/img/hotel/room-1.webp') }}" class="img-fluid" alt="Garden View">
-                <div class="gallery-overlay">
-                  <a href="{{ asset('assets/img/hotel/room-1.webp') }}" class="glightbox" title="Hotel Gardens &amp; Landscaping">
-                    <i class="bi bi-eye"></i>
-                  </a>
-                </div>
-              </div>
-            </div><!-- End Gallery Item -->
-
-            <div class="col-lg-4 col-md-6 gallery-item isotope-item filter-dining">
-              <div class="gallery-wrapper">
-                <img src="{{ asset('assets/img/hotel/room-1.webp') }}" class="img-fluid" alt="Breakfast Area">
-                <div class="gallery-overlay">
-                  <a href="{{ asset('assets/img/hotel/room-1.webp') }}" class="glightbox" title="Continental Breakfast Dining Area">
-                    <i class="bi bi-eye"></i>
-                  </a>
-                </div>
-              </div>
-            </div><!-- End Gallery Item -->
-
-            <div class="col-lg-4 col-md-6 gallery-item isotope-item filter-rooms">
-              <div class="gallery-wrapper">
-                <img src="{{ asset('assets/img/hotel/room-12.webp') }}" class="img-fluid" alt="Junior Suite">
-                <div class="gallery-overlay">
-                  <a href="{{ asset('assets/img/hotel/room-12.webp') }}" class="glightbox" title="Junior Suite with Modern Amenities">
-                    <i class="bi bi-eye"></i>
-                  </a>
-                </div>
-              </div>
-            </div><!-- End Gallery Item -->
-
+              </div><!-- End Gallery Item -->
+            {% endfor %}
           </div><!-- End Hotel Gallery Items Container -->
 
         </div>

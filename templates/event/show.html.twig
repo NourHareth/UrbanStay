@@ -2,80 +2,154 @@
 
 {% block title %}Event: {{ event.name }}{% endblock %}
 
+{% block stylesheets %}
+    {{ parent() }}
+    <style>
+        /* Soft Beige Overrides - Consistent Design */
+        :root {
+            --accent-beige: #d2b48c;
+            --soft-beige: #f5f5dc;
+            --dark-beige: #8b7355;
+        }
+        .btn-beige {
+            background-color: var(--accent-beige);
+            color: white;
+            border: none;
+            transition: 0.3s;
+        }
+        .btn-beige:hover {
+            background-color: var(--dark-beige);
+            color: white;
+        }
+        .btn-outline-beige {
+            border: 2px solid var(--accent-beige);
+            color: var(--dark-beige);
+            transition: 0.3s;
+        }
+        .btn-outline-beige:hover {
+            background-color: var(--accent-beige);
+            color: white;
+        }
+        .text-beige { color: var(--dark-beige); }
+        
+        .sticky-sidebar {
+            position: -webkit-sticky;
+            position: sticky;
+            top: 120px; 
+            z-index: 10;
+        }
+        .category-badge {
+            background-color: #f8f1e7;
+            color: var(--dark-beige);
+            border: 1px solid var(--accent-beige);
+        }
+    </style>
+{% endblock %}
+
 {% block body %}
 <main class="main">
-
-<div class="page-title dark-background">
-    <div class="container">
-        <h1>{{ event.name }}</h1>
-        <nav class="breadcrumbs">
-            <ol>
-                <li><a href="{{ path('app_home') }}">Home</a></li>
-                <li><a href="{{ path('app_event_index') }}">Events</a></li>
-                <li class="current">Details</li>
-            </ol>
-        </nav>
-    </div>
-</div>
-
-<section class="section mt-5">
-<div class="container">
-<div class="row gy-5">
-
-    <!-- LEFT CONTENT -->
-    <div class="col-lg-8">
-        <div class="card p-4 mb-4">
-            <h2 class="fw-bold">{{ event.name }}</h2>
-            <span class="badge badge-price">${{ event.price }}</span>
-
-            <p class="mt-3">{{ event.description }}</p>
-
-            <ul class="list-unstyled mt-3">
-                <li><i class="bi bi-calendar"></i> {{ event.date|date('d M Y H:i') }}</li>
-                <li><i class="bi bi-geo-alt"></i> {{ event.location }}</li>
-            </ul>
+    <div class="page-title dark-background" data-aos="fade">
+        <div class="container">
+            <h1 style="color: var(--soft-beige);">{{ event.name }}</h1>
+            <nav class="breadcrumbs">
+                <ol>
+                    <li><a href="{{ path('app_home') }}">Home</a></li>
+                    <li><a href="{{ path('app_event_index') }}">Events</a></li>
+                    <li class="current text-beige">Details</li>
+                </ol>
+            </nav>
         </div>
+    </div>
 
-        <!-- GALLERY -->
-        <h4 class="fw-bold mb-3">Gallery</h4>
+    <section class="section mt-5">
+        <div class="container">
+            <div class="row gy-5">
+                
+                {# --- LEFT COLUMN: EVENT INFO --- #}
+                <div class="col-lg-8">
+                    <div class="card shadow-sm border-0 p-4 mb-5" style="border-radius: 15px;">
+                        <div class="d-flex justify-content-between align-items-center mb-4">
+                            <div>
+                                <h2 class="text-beige fw-bold mb-1">{{ event.name }}</h2>
+                                {# Assuming events might have a category or status, otherwise keep it clean #}
+                                <span class="badge category-badge text-uppercase small">Event Details</span>
+                            </div>
+                            <span class="badge rounded-pill px-4 py-2" style="background-color: var(--accent-beige); font-size: 1.1rem;">
+                                ${{ event.price }}
+                            </span>
+                        </div>
 
-        {% if is_granted('ROLE_ADMIN') %}
-            <a href="{{ path('app_image_upload', {'entityType':'event','entityId':event.id}) }}"
-               class="btn btn-outline-beige btn-sm mb-3">
-                Add Images
-            </a>
-        {% endif %}
+                        <div class="row mb-4">
+                            <div class="col-md-6 mb-3">
+                                <label class="text-muted small text-uppercase fw-bold d-block">Date & Time</label>
+                                <span class="fs-5"><i class="bi bi-calendar text-beige me-2"></i> {{ event.date|date('d M Y H:i') }}</span>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="text-muted small text-uppercase fw-bold d-block">Location</label>
+                                <span class="fs-5"><i class="bi bi-geo-alt text-beige me-2"></i> {{ event.location }}</span>
+                            </div>
+                        </div>
 
-        <div class="row gy-4">
-            {% for image in event.images %}
-                <div class="col-md-4">
-                    <img src="{{ asset('uploads/images/' ~ image.filename) }}"
-                         class="img-fluid rounded">
+                        <div class="p-4 rounded-3" style="background-color: #faf9f6; border-left: 5px solid var(--accent-beige);">
+                            <h5 class="fw-bold text-beige">Description</h5>
+                            <p class="mb-0 text-muted" style="white-space: pre-line; line-height: 1.8;">{{ event.description }}</p>
+                        </div>
+                    </div>
+
+                    {# --- GALLERY SECTION --- #}
+                    <div class="gallery-container">
+                        <div class="d-flex justify-content-between align-items-center mb-4">
+                            <h4 class="fw-bold text-beige"><i class="bi bi-images me-2"></i> Event Gallery</h4>
+                            {% if is_granted('ROLE_ADMIN') %}
+                                <a href="{{ path('app_image_upload', {'entityType':'event','entityId':event.id}) }}" class="btn btn-outline-beige btn-sm">
+                                    <i class="bi bi-plus-circle me-1"></i> Add Images
+                                </a>
+                            {% endif %}
+                        </div>
+                        
+                        <div class="row gy-4">
+                            {% for image in event.images %}
+                                <div class="col-md-4">
+                                    <div class="shadow-sm border-0 rounded overflow-hidden">
+                                        <img src="{{ asset('uploads/images/' ~ image.filename) }}" class="img-fluid" alt="Event Image">
+                                    </div>
+                                </div>
+                            {% else %}
+                                <div class="col-12 text-center py-5 border rounded-3 bg-light">
+                                    <p class="text-muted mb-0">No images available for this event.</p>
+                                </div>
+                            {% endfor %}
+                        </div>
+                    </div>
                 </div>
-            {% else %}
-                <p class="text-muted">No images.</p>
-            {% endfor %}
+
+                {# --- RIGHT COLUMN: ADMIN SIDEBAR --- #}
+                <div class="col-lg-4">
+                    <div class="sticky-sidebar">
+                        {% if is_granted('ROLE_ADMIN') %}
+                        <div class="card shadow-sm border-0 p-4" style="border-radius: 15px;">
+                            <h5 class="fw-bold mb-4 border-bottom pb-2">Admin Panel</h5>
+                            
+                            <div class="d-grid gap-3">
+                                <a href="{{ path('app_event_edit', {id:event.id}) }}" class="btn btn-beige py-2 fw-bold">
+                                    <i class="bi bi-pencil-square me-2"></i> Edit Event
+                                </a>
+                                
+                                <a href="{{ path('app_event_index') }}" class="btn btn-outline-secondary py-2">
+                                    <i class="bi bi-arrow-left me-2"></i> Back to Events
+                                </a>
+
+                                <div class="mt-3 pt-3 border-top">
+                                    {{ include('event/_delete_form.html.twig') }}
+                                </div>
+                            </div>
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+
+            </div>
         </div>
-    </div>
-
-    <!-- RIGHT SIDEBAR (ADMIN ONLY) -->
-    {% if is_granted('ROLE_ADMIN') %}
-    <div class="col-lg-4">
-        <div class="card p-4 sticky-sidebar">
-            <h5 class="fw-bold mb-3">Admin Panel</h5>
-
-            <a href="{{ path('app_event_edit', {id:event.id}) }}"
-               class="btn btn-beige mb-2">
-                Edit Event
-            </a>
-
-            {{ include('event/_delete_form.html.twig') }}
-        </div>
-    </div>
-    {% endif %}
-
-</div>
-</div>
-</section>
+    </section>
 </main>
 {% endblock %}

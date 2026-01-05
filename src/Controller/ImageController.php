@@ -31,8 +31,15 @@ final class ImageController extends AbstractController
     #[Route('/image', name: 'app_image')]
     public function index(): Response
     {
+        $images = $this->entityManager->createQuery(
+            'SELECT i, r, s, e FROM App\Entity\Image i
+             LEFT JOIN i.room r
+             LEFT JOIN i.service s
+             LEFT JOIN i.event e'
+        )->getResult();
+
         return $this->render('image/index.html.twig', [
-            'controller_name' => 'ImageController',
+            'images' => $images,
         ]);
     }
 
