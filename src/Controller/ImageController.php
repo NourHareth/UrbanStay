@@ -14,6 +14,7 @@ use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\HttpFoundation\File\Exception\FileException;
 use Symfony\Component\HttpFoundation\File\UploadedFile;
 use Symfony\Component\HttpFoundation\Request;
+use Symfony\Component\Security\Http\Attribute\IsGranted;
 use Symfony\Component\String\Slugger\SluggerInterface;
 
 #[Route('/image')]
@@ -44,6 +45,7 @@ final class ImageController extends AbstractController
     }
 
     #[Route('/upload/{entityType}/{entityId}', name: 'app_image_upload', methods: ['GET', 'POST'])]
+    #[IsGranted('ROLE_ADMIN')]
     public function upload(Request $request, string $entityType, int $entityId): Response
     {
         $parentEntity = $this->getParentEntity($entityType, $entityId);
@@ -125,6 +127,7 @@ final class ImageController extends AbstractController
     }
 
     #[Route('/{id}', name: 'app_image_delete', methods: ['POST'])]
+    #[IsGranted('ROLE_ADMIN')]
     public function delete(Request $request, Image $image): Response
     {
         if ($this->isCsrfTokenValid('delete' . $image->getId(), $request->request->get('_token'))) {

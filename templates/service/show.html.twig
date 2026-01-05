@@ -48,18 +48,20 @@
 
 {% block body %}
 <main class="main">
-    <div class="page-title dark-background" data-aos="fade">
-        <div class="container">
-            <h1 style="color: var(--soft-beige);">{{ service.nom }}</h1>
-            <nav class="breadcrumbs">
-                <ol>
-                    <li><a href="#">Home</a></li>
-                    <li><a href="{{ path('app_service_index') }}">Services Admin</a></li>
-                    <li class="current text-beige">Details</li>
-                </ol>
-            </nav>
-        </div>
-    </div>
+     <!-- Page Title -->
+    <div class="page-title light-background">
+      <div class="container d-lg-flex justify-content-between align-items-center">
+        <h1 class="mb-2 mb-lg-0">Room</h1>
+        <nav class="breadcrumbs">
+          <ol>
+            <li><a href="{{ path('app_home') }}">Home</a></li>
+            <li><a href="{{ path('app_service_index') }}">Rooms</a></li>
+            <li class="current">Details</li>
+          </ol>
+        </nav>
+      </div>
+    </div><!-- End Page Title -->
+
 
     <section class="section mt-5">
         <div class="container">
@@ -99,9 +101,11 @@
                     <div class="gallery-container">
                         <div class="d-flex justify-content-between align-items-center mb-4">
                             <h4 class="fw-bold text-beige"><i class="bi bi-images me-2"></i> Service Photos</h4>
+                            {% if is_granted('ROLE_ADMIN') %}
                             <a href="{{ path('app_image_upload', {'entityType': 'service', 'entityId': service.id}) }}" class="btn btn-outline-beige btn-sm">
                                 <i class="bi bi-plus-circle me-1"></i> Add Photos
                             </a>
+                            {% endif %}
                         </div>
                         
                         <div class="row gy-4">
@@ -125,35 +129,34 @@
                 {# --- RIGHT COLUMN: STICKY MANAGE SIDEBAR --- #}
                 <div class="col-lg-4">
                     <div class="sticky-sidebar">
+                        {% if is_granted('ROLE_ADMIN') %}
                         <div class="card shadow-sm border-0 p-4" style="border-radius: 15px;">
                             <h5 class="fw-bold mb-4 border-bottom pb-2">Service Management</h5>
                             
                             <div class="d-grid gap-3">
-                                {% if is_granted('ROLE_ADMIN') %}
                                 <a href="{{ path('app_service_edit', {'id': service.id}) }}" class="btn btn-beige py-2 fw-bold">
                                     <i class="bi bi-pencil-square me-2"></i> Edit Service
                                 </a>
-                                {% endif %}
                                 
                                 <a href="{{ path('app_service_index') }}" class="btn btn-outline-secondary py-2">
                                     <i class="bi bi-arrow-left me-2"></i> Back to List
                                 </a>
 
-                                {% if is_granted('ROLE_ADMIN') %}
                                 <div class="mt-3 pt-3 border-top">
                                     {{ include('service/_delete_form.html.twig') }}
                                 </div>
-                                {% endif %}
                             </div>
 
-                            <div class="mt-4 p-3 rounded" style="background-color: var(--soft-beige);">
-                                <small class="fw-bold text-beige d-block mb-1">
-                                    <i class="bi bi-info-circle-fill me-1"></i> Quick Info
-                                </small>
-                                <p class="small text-muted mb-0">
-                                    Total Reservations: <strong>{{ service.reservations|length }}</strong>
-                                </p>
-                            </div>
+                        </div>
+                        {% endif %}
+
+                        <div class="mt-4 p-3 rounded" style="background-color: var(--soft-beige);">
+                            <small class="fw-bold text-beige d-block mb-1">
+                                <i class="bi bi-info-circle-fill me-1"></i> Quick Info
+                            </small>
+                            <p class="small text-muted mb-0">
+                                Total Reservations: <strong>{{ service.reservations|length }}</strong>
+                            </p>
                         </div>
                     </div>
                 </div>
