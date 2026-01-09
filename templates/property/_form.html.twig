@@ -3,14 +3,14 @@
         
         {# Row 1: Number, Type, Price #}
         <div class="col-md-4">
-            <label for="room_number" class="form-label">Room Number</label>
+            <label for="room_number" class="form-label">Property Number</label>
             {{ form_widget(form.number, {'attr': {'class': 'form-control', 'placeholder': 'e.g., 101'}}) }}
             {{ form_errors(form.number) }}
         </div>
 
         <div class="col-md-4">
-            <label for="room_type" class="form-label">Room Type</label>
-            {{ form_widget(form.type, {'attr': {'class': 'form-control', 'placeholder': 'e.g., Deluxe, Suite'}}) }}
+            <label for="room_type" class="form-label">Property Type</label>
+            {{ form_widget(form.type, {'attr': {'class': 'form-control', 'placeholder': 'e.g., Appartment'}}) }}
             {{ form_errors(form.type) }}
         </div>
 
@@ -42,14 +42,14 @@
         {# Row 3: Short Description #}
         <div class="col-md-12">
             <label for="room_shortdescription" class="form-label">Short Description</label>
-            {{ form_widget(form.shortdescription, {'attr': {'class': 'form-control', 'placeholder': 'A brief summary for the room list page'}}) }}
+            {{ form_widget(form.shortdescription, {'attr': {'class': 'form-control', 'placeholder': 'A brief summary for the property list page'}}) }}
             {{ form_errors(form.shortdescription) }}
         </div>
 
         {# Row 4: Long Description #}
         <div class="col-md-12">
             <label for="room_longdescription" class="form-label">Long Description</label>
-            {{ form_widget(form.longdescription, {'attr': {'class': 'form-control', 'rows': 6, 'placeholder': 'Detailed description for the room details page'}}) }}
+            {{ form_widget(form.longdescription, {'attr': {'class': 'form-control', 'rows': 6, 'placeholder': 'Detailed description for the property details page'}}) }}
             {{ form_errors(form.longdescription) }}
         </div>
 

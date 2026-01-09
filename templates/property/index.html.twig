@@ -1,6 +1,6 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Our Rooms – Grandoria Luxury{% endblock %}
+{% block title %}Our Properties – UrbanStay Luxury{% endblock %}
 
 {% block body %}
 
@@ -17,7 +17,7 @@
   letter-spacing: 1px;
 }
 
-.room-card {
+.property-card {
   background: #ffffff;
   border-radius: 16px;
   overflow: hidden;
@@ -25,27 +25,27 @@
   transition: all .35s ease;
 }
 
-.room-card:hover {
+.property-card:hover {
   transform: translateY(-8px);
   box-shadow: 0 25px 55px rgba(0,0,0,0.15);
 }
 
-.room-image {
+.property-image {
   height: 230px;
   background-size: cover;
   background-position: center;
 }
 
-.room-content {
+.property-content {
   padding: 24px;
 }
 
-.room-title {
+.property-title {
   color: #5c3d2e;
   font-weight: 600;
 }
 
-.room-meta {
+.property-meta {
   font-size: .9rem;
   color: #8c6b4f;
 }
@@ -89,11 +89,11 @@
      <!-- Page Title -->
     <div class="page-title light-background">
       <div class="container d-lg-flex justify-content-between align-items-center">
-        <h1 class="mb-2 mb-lg-0">Our Rooms</h1>
+        <h1 class="mb-2 mb-lg-0">Our Properties</h1>
         <nav class="breadcrumbs">
           <ol>
             <li><a href="{{ path('app_home') }}">Home</a></li>
-            <li><a href="{{ path('app_room_index') }}">Rooms</a></li>
+            <li><a href="{{ path('app_property_index') }}">Properties</a></li>
           </ol>
         </nav>
       </div>
@@ -102,7 +102,7 @@
 <!-- ================= HEADER ================= -->
 <section class="page-header">
   <div class="container text-center">
-    <h1>Our Rooms</h1>
+    <h1>Our Properties</h1>
     <p class="mt-2">Experience refined comfort and timeless luxury</p>
   </div>
 </section>
@@ -111,36 +111,36 @@
 <section class="container my-5">
   <div class="row g-4">
 
-    {% for room in rooms %}
+    {% for property in properties %}
       <div class="col-lg-4 col-md-6">
-        <div class="room-card">
+        <div class="property-card">
 
           <!-- IMAGE -->
-          <div class="room-image"
-               style="background-image:url('{{ room.images|length > 0 
-                 ? asset('uploads/images/' ~ room.images|first.filename) 
-                 : asset('assets/img/hotel/room-6.webp') }}')">
+          <div class="property-image"
+               style="background-image:url('{{ property.images|length > 0 
+                 ? asset('uploads/images/' ~ property.images|first.filename) 
+                 : asset('assets/img/apartment rental/property-6.webp') }}')">
           </div>
 
           <!-- CONTENT -->
-          <div class="room-content">
-            <h4 class="room-title">{{ room.type }}</h4>
+          <div class="property-content">
+            <h4 class="property-title">{{ property.type }}</h4>
 
-            <p class="room-meta mb-2">
-              <i class="bi bi-people"></i> {{ room.capacity }} Guests &nbsp; • &nbsp;
+            <p class="property-meta mb-2">
+              <i class="bi bi-people"></i> {{ property.capacity }} Guests &nbsp; • &nbsp;
               <i class="bi bi-wifi"></i> Free Wi-Fi
             </p>
 
             <p class="mb-3 text-muted">
-              {{ room.shortdescription ?? 'Luxury accommodation with premium amenities.' }}
+              {{ property.shortdescription ?? 'Luxury accommodation with premium amenities.' }}
             </p>
 
             <div class="d-flex justify-content-between align-items-center">
               <div class="price">
-                ${{ room.price }} <small>/ night</small>
+                {{ property.price }} dt <small>/ night</small>
               </div>
 
-              <a href="{{ path('app_room_show', {id: room.id}) }}"
+              <a href="{{ path('app_property_show', {id: property.id}) }}"
                  class="btn btn-outline-luxury">
                 View Details
               </a>
@@ -148,7 +148,7 @@
 
             {% if is_granted('ROLE_ADMIN') %}
               <div class="mt-3 text-end">
-                <a href="{{ path('app_room_edit', {id: room.id}) }}"
+                <a href="{{ path('app_property_edit', {id: property.id}) }}"
                    class="btn btn-sm btn-outline-secondary">
                   <i class="bi bi-pencil"></i> Edit
                 </a>
@@ -160,7 +160,7 @@
       </div>
     {% else %}
       <div class="col-12 text-center">
-        <p class="text-muted fst-italic">No rooms available at the moment.</p>
+        <p class="text-muted fst-italic">No properties available at the moment.</p>
       </div>
     {% endfor %}
 
@@ -168,8 +168,8 @@
 
   {% if is_granted('ROLE_ADMIN') %}
     <div class="text-center admin-btn">
-      <a href="{{ path('app_room_new') }}" class="btn btn-luxury">
-        <i class="bi bi-plus-circle"></i> Add New Room
+      <a href="{{ path('app_property_new') }}" class="btn btn-luxury">
+        <i class="bi bi-plus-circle"></i> Add New Property
       </a>
     </div>
   {% endif %}

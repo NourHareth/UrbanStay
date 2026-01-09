@@ -1,7 +1,7 @@
 
 {% extends 'base.html.twig' %}
 
-{% block title %}Room Details - Grandoria Luxury Hotel{% endblock %}
+{% block title %}Property Details - UrbanStay Luxury Apartment Rental{% endblock %}
 
 {% block body %}
 
@@ -10,11 +10,11 @@
      <!-- Page Title -->
     <div class="page-title light-background">
       <div class="container d-lg-flex justify-content-between align-items-center">
-        <h1 class="mb-2 mb-lg-0">Room</h1>
+        <h1 class="mb-2 mb-lg-0">Property</h1>
         <nav class="breadcrumbs">
           <ol>
             <li><a href="{{ path('app_home') }}">Home</a></li>
-            <li><a href="{{ path('app_room_index') }}">Rooms</a></li>
+            <li><a href="{{ path('app_property_index') }}">Properties</a></li>
             <li class="current">Details</li>
           </ol>
         </nav>
@@ -23,34 +23,34 @@
 
 
 
-   <!-- Room Details Section -->
-    <section id="room-details" class="room-details section">
+   <!-- Property Details Section -->
+    <section id="property-details" class="property-details section">
 
       <div class="container" data-aos="fade-up" data-aos-delay="100">
 
        
-        <!-- Room Header with Image and Basic Info -->
+        <!-- Property Header with Image and Basic Info -->
             
             {# ---------------------------------------------------------------- #}
             {# FEATURE IMAGE (First Image) #}
             {# ---------------------------------------------------------------- #}
         <div class="row align-items-center mb-5">
           <div class="col-lg-7" data-aos="fade-right" data-aos-delay="200">
-            <div class="room-header-image">
-              {% if room.images is not empty %}
-                <img src="{{ asset('uploads/images/' ~ room.images.first.filename) }}" class="img-fluid w-100">
+            <div class="property-header-image">
+              {% if property.images is not empty %}
+                <img src="{{ asset('uploads/images/' ~ property.images.first.filename) }}" class="img-fluid w-100">
               {% else %}
-                <img src="{{ asset('assets/img/hotel/placeholder-room.webp') }}" alt="No Image Available" class="img-fluid w-100">
+                <img src="{{ asset('assets/img/apartment rental/placeholder-property.webp') }}" alt="No Image Available" class="img-fluid w-100">
               {% endif %}
-               <div class="room-badge">
-                <span class="text-white">{{ room.type }}</span>
+               <div class="property-badge">
+                <span class="text-white">{{ property.type }}</span>
               </div>
             </div>
           </div>
 
           <div class="col-lg-5" data-aos="fade-left" data-aos-delay="300">
-            <div class="room-header-content">
-              <div class="room-rating mb-3">
+            <div class="property-header-content">
+              <div class="property-rating mb-3">
                 <span class="rating-score">4.8</span>
                 <div class="stars">
                   <i class="bi bi-star-fill"></i>
@@ -62,26 +62,26 @@
                
                 <span class="reviews-count">(127 reviews)</span>
               </div>
-             <div class="room-description mt-4">
-               <h1 class="room-title"> Room: {{ room.number }}</h1>
-              <h3 class="mt-4">Room Specifications</h3>
+             <div class="property-description mt-4">
+               <h1 class="property-title"> Property: {{ property.number }}</h1>
+              <h3 class="mt-4">Property Specifications</h3>
               <div class="row gy-3 amenities-list">
-                <div class="col-md-4"><i class="bi bi-person-fill"></i> Capacity: {{ room.capacity }} Guests</div>
-                <div class="col-md-4"><i class="bi bi-rulers"></i> Size: {{ room.size }}</div>
-                <div class="col-md-4"><i class="bi bi-tag"></i> Type: {{ room.type }}</div>
-                <div class="col-md-4"><i class="bi bi-check-circle"></i> Status: {{ room.status|capitalize }}</div>
+                <div class="col-md-4"><i class="bi bi-person-fill"></i> Capacity: {{ property.capacity }} Guests</div>
+                <div class="col-md-4"><i class="bi bi-rulers"></i> Size: {{ property.size }}</div>
+                <div class="col-md-4"><i class="bi bi-tag"></i> Type: {{ property.type }}</div>
+                <div class="col-md-4"><i class="bi bi-check-circle"></i> Status: {{ property.status|capitalize }}</div>
                 <div class="col-md-4"><i class="bi bi-wifi"></i> High-Speed Wi-Fi</div>
-                <div class="col-md-4"><i class="bi bi-cup-hot"></i> 24/7 Room Service</div>
+                <div class="col-md-4"><i class="bi bi-cup-hot"></i> 24/7 Property Service</div>
               </div>
 
-              <div class="room-price">
-                <span class="price-amount">${{ room.price|number_format(2, '.', ',') }}</span>
+              <div class="property-price">
+                <span class="price-amount">{{ property.price|number_format(2, '.', ',') }} dt</span>
                 <span class="price-period">per night</span>
               </div>
 
                 
-                {% if room.status == 'available' %}
-                    <a href="{{ path('app_reservation_new', { roomId: room.id }) }}"
+                {% if property.status == 'available' %}
+                    <a href="{{ path('app_reservation_new', { propertyId: property.id }) }}"
    class="btn btn-book-now">
     BOOK THIS ROOM NOW
 </a>
@@ -90,33 +90,33 @@
                     <button class="btn btn-book-now" disabled>
                         ROOM UNAVAILABLE
                     </button>
-                    <p class="mt-3 text-danger">This room is currently {{ room.status|replace({'_': ' '})|upper }}.</p>
+                    <p class="mt-3 text-danger">This property is currently {{ property.status|replace({'_': ' '})|upper }}.</p>
                 {% endif %}
 
             </div>
             </div>
           </div>
         </div>
-                 <!-- Room Gallery -->
-        <div class="room-gallery mb-5" data-aos="fade-up" data-aos-delay="200">
-          <h3 class="section-subtitle mb-4">Room Gallery</h3>
+                 <!-- Property Gallery -->
+        <div class="property-gallery mb-5" data-aos="fade-up" data-aos-delay="200">
+          <h3 class="section-subtitle mb-4">Property Gallery</h3>
           <div class="gallery-grid">
             <div class="gallery-main">
-               {% if room.images is not empty %}
-                <img src="{{ asset('uploads/images/' ~ room.images.first.filename) }}" class="glightbox">
+               {% if property.images is not empty %}
+                <img src="{{ asset('uploads/images/' ~ property.images.first.filename) }}" class="glightbox">
               {% else %}
-                <img src="{{ asset('assets/img/hotel/placeholder-room.webp') }}" alt="No Image Available" class="img-fluid w-100">
+                <img src="{{ asset('assets/img/apartment rental/placeholder-property.webp') }}" alt="No Image Available" class="img-fluid w-100">
               {% endif %}
             </div>
             <div class="gallery-thumbnails">
                 {# ---------------------------------------------------------------- #}
             {# GALLERY SECTION (Remaining Images) #}
             {# ---------------------------------------------------------------- #}
-            {% if room.images|length > 1 %}
+            {% if property.images|length > 1 %}
 
 
                 {# Loop through all images, skipping the first one (index 0) #}
-                {% for image in room.images|slice(1) %}
+                {% for image in property.images|slice(1) %}
 
  
                       <img src="{{ asset('uploads/images/' ~ image.filename) }}" class="glightbox">
@@ -130,13 +130,13 @@
         </div>
             
 
-        <!-- Room Description -->
+        <!-- Property Description -->
         <div class="row mb-5">
           <div class="col-lg-8" data-aos="fade-up" data-aos-delay="200">
-            <div class="room-description">
-              <h3 class="section-subtitle">Room Overview</h3>
+            <div class="property-description">
+              <h3 class="section-subtitle">Property Overview</h3>
               {# Display the long description #}
-              <p>{{ room.longdescription|nl2br }}</p>
+              <p>{{ property.longdescription|nl2br }}</p>
             </div>
           </div>
           <div class="col-lg-4" data-aos="fade-up" data-aos-delay="300">
@@ -145,7 +145,7 @@
                 <i class="bi bi-star"></i>
               </div>
               <h4>Premium Experience</h4>
-              <p>"The most beautiful suite we've ever stayed in. The ocean view is absolutely breathtaking and the attention to detail is remarkable."</p>
+              <p>"The most beautiful appartment we've ever stayed in. The ocean view is absolutely breathtaking and the attention to detail is remarkable."</p>
               <div class="quote-author">
                 <span>- Sarah M., Verified Guest</span>
               </div>
@@ -156,8 +156,8 @@
           
 
             <!-- Amenities and Features -->
-        <div class="room-amenities mb-5" data-aos="fade-up" data-aos-delay="200">
-          <h3 class="section-subtitle mb-4">Room Amenities</h3>
+        <div class="property-amenities mb-5" data-aos="fade-up" data-aos-delay="200">
+          <h3 class="section-subtitle mb-4">Property Amenities</h3>
           <div class="row">
             <div class="col-lg-3 col-md-6 mb-4">
               <div class="amenity-category">
@@ -207,20 +207,20 @@
         </div>
 
         <!-- Tabbed Information -->
-        <div class="room-tabs mb-5" data-aos="fade-up" data-aos-delay="200">
-          <ul class="nav nav-tabs" id="room-detailsRoomTabs" role="tablist">
+        <div class="property-tabs mb-5" data-aos="fade-up" data-aos-delay="200">
+          <ul class="nav nav-tabs" id="property-detailsRoomTabs" role="tablist">
             <li class="nav-item" role="presentation">
-              <button class="nav-link active" id="room-details-policies-tab" data-bs-toggle="tab" data-bs-target="#room-details-policies" type="button" role="tab">Policies</button>
+              <button class="nav-link active" id="property-details-policies-tab" data-bs-toggle="tab" data-bs-target="#property-details-policies" type="button" role="tab">Policies</button>
             </li>
             <li class="nav-item" role="presentation">
-              <button class="nav-link" id="room-details-location-tab" data-bs-toggle="tab" data-bs-target="#room-details-location" type="button" role="tab">Location</button>
+              <button class="nav-link" id="property-details-location-tab" data-bs-toggle="tab" data-bs-target="#property-details-location" type="button" role="tab">Location</button>
             </li>
             <li class="nav-item" role="presentation">
-              <button class="nav-link" id="room-details-services-tab" data-bs-toggle="tab" data-bs-target="#room-details-services" type="button" role="tab">Services</button>
+              <button class="nav-link" id="property-details-services-tab" data-bs-toggle="tab" data-bs-target="#property-details-services" type="button" role="tab">Services</button>
             </li>
           </ul>
-          <div class="tab-content" id="room-detailsRoomTabsContent">
-            <div class="tab-pane fade show active" id="room-details-policies" role="tabpanel">
+          <div class="tab-content" id="property-detailsRoomTabsContent">
+            <div class="tab-pane fade show active" id="property-details-policies" role="tabpanel">
               <div class="tab-content-wrapper">
                 <div class="row">
                   <div class="col-md-4">
@@ -238,7 +238,7 @@
                 </div>
               </div>
             </div>
-            <div class="tab-pane fade" id="room-details-location" role="tabpanel">
+            <div class="tab-pane fade" id="property-details-location" role="tabpanel">
               <div class="tab-content-wrapper">
                 <div class="row">
                   <div class="col-md-6">
@@ -254,7 +254,7 @@
                     <h6>Transportation</h6>
                     <ul>
                       <li>Airport shuttle available</li>
-                      <li>Valet parking - $25/night</li>
+                      <li>Valet parking - 25 dt/night</li>
                       <li>Public transportation nearby</li>
                       <li>Car rental desk in lobby</li>
                     </ul>
@@ -262,7 +262,7 @@
                 </div>
               </div>
             </div>
-            <div class="tab-pane fade" id="room-details-services" role="tabpanel">
+            <div class="tab-pane fade" id="property-details-services" role="tabpanel">
               <div class="tab-content-wrapper">
                 <div class="row">
                   <div class="col-md-4">
@@ -270,7 +270,7 @@
                     <p>24/7 concierge service for reservations and recommendations</p>
                   </div>
                   <div class="col-md-4">
-                    <h6>Room Service</h6>
+                    <h6>Property Service</h6>
                     <p>Available 6:00 AM - 11:00 PM daily</p>
                   </div>
                   <div class="col-md-4">
@@ -284,7 +284,7 @@
         </div>
 
         <!-- Optional Add-ons -->
-        <div class="room-addons mb-5" data-aos="fade-up" data-aos-delay="200">
+        <div class="property-addons mb-5" data-aos="fade-up" data-aos-delay="200">
           <h3 class="section-subtitle mb-4">Enhance Your Stay</h3>
           <div class="row">
             <div class="col-lg-4 col-md-6 mb-4">
@@ -294,7 +294,7 @@
                 </div>
                 <h5>Breakfast Package</h5>
                 <p>Start your day with our signature breakfast buffet featuring fresh local ingredients</p>
-                <div class="addon-price">+$35 per person</div>
+                <div class="addon-price">+35 dt per person</div>
               </div>
             </div>
             <div class="col-lg-4 col-md-6 mb-4">
@@ -304,7 +304,7 @@
                 </div>
                 <h5>Spa Access</h5>
                 <p>Enjoy unlimited access to our luxury spa facilities during your stay</p>
-                <div class="addon-price">+$75 per day</div>
+                <div class="addon-price">+75 dt per day</div>
               </div>
             </div>
             <div class="col-lg-4 col-md-6 mb-4">
@@ -314,7 +314,7 @@
                 </div>
                 <h5>Airport Transfer</h5>
                 <p>Private luxury vehicle transfer to and from the airport</p>
-                <div class="addon-price">+$95 round trip</div>
+                <div class="addon-price">+95 dt round trip</div>
               </div>
             </div>
           </div>
@@ -324,7 +324,7 @@
 
       </div>
 
-    </section><!-- /Room Details Section -->
+    </section><!-- /Property Details Section -->
 
   
 

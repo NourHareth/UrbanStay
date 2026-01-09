@@ -1,17 +1,17 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}New Room{% endblock %}
+{% block title %}New Property{% endblock %}
 
 {% block body %}
 <main class="main">
      <!-- Page Title -->
     <div class="page-title light-background">
       <div class="container d-lg-flex justify-content-between align-items-center">
-        <h1 class="mb-2 mb-lg-0">Rooms</h1>
+        <h1 class="mb-2 mb-lg-0">Properties</h1>
         <nav class="breadcrumbs">
           <ol>
             <li><a href="{{ path('app_home') }}">Home</a></li>
-            <li class="current">New Room</li>
+            <li class="current">New Property</li>
           </ol>
         </nav>
       </div>
@@ -23,10 +23,10 @@
                 <div class="col-lg-8">
                     <div class="card p-4">
 
-                        {{ include('room/_form.html.twig', {'button_label': 'Save Room'}) }}
+                        {{ include('property/_form.html.twig', {'button_label': 'Save Property'}) }}
 
                         <div class="mt-4">
-                            <a href="{{ path('app_room_index') }}" class="btn btn-outline-secondary">
+                            <a href="{{ path('app_property_index') }}" class="btn btn-outline-secondary">
                                 <i class="bi bi-arrow-left"></i> Back to List
                             </a>
                         </div>

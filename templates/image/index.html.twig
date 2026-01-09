@@ -1,6 +1,6 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Room Details - Grandoria Luxury Hotel{% endblock %}
+{% block title %}Property Details - UrbanStay Luxury Apartment Rental{% endblock %}
 
 {% block body %}
 
@@ -26,22 +26,22 @@
       <div class="container" data-aos="fade-up" data-aos-delay="100">
 
         <div class="isotope-layout" data-default-filter="*" data-layout="masonry" data-sort="original-order">
-          <ul class="hotel-filters isotope-filters" data-aos="fade-up" data-aos-delay="100">
+          <ul class="apartment rental-filters isotope-filters" data-aos="fade-up" data-aos-delay="100">
             <li data-filter="*" class="filter-active">All</li>
-            <li data-filter=".filter-rooms">Rooms</li>
+            <li data-filter=".filter-properties">Properties</li>
             <li data-filter=".filter-services">Services</li>
             <li data-filter=".filter-events">Events</li>
-          </ul><!-- End Hotel Gallery Filters -->
+          </ul><!-- End Apartment Rental Gallery Filters -->
 
           <div class="row gy-4 isotope-container" data-aos="fade-up" data-aos-delay="200">
             {% for image in images %}
               {% set filterClass = '' %}
               {% set title = image.filename %}
               {% set alt = image.filename %}
-              {% if image.room %}
-                {% set filterClass = 'filter-rooms' %}
-                {% set title = 'Room: ' ~ image.room.type ~ ' ' ~ image.room.number %}
-                {% set alt = 'Room image' %}
+              {% if image.property %}
+                {% set filterClass = 'filter-properties' %}
+                {% set title = 'Property: ' ~ image.property.type ~ ' ' ~ image.property.number %}
+                {% set alt = 'Property image' %}
               {% elseif image.service %}
                 {% set filterClass = 'filter-services' %}
                 {% set title = 'Service: ' ~ image.service.nom %}
@@ -62,7 +62,7 @@
                 </div>
               </div><!-- End Gallery Item -->
             {% endfor %}
-          </div><!-- End Hotel Gallery Items Container -->
+          </div><!-- End Apartment Rental Gallery Items Container -->
 
         </div>
 

@@ -1,6 +1,6 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Checkout: Room {{ room.number }}{% endblock %}
+{% block title %}Checkout: Property {{ property.number }}{% endblock %}
 
 {% block stylesheets %}
     {{ parent() }}
@@ -26,7 +26,7 @@
             border-bottom: 4px solid var(--gold-accent);
         }
 
-        .room-img-preview {
+        .property-img-preview {
             width: 100%;
             height: 100%;
             object-fit: cover;
@@ -104,15 +104,15 @@
                     <div class="checkout-container">
                         <div class="row g-0">
                             <div class="col-md-5">
-                                {% if room.images is not empty %}
-                                    <img src="{{ asset('uploads/images/' ~ room.images.first.filename) }}" class="room-img-preview" alt="Room">
+                                {% if property.images is not empty %}
+                                    <img src="{{ asset('uploads/images/' ~ property.images.first.filename) }}" class="property-img-preview" alt="Property">
                                 {% else %}
-                                    <img src="{{ asset('assets/img/hotel/placeholder-room.webp') }}" class="room-img-preview" alt="Placeholder">
+                                    <img src="{{ asset('assets/img/apartment rental/placeholder-property.webp') }}" class="property-img-preview" alt="Placeholder">
                                 {% endif %}
                             </div>
                             <div class="col-md-7 p-4">
-                                <span class="badge bg-dark mb-2">Room {{ room.number }}</span>
-                                <h3 class="fw-bold text-dark">Luxury Suite</h3>
+                                <span class="badge bg-dark mb-2">Property {{ property.number }}</span>
+                                <h3 class="fw-bold text-dark">Luxury Appartment</h3>
                                 <hr>
                                 <div class="row">
                                     <div class="col-6 mb-3">
@@ -125,14 +125,14 @@
                                     </div>
                                     <div class="col-12">
                                         <p class="info-label mb-0">Rate per night</p>
-                                        <p class="fw-bold text-success">${{ room.price }}</p>
+                                        <p class="fw-bold text-success">{{ property.price }} dt</p>
                                     </div>
                                 </div>
                             </div>
                         </div>
                         <div class="bg-light p-4 d-flex justify-content-between align-items-center border-top">
                             <h5 class="mb-0 fw-bold">Total Amount Due</h5>
-                            <span class="price-badge text-primary">${{ total }}</span>
+                            <span class="price-badge text-primary">{{ total }} dt</span>
                         </div>
                     </div>
                 </div>
@@ -151,7 +151,7 @@
                                     <div class="d-flex align-items-center">
                                         <i class="bi bi-wallet2 fs-3 me-3 text-secondary"></i>
                                         <div>
-                                            <h6 class="mb-0 fw-bold">Pay at Hotel</h6>
+                                            <h6 class="mb-0 fw-bold">Pay at Apartment Rental</h6>
                                             <small class="text-muted">Cash or Card on arrival</small>
                                         </div>
                                     </div>

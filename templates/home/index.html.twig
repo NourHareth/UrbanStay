@@ -1,10 +1,10 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Home - Grandoria Luxury Hotel{% endblock %}
+{% block title %}Home - UrbanStay Luxury Apartment Rental{% endblock %}
 
 {% block body %}
-    <!-- Hotel Hero Section -->
-    <section id="hotel-hero" class="hotel-hero section">
+    <!-- Apartment Rental Hero Section -->
+    <section id="apartment rental-hero" class="apartment-rental-hero section">
 
       <div class="container" data-aos="fade-up" data-aos-delay="100">
 
@@ -13,7 +13,7 @@
           <div class="col-lg-6" data-aos="fade-right" data-aos-delay="200">
             <div class="hero-content">
               <h1>Luxury Redefined in Every Stay</h1>
-              <p class="lead">Experience unparalleled comfort and sophistication at our premium hotel. From elegant suites to world-class amenities, every moment of your stay is crafted to perfection.</p>
+              <p class="lead">Experience unparalleled comfort and sophistication at our premium apartment rental. From elegant suites to world-class amenities, every moment of your stay is crafted to perfection.</p>
               <div class="hero-features">
                 <div class="feature-item">
                   <i class="bi bi-wifi"></i>
@@ -25,12 +25,12 @@
                 </div>
                 <div class="feature-item">
                   <i class="bi bi-cup-hot"></i>
-                  <span>24/7 Room Service</span>
+                  <span>24/7 Property Service</span>
                 </div>
               </div>
               <div class="hero-buttons">
                 {# NOTE: These should be changed to Twig path() functions later #}
-                <a href="{{ path('app_room_index') }}" class="btn btn-outline">View Rooms</a>
+                <a href="{{ path('app_property_index') }}" class="btn btn-outline">View Properties</a>
               </div>
             </div>
           </div>
@@ -38,7 +38,7 @@
           <div class="col-lg-6" data-aos="fade-left" data-aos-delay="300">
             <div class="hero-images">
               <div class="main-image">
-                <img src="{{ asset('assets/img/hotel/showcase-3.webp') }}" alt="Luxury Hotel" class="img-fluid">
+                <img src="{{ asset('assets/img/apartment rental/showcase-3.webp') }}" alt="Luxury Property Rental" class="img-fluid">
               </div>
               <div class="floating-card" data-aos="zoom-in" data-aos-delay="400">
                 <div class="card-content">
@@ -49,7 +49,7 @@
                     <i class="bi bi-star-fill"></i>
                   </div>
                   <h6>Exceptional Experience</h6>
-                  <p>"Absolutely stunning hotel! The service was impeccable and the views breathtaking."</p>
+                  <p>"Absolutely stunning property rental! The service was impeccable and the views breathtaking."</p>
                   <div class="guest-info">
                     <img src="{{ asset('assets/img/person/person-f-3.webp') }}" alt="Guest" class="guest-avatar">
                     <span>Sarah Johnson</span>
@@ -66,7 +66,7 @@
             <div class="col-md-3 col-6">
               <div class="stat-item">
                 <span class="stat-number purecounter" data-purecounter-start="0" data-purecounter-end="150" data-purecounter-duration="1">150</span>
-                <span class="stat-label">Luxury Rooms</span>
+                <span class="stat-label">Luxury Properties</span>
               </div>
             </div>
             <div class="col-md-3 col-6">
@@ -92,7 +92,7 @@
 
       </div>
 
-    </section><!-- /Hotel Hero Section -->
+    </section><!-- /Apartment Rental Hero Section -->
 
     <!-- About Home Section -->
     <section id="about-home" class="about-home section light-background">
@@ -103,13 +103,13 @@
 
           <div class="col-lg-6" data-aos="fade-right" data-aos-delay="200">
             <div class="about-content">
-              <h2>Welcome to Grandoria Resort</h2>
+              <h2>Welcome to UrbanStay Property Rental</h2>
               <p class="lead">Where luxury meets tranquility in the heart of nature's paradise.</p>
-              <p>Nestled among rolling hills and pristine landscapes, Grandview Resort has been offering exceptional hospitality for over three decades. Our commitment to excellence and attention to detail creates an unforgettable experience for discerning travelers seeking both comfort and adventure.</p>
+              <p>Nestled among rolling hills and pristine landscapes, Grandview Property Rental has been offering exceptional hospitality for over three decades. Our commitment to excellence and attention to detail creates an unforgettable experience for discerning travelers seeking both comfort and adventure.</p>
               <div class="stats-row">
                 <div class="stat-item">
                   <div class="stat-number">185</div>
-                  <div class="stat-label">Luxury Rooms</div>
+                  <div class="stat-label">Luxury Properties</div>
                 </div>
                 <div class="stat-item">
                   <div class="stat-number">98%</div>
@@ -123,7 +123,7 @@
 
               <div class="about-actions">
                 <a href="{{ path('app_about') }}" class="btn-primary">Our Story</a>
-                <a href="{{ path('app_room_index') }}" class="btn-secondary">View Rooms</a>
+                <a href="{{ path('app_property_index') }}" class="btn-secondary">Voir les propriétés</a>
               </div>
             </div>
           </div><!-- End About Content -->
@@ -131,10 +131,10 @@
           <div class="col-lg-6" data-aos="fade-left" data-aos-delay="300">
             <div class="about-images">
               <div class="main-image">
-                  <img src="{{ asset('assets/img/hotel/showcase-8.webp') }}" alt="Grandview Resort Main View" class="img-fluid">
+                  <img src="{{ asset('assets/img/apartment rental/showcase-8.webp') }}" alt="Grandview Resort Main View" class="img-fluid">
                 </div>
                 <div class="secondary-image">
-                  <img src="{{ asset('assets/img/hotel/room-12.webp') }}" alt="Luxury Suite Interior" class="img-fluid">
+                  <img src="{{ asset('assets/img/apartment rental/property-12.webp') }}" alt="Luxury Appartment Interior" class="img-fluid">
                 </div>
                 <div class="experience-badge">
                 <div class="badge-content">
@@ -151,11 +151,16 @@
 
     </section><!-- /About Home Section -->
 
-    <!-- Rooms Section -->
-    <section id="rooms-showcase" class="rooms-showcase section">
+    <style>
+      /* Ensure property tiles use a uniform image height */
+      .room-image img { height: 280px; object-fit: cover; width: 100%; }
+    </style>
+
+    <!-- Properties Section -->
+    <section id="properties-showcase" class="properties-showcase section">
 
       <div class="container section-title" data-aos="fade-up">
-        <h2>Our Rooms</h2>
+        <h2>Our Properties</h2>
         <p>Experience the perfect blend of comfort and luxury</p>
       </div><!-- End Section Title -->
 
@@ -167,12 +172,12 @@
           <div class="col-lg-3 col-sm-6" data-aos="fade-up" data-aos-delay="400">
             <div class="minimal-room-card">
               <div class="room-image">
-                <img src="{{ asset('assets/img/hotel/room-1.webp') }}" alt="Classic Room" class="img-fluid">
+                <img src="{{ asset('assets/img/apartment rental/property-1.webp') }}" alt="Classic Property" class="img-fluid">
                 
               </div>
               <div class="room-summary">
-                <h5>Classic Double</h5>
-                <div class="price-tag">$189<span>/night</span></div>
+                <h5>Apartment s+2</h5>
+                <div class="price-tag">189 dt<span>/month</span></div>
                 <div class="basic-amenities">
                   <i class="bi bi-wifi"></i>
                   <i class="bi bi-tv"></i>
@@ -180,17 +185,17 @@
                 </div>
               </div>
             </div>
-          </div><!-- End Minimal Room -->
+          </div><!-- End Minimal Property -->
 
           <div class="col-lg-3 col-sm-6" data-aos="fade-up" data-aos-delay="450">
             <div class="minimal-room-card">
               <div class="room-image">
-                <img src="{{ asset('assets/img/hotel/room-5.webp') }}" alt="Superior Room" class="img-fluid">
+                <img src="{{ asset('assets/img/apartment rental/property-5.webp') }}" alt="Superior Property" class="img-fluid">
                 
               </div>
               <div class="room-summary">
                 <h5>Superior King</h5>
-                <div class="price-tag">$249<span>/night</span></div>
+                <div class="price-tag">249 dt<span>/month</span></div>
                 <div class="basic-amenities">
                   <i class="bi bi-wifi"></i>
                   <i class="bi bi-cup-hot"></i>
@@ -198,17 +203,17 @@
                 </div>
               </div>
             </div>
-          </div><!-- End Minimal Room -->
+          </div><!-- End Minimal Property -->
 
           <div class="col-lg-3 col-sm-6" data-aos="fade-up" data-aos-delay="500">
             <div class="minimal-room-card">
               <div class="room-image">
-                <img src="{{ asset('assets/img/hotel/room-8.webp') }}" alt="Premium Room" class="img-fluid">
+                <img src="{{ asset('assets/img/apartment rental/property-8.webp') }}" alt="Premium Property" class="img-fluid">
                 
               </div>
               <div class="room-summary">
                 <h5>Premium Ocean View</h5>
-                <div class="price-tag">$359<span>/night</span></div>
+                <div class="price-tag">359 dt<span>/month</span></div>
                 <div class="basic-amenities">
                   <i class="bi bi-water"></i>
                   <i class="bi bi-door-open"></i>
@@ -216,16 +221,16 @@
                 </div>
               </div>
             </div>
-          </div><!-- End Minimal Room -->
+          </div><!-- End Minimal Property -->
 
           <div class="col-lg-3 col-sm-6" data-aos="fade-up" data-aos-delay="550">
             <div class="minimal-room-card">
               <div class="room-image">
-                <img src="{{ asset('assets/img/hotel/room-17.webp') }}" alt="Luxury Suite" class="img-fluid">
+                <img src="{{ asset('assets/img/apartment rental/property-17.webp') }}" alt="Luxury Appartment" class="img-fluid">
               </div>
               <div class="room-summary">
-                <h5>Luxury Penthouse</h5>
-                <div class="price-tag">$1,199<span>/night</span></div>
+                <h5>Penthouse</h5>
+                <div class="price-tag">1199 dt<span>/month</span></div>
                 <div class="basic-amenities">
                   <i class="bi bi-star"></i>
                   <i class="bi bi-house"></i>
@@ -233,12 +238,12 @@
                 </div>
               </div>
             </div>
-          </div><!-- End Minimal Room -->
+          </div><!-- End Minimal Property -->
 
         </div>
 
         <div class="text-center" data-aos="fade-up" data-aos-delay="600">
-          <a href="{{ path('app_room_index') }}" class="explore-all-link">
+          <a href="{{ path('app_property_index') }}" class="explore-all-link">
             <span>Explore All Accommodations</span>
             <i class="bi bi-arrow-right"></i>
           </a>
@@ -246,7 +251,7 @@
 
       </div>
 
-    </section><!-- /Rooms Section -->
+    </section><!-- /Properties Section -->
 
     <!-- Amenities Section -->
     <section id="amenities-cards" class="amenities-cards section">
@@ -264,14 +269,14 @@
           <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="100">
             <div class="facility-card">
               <div class="facility-image">
-                <img src="{{ asset('assets/img/hotel/amenities-1.webp') }}" alt="Wireless Internet" class="img-fluid">
+                <img src="{{ asset('assets/img/apartment rental/amenities-1.webp') }}" alt="Wireless Internet" class="img-fluid">
                 <div class="facility-overlay">
                   <i class="bi bi-wifi"></i>
                 </div>
               </div>
               <div class="facility-info">
                 <h4>High-Speed Internet</h4>
-                <p>Complimentary wireless internet access throughout the hotel premises with enterprise-grade security and unlimited bandwidth for all your connectivity needs.</p>
+                <p>Complimentary wireless internet access throughout the property rental premises with enterprise-grade security and unlimited bandwidth for all your connectivity needs.</p>
                 <div class="facility-features">
                   <span><i class="bi bi-check-circle"></i> 24/7 Available</span>
                   <span><i class="bi bi-check-circle"></i> High Speed</span>
@@ -283,7 +288,7 @@
           <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="150">
             <div class="facility-card">
               <div class="facility-image">
-                <img src="{{ asset('assets/img/hotel/amenities-3.webp') }}" alt="Swimming Pool" class="img-fluid">
+                <img src="{{ asset('assets/img/apartment rental/amenities-1-695b7c154038f.webp') }}" alt="Swimming Pool" class="img-fluid">
                 <div class="facility-overlay">
                   <i class="bi bi-droplet"></i>
                 </div>
@@ -302,14 +307,14 @@
           <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="200">
             <div class="facility-card">
               <div class="facility-image">
-                <img src="{{ asset('assets/img/hotel/amenities-5.webp') }}" alt="Valet Parking" class="img-fluid">
+                <img src="{{ asset('assets/img/apartment rental/parking.avif') }}" alt="parking" class="img-fluid">
                 <div class="facility-overlay">
                   <i class="bi bi-car-front"></i>
                 </div>
               </div>
               <div class="facility-info">
                 <h4>Valet Parking</h4>
-                <p>Premium valet parking service with secure underground facility. Professional attendants ensure your vehicle is safely parked and readily available upon request.</p>
+                <p>Premium valet parking service with secure underground facility, available upon request.</p>
                 <div class="facility-features">
                   <span><i class="bi bi-check-circle"></i> Secure</span>
                   <span><i class="bi bi-check-circle"></i> Valet Service</span>
@@ -321,14 +326,14 @@
           <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="250">
             <div class="facility-card">
               <div class="facility-image">
-                <img src="{{ asset('assets/img/hotel/amenities-2.webp') }}" alt="Fitness Center" class="img-fluid">
+                <img src="{{ asset('assets/img/apartment rental/download-695b7b6baafd1.jpg') }}" alt="Fitness Center" class="img-fluid">
                 <div class="facility-overlay">
                   <i class="bi bi-heart-pulse"></i>
                 </div>
               </div>
               <div class="facility-info">
                 <h4>Modern Fitness Center</h4>
-                <p>Cutting-edge fitness facility featuring premium equipment, personal training services, and wellness programs designed to maintain your health routine while traveling.</p>
+                <p>Cutting-edge fitness facility featuring premium equipment, functional training zones, and expert trainers.</p>
                 <div class="facility-features">
                   <span><i class="bi bi-check-circle"></i> 24/7 Access</span>
                   <span><i class="bi bi-check-circle"></i> Personal Training</span>
@@ -337,43 +342,9 @@
             </div>
           </div><!-- End Facility Card -->
 
-          <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="300">
-            <div class="facility-card">
-              <div class="facility-image">
-                <img src="{{ asset('assets/img/hotel/dining-2.webp') }}" alt="Fine Dining" class="img-fluid">
-                <div class="facility-overlay">
-                  <i class="bi bi-cup-hot"></i>
-                </div>
-              </div>
-              <div class="facility-info">
-                <h4>Signature Restaurant</h4>
-                <p>Award-winning culinary experience featuring international cuisine crafted by renowned chefs. Elegant atmosphere with extensive wine selection and impeccable service.</p>
-                <div class="facility-features">
-                  <span><i class="bi bi-check-circle"></i> Fine Dining</span>
-                  <span><i class="bi bi-check-circle"></i> Wine Selection</span>
-                </div>
-              </div>
-            </div>
-          </div><!-- End Facility Card -->
 
-          <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="350">
-            <div class="facility-card">
-              <div class="facility-image">
-                <img src="{{ asset('assets/img/hotel/amenities-4.webp') }}" alt="Spa Services" class="img-fluid">
-                <div class="facility-overlay">
-                  <i class="bi bi-flower1"></i>
-                </div>
-              </div>
-              <div class="facility-info">
-                <h4>Luxury Spa</h4>
-                <p>Tranquil sanctuary offering therapeutic treatments, rejuvenating massages, and holistic wellness experiences. Escape the everyday stress in our serene environment.</p>
-                <div class="facility-features">
-                  <span><i class="bi bi-check-circle"></i> Full Service</span>
-                  <span><i class="bi bi-check-circle"></i> Wellness Programs</span>
-                </div>
-              </div>
-            </div>
-          </div><!-- End Facility Card -->
+
+          
 
         </div>
 
@@ -389,7 +360,7 @@
       <div class="container section-title" data-aos="fade-up">
         <span class="description-title">Testimonials</span>
         <h2>Testimonials</h2>
-        <p>Hear what our guests have to say about their unforgettable experiences at Grandoria Luxury Hotel.</p>
+        <p>Hear what our guests have to say about their unforgettable experiences at UrbanStay Luxury Property Rental.</p>
       </div><!-- End Section Title -->
 
       <div class="container" data-aos="fade-up" data-aos-delay="100">
@@ -405,7 +376,7 @@
                   <i class="bi bi-quote"></i>
                 </div>
                 <div class="testimonial-content">
-                  <p>The service at Grandoria was exceptional. From the moment we arrived, the staff went above and beyond to make our anniversary celebration special. The room was immaculate, and the attention to detail was remarkable.</p>
+                  <p>The service at UrbanStay was exceptional. From the moment we arrived, the staff went above and beyond to make our anniversary celebration special. The property was immaculate, and the attention to detail was remarkable.</p>
                 </div>
                 <div class="testimonial-author">
                   <img src="{{ asset('assets/img/person/person-m-5.webp') }}" alt="Client" class="img-fluid rounded-circle" loading="lazy">
@@ -424,7 +395,7 @@
                   <i class="bi bi-quote"></i>
                 </div>
                 <div class="testimonial-content">
-                  <p>I've stayed at many luxury hotels, but Grandoria stands out for its perfect blend of elegance and comfort. The spa treatments were rejuvenating, and the dining experience was culinary excellence at its finest.</p>
+                  <p>I've stayed at many luxury property rentals, but UrbanStay stands out for its perfect blend of elegance and comfort. The spa treatments were rejuvenating, and the dining experience was culinary excellence at its finest.</p>
                 </div>
                 <div class="testimonial-author">
                   <img src="{{ asset('assets/img/person/person-f-7.webp') }}" alt="Client" class="img-fluid rounded-circle" loading="lazy">
@@ -443,7 +414,7 @@
                   <i class="bi bi-quote"></i>
                 </div>
                 <div class="testimonial-content">
-                  <p>Our family vacation at Grandoria was perfect. The kids loved the pool and activities, while we enjoyed the peaceful atmosphere. The staff's hospitality made us feel right at home. Highly recommended!</p>
+                  <p>Our family vacation at UrbanStay was perfect. The kids loved the pool and activities, while we enjoyed the peaceful atmosphere. The staff's hospitality made us feel right at home. Highly recommended!</p>
                 </div>
                 <div class="testimonial-author">
                   <img src="{{ asset('assets/img/person/person-m-9.webp') }}" alt="Client" class="img-fluid rounded-circle" loading="lazy">
@@ -462,7 +433,7 @@
                   <i class="bi bi-quote"></i>
                 </div>
                 <div class="testimonial-content">
-                  <p>For our business conference, Grandoria provided outstanding facilities and impeccable service. The meeting rooms were well-equipped, and the catering was excellent. Our event was a complete success.</p>
+                  <p>For our business conference, UrbanStay provided outstanding facilities and impeccable service. The meeting properties were well-equipped, and the catering was excellent. Our event was a complete success.</p>
                 </div>
                 <div class="testimonial-author">
                   <img src="{{ asset('assets/img/person/person-f-3.webp') }}" alt="Client" class="img-fluid rounded-circle" loading="lazy">
@@ -483,145 +454,7 @@
     </section><!-- /Testimonials Section -->
 
 
-    <!-- Events Cards Section -->
-    <section id="events-cards" class="events-cards section">
 
-      <!-- Section Title -->
-      <div class="container section-title" data-aos="fade-up">
-        <span class="description-title">Events</span>
-        <h2>Events</h2>
-        <p>Host your special occasions in our elegant venues designed for memorable celebrations and successful business gatherings.</p>
-      </div><!-- End Section Title -->
-
-      <div class="container" data-aos="fade-up" data-aos-delay="100">
-
-        <div class="row g-4">
-
-          <div class="col-lg-4 col-md-6">
-            <div class="event-item" data-aos="fade-up" data-aos-delay="100">
-              <div class="event-header">
-                <div class="event-icon">
-                  <i class="bi bi-heart-fill"></i>
-                </div>
-                <img src="{{ asset('assets/img/hotel/event-1.webp') }}" alt="Wedding Celebrations" class="img-fluid">
-              </div>
-              <div class="event-content">
-                <h4>Wedding Celebrations</h4>
-                <p>Create magical moments in our beautifully decorated ballrooms and garden venues, perfect for your dream wedding day.</p>
-                <div class="event-features">
-                  <span class="feature-item"><i class="bi bi-check-circle"></i> Premium Venues</span>
-                  <span class="feature-item"><i class="bi bi-check-circle"></i> Full Catering</span>
-                </div>
-                
-              </div>
-            </div>
-          </div><!-- End Event Item -->
-
-          <div class="col-lg-4 col-md-6">
-            <div class="event-item" data-aos="fade-up" data-aos-delay="200">
-              <div class="event-header">
-                <div class="event-icon">
-                  <i class="bi bi-building"></i>
-                </div>
-                <img src="{{ asset('assets/img/hotel/event-4.webp') }}" alt="Business Conferences" class="img-fluid">
-              </div>
-              <div class="event-content">
-                <h4>Business Conferences</h4>
-                <p>State-of-the-art conference facilities with advanced AV equipment, high-speed internet, and professional catering services.</p>
-                <div class="event-features">
-                  <span class="feature-item"><i class="bi bi-check-circle"></i> Modern Tech</span>
-                  <span class="feature-item"><i class="bi bi-check-circle"></i> WiFi Access</span>
-                </div>
-                
-              </div>
-            </div>
-          </div><!-- End Event Item -->
-
-          <div class="col-lg-4 col-md-6">
-            <div class="event-item" data-aos="fade-up" data-aos-delay="300">
-              <div class="event-header">
-                <div class="event-icon">
-                  <i class="bi bi-calendar-event"></i>
-                </div>
-                <img src="{{ asset('assets/img/hotel/event-8.webp') }}" alt="Special Occasions" class="img-fluid">
-              </div>
-              <div class="event-content">
-                <h4>Special Occasions</h4>
-                <p>Celebrate birthdays, anniversaries, and milestones in our versatile event spaces with personalized service and attention to detail.</p>
-                <div class="event-features">
-                  <span class="feature-item"><i class="bi bi-check-circle"></i> Custom Setup</span>
-                  <span class="feature-item"><i class="bi bi-check-circle"></i> Event Coordination</span>
-                </div>
-                
-              </div>
-            </div>
-          </div><!-- End Event Item -->
-
-          <div class="col-lg-4 col-md-6">
-            <div class="event-item" data-aos="fade-up" data-aos-delay="100">
-              <div class="event-header">
-                <div class="event-icon">
-                  <i class="bi bi-people"></i>
-                </div>
-                <img src="{{ asset('assets/img/hotel/event-5.webp') }}" alt="Corporate Retreats" class="img-fluid">
-              </div>
-              <div class="event-content">
-                <h4>Corporate Retreats</h4>
-                <p>Enhance team productivity and morale with our dedicated retreat spaces featuring collaborative areas, recreational facilities, and scenic outdoor venues for team-building activities.</p>
-                <div class="event-features">
-                  <span class="feature-item"><i class="bi bi-check-circle"></i> Team Building</span>
-                  <span class="feature-item"><i class="bi bi-check-circle"></i> Outdoor Activities</span>
-                </div>
-                
-              </div>
-            </div>
-          </div><!-- End Event Item -->
-
-          <div class="col-lg-4 col-md-6">
-            <div class="event-item" data-aos="fade-up" data-aos-delay="200">
-              <div class="event-header">
-                <div class="event-icon">
-                  <i class="bi bi-music-note-beamed"></i>
-                </div>
-                <img src="{{ asset('assets/img/hotel/event-6.webp') }}" alt="Entertainment Events" class="img-fluid">
-              </div>
-              <div class="event-content">
-                <h4>Entertainment Events</h4>
-                <p>Bring your events to life with our entertainment venues equipped with state-of-the-art sound systems, lighting, and spacious dance floors for unforgettable celebrations.</p>
-                <div class="event-features">
-                  <span class="feature-item"><i class="bi bi-check-circle"></i> Live Music</span>
-                  <span class="feature-item"><i class="bi bi-check-circle"></i> Dance Floor</span>
-                </div>
-                
-              </div>
-            </div>
-          </div><!-- End Event Item -->
-
-          <div class="col-lg-4 col-md-6">
-            <div class="event-item" data-aos="fade-up" data-aos-delay="300">
-              <div class="event-header">
-                <div class="event-icon">
-                  <i class="bi bi-star"></i>
-                </div>
-                <img src="{{ asset('assets/img/hotel/event-9.webp') }}" alt="VIP Gatherings" class="img-fluid">
-              </div>
-              <div class="event-content">
-                <h4>VIP Gatherings</h4>
-                <p>Experience exclusivity and luxury in our private VIP suites designed for intimate gatherings, private dinners, and exclusive celebrations with premium amenities.</p>
-                <div class="event-features">
-                  <span class="feature-item"><i class="bi bi-check-circle"></i> Exclusive Access</span>
-                  <span class="feature-item"><i class="bi bi-check-circle"></i> Premium Service</span>
-                </div>
-                
-              </div>
-            </div>
-          </div><!-- End Event Item -->
-
-        </div>
-
-      </div>
-
-    </section><!-- /Events Cards Section -->
 
 
     <!-- Location Cards Section -->
@@ -642,7 +475,7 @@
               <div class="col-md-6" data-aos="zoom-in" data-aos-delay="200">
                 <div class="area-highlight">
                   <div class="area-image-wrapper">
-                    <img src="{{ asset('assets/img/hotel/location-3.webp') }}" alt="Entertainment District" class="img-fluid">
+                    <img src="{{ asset('assets/img/apartment rental/location-3.webp') }}" alt="Entertainment District" class="img-fluid">
                     <div class="area-badge">
                       <i class="bi bi-music-note-beamed"></i>
                       <span>2 min walk</span>
@@ -650,7 +483,7 @@
                   </div>
                   <div class="area-info">
                     <h5>Entertainment Quarter</h5>
-                    <p>Experience the vibrant nightlife with world-class theaters, live music venues, and diverse dining options just steps from our hotel.</p>
+                    <p>Experience the vibrant nightlife with world-class theaters, live music venues, and diverse dining options just steps from our property rental.</p>
                     <div class="quick-stats">
                       <span><i class="bi bi-clock"></i> Open 24/7</span>
                       <span><i class="bi bi-star-fill"></i> 4.8 Rating</span>
@@ -662,7 +495,7 @@
               <div class="col-md-6" data-aos="zoom-in" data-aos-delay="300">
                 <div class="area-highlight">
                   <div class="area-image-wrapper">
-                    <img src="{{ asset('assets/img/hotel/location-6.webp') }}" alt="Waterfront Marina" class="img-fluid">
+                    <img src="{{ asset('assets/img/apartment rental/location-6.webp') }}" alt="Waterfront Marina" class="img-fluid">
                     <div class="area-badge">
                       <i class="bi bi-water"></i>
                       <span>5 min drive</span>
@@ -682,7 +515,7 @@
               <div class="col-md-6" data-aos="zoom-in" data-aos-delay="400">
                 <div class="area-highlight">
                   <div class="area-image-wrapper">
-                    <img src="{{ asset('assets/img/hotel/location-8.webp') }}" alt="Historic Quarter" class="img-fluid">
+                    <img src="{{ asset('assets/img/apartment rental/location-8.webp') }}" alt="Historic Quarter" class="img-fluid">
                     <div class="area-badge">
                       <i class="bi bi-bank"></i>
                       <span>10 min walk</span>
@@ -702,7 +535,7 @@
               <div class="col-md-6" data-aos="zoom-in" data-aos-delay="500">
                 <div class="area-highlight">
                   <div class="area-image-wrapper">
-                    <img src="{{ asset('assets/img/hotel/location-4.webp') }}" alt="Shopping Plaza" class="img-fluid">
+                    <img src="{{ asset('assets/img/apartment rental/location-4.webp') }}" alt="Shopping Plaza" class="img-fluid">
                     <div class="area-badge">
                       <i class="bi bi-shop"></i>
                       <span>3 min walk</span>
@@ -711,10 +544,7 @@
                   <div class="area-info">
                     <h5>Premium Shopping Plaza</h5>
                     <p>Indulge in luxury shopping with high-end boutiques, designer stores, and gourmet cafés in our adjacent premium shopping destination.</p>
-                    <div class="quick-stats">
-                      <span><i class="bi bi-credit-card"></i> Tax Free</span>
-                      <span><i class="bi bi-cup-hot"></i> Cafés Inside</span>
-                    </div>
+                    
                   </div>
                 </div>
               </div><!-- End Area Highlight -->
@@ -826,64 +656,64 @@
           <div class="swiper-wrapper">
             <div class="swiper-slide">
               <div class="gallery-item">
-                <img src="{{ asset('assets/img/hotel/gallery-1.webp') }}" alt="Luxurious Suite" class="img-fluid" loading="lazy">
-                <a href="{{ asset('assets/img/hotel/gallery-1.webp') }}" class="gallery-overlay glightbox">
+                <img src="{{ asset('assets/img/apartment rental/gallery-1.webp') }}" alt="Luxurious Appartment" class="img-fluid" loading="lazy">
+                <a href="{{ asset('assets/img/apartment rental/gallery-1.webp') }}" class="gallery-overlay glightbox">
                   <i class="bi bi-eye"></i>
                 </a>
               </div>
             </div>
             <div class="swiper-slide">
               <div class="gallery-item">
-                <img src="{{ asset('assets/img/hotel/gallery-5.webp') }}" alt="Modern Lobby" class="img-fluid" loading="lazy">
-                <a href="{{ asset('assets/img/hotel/gallery-5.webp') }}" class="gallery-overlay glightbox">
+                <img src="{{ asset('assets/img/apartment rental/gallery-5.webp') }}" alt="Modern Lobby" class="img-fluid" loading="lazy">
+                <a href="{{ asset('assets/img/apartment rental/gallery-5.webp') }}" class="gallery-overlay glightbox">
                   <i class="bi bi-eye"></i>
                 </a>
               </div>
             </div>
             <div class="swiper-slide">
               <div class="gallery-item">
-                <img src="{{ asset('assets/img/hotel/gallery-12.webp') }}" alt="Elegant Dining Area" class="img-fluid" loading="lazy">
-                <a href="{{ asset('assets/img/hotel/gallery-12.webp') }}" class="gallery-overlay glightbox">
+                <img src="{{ asset('assets/img/apartment rental/gallery-12.webp') }}" alt="Elegant Dining Area" class="img-fluid" loading="lazy">
+                <a href="{{ asset('assets/img/apartment rental/gallery-12.webp') }}" class="gallery-overlay glightbox">
                   <i class="bi bi-eye"></i>
                 </a>
               </div>
             </div>
             <div class="swiper-slide">
               <div class="gallery-item">
-                <img src="{{ asset('assets/img/hotel/gallery-8.webp') }}" alt="Grand Ballroom Setup" class="img-fluid" loading="lazy">
-                <a href="{{ asset('assets/img/hotel/gallery-8.webp') }}" class="gallery-overlay glightbox">
+                <img src="{{ asset('assets/img/apartment rental/gallery-8.webp') }}" alt="Grand Ballroom Setup" class="img-fluid" loading="lazy">
+                <a href="{{ asset('assets/img/apartment rental/gallery-8.webp') }}" class="gallery-overlay glightbox">
                   <i class="bi bi-eye"></i>
                 </a>
               </div>
             </div>
             <div class="swiper-slide">
               <div class="gallery-item">
-                <img src="{{ asset('assets/img/hotel/gallery-15.webp') }}" alt="Relaxing Poolside" class="img-fluid" loading="lazy">
-                <a href="{{ asset('assets/img/hotel/gallery-15.webp') }}" class="gallery-overlay glightbox">
+                <img src="{{ asset('assets/img/apartment rental/gallery-15.webp') }}" alt="Relaxing Poolside" class="img-fluid" loading="lazy">
+                <a href="{{ asset('assets/img/apartment rental/gallery-15.webp') }}" class="gallery-overlay glightbox">
                   <i class="bi bi-eye"></i>
                 </a>
               </div>
             </div>
             <div class="swiper-slide">
               <div class="gallery-item">
-                <img src="{{ asset('assets/img/hotel/gallery-3.webp') }}" alt="Cozy Guest Room" class="img-fluid" loading="lazy">
-                <a href="{{ asset('assets/img/hotel/gallery-3.webp') }}" class="gallery-overlay glightbox">
+                <img src="{{ asset('assets/img/apartment rental/gallery-3.webp') }}" alt="Cozy Guest Property" class="img-fluid" loading="lazy">
+                <a href="{{ asset('assets/img/apartment rental/gallery-3.webp') }}" class="gallery-overlay glightbox">
                   <i class="bi bi-eye"></i>
                 </a>
               </div>
             </div>
             <div class="swiper-slide">
               <div class="gallery-item">
-                <img src="{{ asset('assets/img/hotel/gallery-18.webp') }}" alt="Spa and Wellness Center" class="img-fluid" loading="lazy">
-                <a href="{{ asset('assets/img/hotel/gallery-18.webp') }}" class="gallery-overlay glightbox">
+                <img src="{{ asset('assets/img/apartment rental/gallery-18.webp') }}" alt="Spa and Wellness Center" class="img-fluid" loading="lazy">
+                <a href="{{ asset('assets/img/apartment rental/gallery-18.webp') }}" class="gallery-overlay glightbox">
                   <i class="bi bi-eye"></i>
                 </a>
               </div>
             </div>
             <div class="swiper-slide">
               <div class="gallery-item">
-                <img src="{{ asset('assets/img/hotel/gallery-7.webp') }}" alt="Conference Facilities" class="img-fluid" loading="lazy">
-                <a href="{{ asset('assets/img/hotel/gallery-7.webp') }}" class="gallery-overlay glightbox">
+                <img src="{{ asset('assets/img/apartment rental/gallery-7.webp') }}" alt="Conference Facilities" class="img-fluid" loading="lazy">
+                <a href="{{ asset('assets/img/apartment rental/gallery-7.webp') }}" class="gallery-overlay glightbox">
                   <i class="bi bi-eye"></i>
                 </a>
               </div>

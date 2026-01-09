@@ -41,9 +41,9 @@ class Reservation
 
     // ================= ROOM =================
     // ✅ CORRECTION CRITIQUE : inversedBy + nullable
-    #[ORM\ManyToOne(inversedBy: 'reservations')]
-    #[ORM\JoinColumn(nullable: true, onDelete: 'SET NULL')]
-    private ?Room $room = null;
+    // #[ORM\ManyToOne(inversedBy: 'reservations')]
+    // #[ORM\JoinColumn(nullable: true, onDelete: 'SET NULL')]
+    // private ?Property $room = null;
 
     // ================= STAFF =================
     #[ORM\ManyToOne(inversedBy: 'reservations')]
@@ -134,16 +134,16 @@ class Reservation
         return $this;
     }
 
-    public function getRoom(): ?Room
-    {
-        return $this->room;
-    }
+   // public function getRoom(): ?Property
+  //  {
+ //       return $this->room;
+  //  }
 
-    public function setRoom(?Room $room): self
-    {
-        $this->room = $room;
-        return $this;
-    }
+ //   public function setRoom(?Property $room): self
+ //   {
+ //       $this->room = $room;
+ //       return $this;
+ //   }
 
     public function getStaff(): ?Staff
     {

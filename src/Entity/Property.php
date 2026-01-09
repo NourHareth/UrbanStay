@@ -2,15 +2,15 @@
 
 namespace App\Entity;
 
-use App\Repository\RoomRepository;
+use App\Repository\PropertyRepository;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Validator\Constraints as Assert;
 
-#[ORM\Entity(repositoryClass: RoomRepository::class)]
-class Room
+#[ORM\Entity(repositoryClass: PropertyRepository::class)]
+class Property
 {
     #[ORM\Id]
     #[ORM\GeneratedValue]
@@ -43,11 +43,11 @@ class Room
     private ?int $capacity = null;
 
     // ================= RESERVATIONS =================
-    #[ORM\OneToMany(targetEntity: Reservation::class, mappedBy: 'room')]
+    #[ORM\OneToMany(targetEntity: Reservation::class, mappedBy: 'property')]
     private Collection $reservations;
 
     // ================= IMAGES =================
-    #[ORM\OneToMany(targetEntity: Image::class, mappedBy: 'room')]
+    #[ORM\OneToMany(targetEntity: Image::class, mappedBy: 'property')]
     private Collection $images;
 
     #[ORM\Column(nullable: true)]
@@ -133,20 +133,20 @@ class Room
     {
         return $this->reservations;
     }
-     /**
+
+    /**
      * @return Collection<int, Image>
      */
-
     public function getImages(): Collection
     {
         return $this->images;
     }
 
-     public function addImage(Image $image): static
+    public function addImage(Image $image): static
     {
         if (!$this->images->contains($image)) {
             $this->images->add($image);
-            $image->setRoom($this);
+            $image->setProperty($this);
         }
 
         return $this;
@@ -155,9 +155,8 @@ class Room
     public function removeImage(Image $image): static
     {
         if ($this->images->removeElement($image)) {
-            // set the owning side to null (unless already changed)
-            if ($image->getRoom() === $this) {
-                $image->setRoom(null);
+            if ($image->getProperty() === $this) {
+                $image->setProperty(null);
             }
         }
 

@@ -27,11 +27,11 @@ class Image
     #[ORM\Column(type: 'datetime')]
     private \DateTimeInterface $uploadedAt;
 
-    /**
-     * 🔗 RELATIONS
-     */
+    // ======================
+    // 🔗 RELATIONS
+    // ======================
     #[ORM\ManyToOne(inversedBy: 'images')]
-    private ?Room $room = null;
+    private ?Property $property = null;
 
     #[ORM\ManyToOne(inversedBy: 'images')]
     private ?Service $service = null;
@@ -39,9 +39,9 @@ class Image
     #[ORM\ManyToOne(inversedBy: 'images')]
     private ?Event $event = null;
 
-    /**
-     * ⚠️ Champ NON persisté (upload)
-     */
+    // ======================
+    // ⚠️ Champ NON persisté pour upload
+    // ======================
     #[Assert\File(
         maxSize: '5M',
         mimeTypes: ['image/jpeg', 'image/png', 'image/gif', 'image/webp'],
@@ -107,17 +107,20 @@ class Image
         return $this;
     }
 
-    public function getRoom(): ?Room
+    // ===== Property =====
+
+    public function getProperty(): ?Property
     {
-        return $this->room;
+        return $this->property;
     }
 
-    public function setRoom(?Room $room): self
+    public function setProperty(?Property $property): self
     {
-        $this->room = $room;
+        $this->property = $property;
         return $this;
     }
 
+    // ===== Service relation =====
     public function getService(): ?Service
     {
         return $this->service;
@@ -129,6 +132,7 @@ class Image
         return $this;
     }
 
+    // ===== Event relation =====
     public function getEvent(): ?Event
     {
         return $this->event;
@@ -139,6 +143,8 @@ class Image
         $this->event = $event;
         return $this;
     }
+
+    // ===== ImageFile (Upload) =====
 
     public function getImageFile(): ?File
     {

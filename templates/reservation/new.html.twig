@@ -1,6 +1,6 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Book Room: {{ room.number }}{% endblock %}
+{% block title %}Book Property: {{ property.number }}{% endblock %}
 
 {% block stylesheets %}
     {{ parent() }}
@@ -66,7 +66,7 @@
             <nav class="breadcrumbs">
                 <ol>
                     <li><a href="{{ path('app_home') }}">Home</a></li>
-                    <li><a href="#">Rooms</a></li>
+                    <li><a href="#">Properties</a></li>
                     <li class="current text-beige">Booking</li>
                 </ol>
             </nav>
@@ -87,7 +87,7 @@
                     <div class="booking-card">
                         <div class="booking-header">
                             <i class="bi bi-calendar-check mb-2" style="font-size: 2rem;"></i>
-                            <h3 class="mb-0 fw-bold">Room {{ room.number }}</h3>
+                            <h3 class="mb-0 fw-bold">Property {{ property.number }}</h3>
                             <p class="mb-0 opacity-75">Secure your stay with us</p>
                         </div>
 

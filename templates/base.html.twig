@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <title>{% block title %}Grandoria - Luxury Hotel{% endblock %}</title>
+  <title>{% block title %}UrbanStay - Luxury Apartment Rental{% endblock %}</title>
 
   <!-- Favicons -->
   <link href="{{ asset('assets/img/favicon.png') }}" rel="icon">
@@ -35,7 +35,7 @@
 
       <!-- LOGO -->
       <a href="{{ path('app_home') }}" class="logo d-flex align-items-center">
-        <h1 class="sitename">Grandoria</h1>
+        <h1 class="sitename">UrbanStay</h1>
       </a>
 
       <!-- NAV -->
@@ -44,16 +44,16 @@
 
           <!-- PUBLIC -->
           <li><a href="{{ path('app_home') }}">Home</a></li>
-          <li><a href="{{ path('app_room_index') }}">Rooms</a></li>
+          <li><a href="{{ path('app_property_index') }}">Properties</a></li>
           <li><a href="{{ path('app_service_index') }}">Services</a></li>
           <li><a href="{{ path('app_event_index') }}">Events</a></li>
 
           <li class="dropdown">
-            <a href="#"><span>Explore</span> <i class="bi bi-chevron-down toggle-dropdown"></i></a>
+            <a href="#"><span>Explorer</span> <i class="bi bi-chevron-down toggle-dropdown"></i></a>
             <ul>
-              <li><a href="{{ path('app_about') }}">About us</a></li>
-              <li><a href="{{ path('app_terms') }}">Terms</a></li>
-              <li><a href="{{ path('app_privacy') }}">Privacy</a></li>
+              <li><a href="{{ path('app_about') }}">À propos</a></li>
+              <li><a href="{{ path('app_terms') }}">Conditions</a></li>
+              <li><a href="{{ path('app_privacy') }}">Confidentialité</a></li>
               <li><a href="{{ path('app_contact') }}">Contact</a></li>
             </ul>
           </li>
@@ -64,10 +64,10 @@
               <a href="#"><span>Admin</span> <i class="bi bi-chevron-down toggle-dropdown"></i></a>
               <ul>
                 <li><a href="{{ path('admin_dashboard') }}">Dashboard</a></li>
-                <li><a href="{{ path('app_room_index') }}">Rooms</a></li>
+                <li><a href="{{ path('app_property_index') }}">Propriétés</a></li>
                 <li><a href="{{ path('app_staff_index') }}">Staff</a></li>
-                <li><a href="{{ path('app_reservation_index') }}">Reservations</a></li>
-                <li><a href="{{ path('app_payment_index') }}">Payments</a></li>
+                <li><a href="{{ path('app_reservation_index') }}">Réservations</a></li>
+                <li><a href="{{ path('app_payment_index') }}">Paiements</a></li>
               </ul>
             </li>
           {% endif %}
@@ -81,12 +81,12 @@
               </a>
               <ul>
                 <li><a href="{{ path('app_profile') }}">Profile</a></li>
-                <li><a href="{{ path('app_logout') }}">Logout</a></li>
+                <li><a href="{{ path('app_logout') }}">Déconnexion</a></li>
               </ul>
             </li>
           {% else %}
-            <li><a href="{{ path('app_login') }}">Login</a></li>
-            <li><a href="{{ path('app_register') }}">Register</a></li>
+            <li><a href="{{ path('app_login') }}">Connexion</a></li>
+            <li><a href="{{ path('app_register') }}">S'inscrire</a></li>
           {% endif %}
 
         </ul>
@@ -106,7 +106,7 @@
 <!-- FOOTER -->
 <footer id="footer" class="footer position-relative dark-background">
   <div class="container text-center">
-    <p>© Grandoria Hotel. All Rights Reserved.</p>
+    <p>© UrbanStay Apartment Rental. All Rights Reserved.</p>
   </div>
 </footer>
 

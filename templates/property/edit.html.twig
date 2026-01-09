@@ -1,21 +1,21 @@
 {% extends 'base.html.twig' %}
-{% block title %}Edit Room{% endblock %}
+{% block title %}Edit Property{% endblock %}
 
 {% block body %}
     <div class="container mt-5">
-        <h1 class="mb-4">Edit Room</h1>
+        <h1 class="mb-4">Edit Property</h1>
 
         {# --- ROOM IMAGES SECTION (NO CHANGE HERE) --- #}
         <div class="card mb-4">
             <div class="card-header d-flex justify-content-between align-items-center">
-                <h3>Room Images</h3>
-                <a href="{{ path('app_image_upload', {'entityType': 'room', 'entityId': room.id}) }}" class="btn btn-sm btn-success">
+                <h3>Property Images</h3>
+                <a href="{{ path('app_image_upload', {'entityType': 'property', 'entityId': property.id}) }}" class="btn btn-sm btn-success">
                     <i class="bi bi-plus-circle"></i> Add New Image
                 </a>
             </div>
             <div class="card-body">
                 <div class="row">
-                    {% for image in room.images %}
+                    {% for image in property.images %}
                         <div class="col-md-3 mb-3">
                             <div class="card position-relative shadow-sm">
                                 <img src="{{ asset('uploads/images/' ~ image.filename) }}" class="card-img-top img-fluid" style="height: 150px; object-fit: cover;">
@@ -40,20 +40,20 @@
                             </div>
                         </div>
                     {% else %}
-                        <p class="text-muted">No images uploaded for this room yet.</p>
+                        <p class="text-muted">No images uploaded for this property yet.</p>
                     {% endfor %}
                 </div>
             </div>
         </div>
 
         {# --- REST OF THE PAGE CONTENT (NO CHANGE) --- #}
-        {{ include('room/_form.html.twig', {'button_label': 'Update'}) }}
+        {{ include('property/_form.html.twig', {'button_label': 'Update'}) }}
         <div class="mt-4">
-            <a href="{{ path('app_room_index') }}" class="btn btn-outline-secondary">
+            <a href="{{ path('app_property_index') }}" class="btn btn-outline-secondary">
                 <i class="bi bi-arrow-left"></i> Back to List
             </a>
         </div>
-        {{ include('room/_delete_form.html.twig') }}
+        {{ include('property/_delete_form.html.twig') }}
     </div>
 
     {# ---------------------------------------------------------------- #}

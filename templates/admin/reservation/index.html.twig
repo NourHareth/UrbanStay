@@ -1,10 +1,10 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Manage Reservations - Grandoria{% endblock %}
+{% block title %}Manage Reservations - UrbanStay{% endblock %}
 
 {% block body %}
 <style>
-    /* Grandoria Theme Colors */
+    /* UrbanStay Theme Colors */
     .text-grandoria { color: #5c3d2e !important; }
     .bg-grandoria { background-color: #5c3d2e !important; color: white !important; }
     .border-grandoria { border-color: #e0d9b5 !important; }
@@ -63,7 +63,7 @@
                     <tr>
                         <th class="rounded-start">#ID</th>
                         <th>Client</th>
-                        <th>Room Details</th>
+                        <th>Property Details</th>
                         <th>Stay Period</th>
                         <th>Status</th>
                         <th class="text-end rounded-end">Total Amount</th>
@@ -83,9 +83,9 @@
                         </td>
 
                         <td>
-                            {% if r.room is not null and r.room.id is not null and r.room.id > 0 %}
+                            {% if r.property is not null and r.property.id is not null and r.property.id > 0 %}
                                 <span class="badge badge-poste border text-grandoria" style="background-color: #f4f1de;">
-                                    <i class="bi bi-door-closed me-1"></i> Room #{{ r.room.number }}
+                                    <i class="bi bi-door-closed me-1"></i> Property #{{ r.property.number }}
                                 </span>
                             {% else %}
                                 <span class="text-muted fst-italic">Not assigned</span>

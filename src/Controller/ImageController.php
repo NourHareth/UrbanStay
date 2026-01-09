@@ -6,9 +6,7 @@ use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 use App\Entity\Image;
-use App\Entity\Room;
-use App\Entity\Service;
-use App\Entity\Event; // ADDED
+use App\Entity\Property; // remplacé Room par Property
 use App\Form\ImageType;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\HttpFoundation\File\Exception\FileException;
@@ -33,10 +31,8 @@ final class ImageController extends AbstractController
     public function index(): Response
     {
         $images = $this->entityManager->createQuery(
-            'SELECT i, r, s, e FROM App\Entity\Image i
-             LEFT JOIN i.room r
-             LEFT JOIN i.service s
-             LEFT JOIN i.event e'
+            'SELECT i, p FROM App\Entity\Image i
+             LEFT JOIN i.property p'
         )->getResult();
 
         return $this->render('image/index.html.twig', [
@@ -71,10 +67,6 @@ final class ImageController extends AbstractController
                 $size = $uploadedFile->getSize();
 
                 $targetDir = $this->getParameter('kernel.project_dir') . DIRECTORY_SEPARATOR . 'public' . DIRECTORY_SEPARATOR . 'uploads' . DIRECTORY_SEPARATOR . 'images';
-                $uploadsDir = dirname($targetDir);
-                if (!is_dir($uploadsDir)) {
-                    @mkdir($uploadsDir, 0775, true);
-                }
                 if (!is_dir($targetDir)) {
                     @mkdir($targetDir, 0775, true);
                 }
@@ -91,14 +83,8 @@ final class ImageController extends AbstractController
                 $image->setSize($size);
 
                 // --- ASSOCIATION LOGIC ---
-                if ($parentEntity instanceof Room) {
-                    $image->setRoom($parentEntity);
-                    $parentEntity->addImage($image);
-                } elseif ($parentEntity instanceof Service) {
-                    $image->setService($parentEntity);
-                    $parentEntity->addImage($image);
-                } elseif ($parentEntity instanceof Event) { // NEW: Handle Event
-                    $image->setEvent($parentEntity);
+                if ($parentEntity instanceof Property) {
+                    $image->setProperty($parentEntity);
                     $parentEntity->addImage($image);
                 }
 
@@ -114,12 +100,8 @@ final class ImageController extends AbstractController
                 $this->addFlash('success', 'Image uploaded successfully!');
 
                 // --- REDIRECTION LOGIC ---
-                if ($parentEntity instanceof Room) {
-                    return $this->redirectToRoute('app_room_show', ['id' => $entityId]);
-                } elseif ($parentEntity instanceof Service) {
-                    return $this->redirectToRoute('app_service_show', ['id' => $entityId]);
-                } elseif ($parentEntity instanceof Event) {
-                    return $this->redirectToRoute('app_event_show', ['id' => $entityId]);
+                if ($parentEntity instanceof Property) {
+                    return $this->redirectToRoute('app_property_show', ['id' => $entityId]);
                 }
             } else {
                 $this->addFlash('error', 'No file uploaded.');
@@ -139,47 +121,32 @@ final class ImageController extends AbstractController
     {
         if ($this->isCsrfTokenValid('delete' . $image->getId(), $request->request->get('_token'))) {
             
-            // 1. Detect Parent and ID
-            $parentEntity = $image->getRoom() ?? $image->getService() ?? $image->getEvent();
-            
-            if ($image->getRoom()) {
-                $entityType = 'room';
-            } elseif ($image->getService()) {
-                $entityType = 'service';
-            } else {
-                $entityType = 'event';
-            }
-            
-            $entityId = $parentEntity->getId();
+            $parentEntity = $image->getProperty();
+            $entityId = $parentEntity ? $parentEntity->getId() : null;
 
-            // 2. Database Cleanup
             $this->entityManager->remove($image);
             $this->entityManager->flush();
 
-            // 3. File System Cleanup
             $filePath = $this->getParameter('kernel.project_dir') . '/public/uploads/images/' . $image->getFilename();
             if (file_exists($filePath)) {
                 unlink($filePath);
             }
 
             $this->addFlash('success', 'Image deleted successfully.');
-            
-            // 4. Redirect based on type
-            return $this->redirectToRoute('app_' . $entityType . '_show', ['id' => $entityId]);
+
+            return $entityId 
+                ? $this->redirectToRoute('app_property_show', ['id' => $entityId])
+                : $this->redirectToRoute('app_property_index');
         }
 
         $this->addFlash('error', 'Invalid CSRF token.');
-        return $this->redirectToRoute('app_room_index'); 
+        return $this->redirectToRoute('app_property_index');
     }
 
     private function getParentEntity(string $entityType, int $entityId)
     {
-        if ($entityType === 'room') {
-            return $this->entityManager->getRepository(Room::class)->find($entityId);
-        } elseif ($entityType === 'service') {
-            return $this->entityManager->getRepository(Service::class)->find($entityId);
-        } elseif ($entityType === 'event') { // NEW: Handle Event
-            return $this->entityManager->getRepository(Event::class)->find($entityId);
+        if ($entityType === 'property') {
+            return $this->entityManager->getRepository(Property::class)->find($entityId);
         }
         return null;
     }

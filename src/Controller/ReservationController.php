@@ -3,7 +3,7 @@
 namespace App\Controller;
 
 use App\Entity\Reservation;
-use App\Entity\Room;
+use App\Entity\Property;
 use App\Form\ReservationType;
 use App\Repository\ReservationRepository;
 use Doctrine\ORM\EntityManagerInterface;
@@ -19,16 +19,17 @@ final class ReservationController extends AbstractController
     // USER : CREATE RESERVATION
     // =========================
     #[IsGranted('ROLE_USER')]
-    #[Route('/reservation/new/{roomId}', name: 'app_reservation_new', methods: ['GET', 'POST'])]
+    #[Route('/reservation/new/{propertyId}', name: 'app_reservation_new', methods: ['GET', 'POST'])]
     public function new(
-        int $roomId,
+        int $propertyId,
         Request $request,
         EntityManagerInterface $em
     ): Response {
-        $room = $em->getRepository(Room::class)->find($roomId);
+        // On cherche la propriété (appartement/suite) au lieu de la chambre
+        $property = $em->getRepository(Property::class)->find($propertyId);
 
-        if (!$room) {
-            throw $this->createNotFoundException('Room not found');
+        if (!$property) {
+            throw $this->createNotFoundException('Property not found');
         }
 
         $reservation = new Reservation();
@@ -42,20 +43,20 @@ final class ReservationController extends AbstractController
 
             if (!$arrival || !$departure) {
                 $this->addFlash('error', 'Please select valid dates.');
-                return $this->redirectToRoute('app_reservation_new', ['roomId' => $roomId]);
+                return $this->redirectToRoute('app_reservation_new', ['propertyId' => $propertyId]);
             }
 
             $days = $departure->diff($arrival)->days;
 
             if ($days <= 0) {
                 $this->addFlash('error', 'Check-out date must be after check-in.');
-                return $this->redirectToRoute('app_reservation_new', ['roomId' => $roomId]);
+                return $this->redirectToRoute('app_reservation_new', ['propertyId' => $propertyId]);
             }
 
             $reservation
-                ->setRoom($room)
+                ->setProperty($property) // Utilisation de setProperty au lieu de setRoom
                 ->setUser($this->getUser())
-                ->setTotalPrice($days * $room->getPrice())
+                ->setTotalPrice($days * $property->getPrice())
                 ->setStatut(Reservation::STATUS_PENDING_CASH);
 
             $em->persist($reservation);
@@ -68,7 +69,7 @@ final class ReservationController extends AbstractController
 
         return $this->render('reservation/new.html.twig', [
             'form' => $form->createView(),
-            'room' => $room,
+            'property' => $property,
         ]);
     }
 
